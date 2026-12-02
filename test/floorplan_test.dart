@@ -484,4 +484,43 @@ void main() {
       }
     }
   });
+  test("a door dropped in open floor puts up a wall there with the door in it", () async {
+    // the plan from the screenshot: a main room, a strip along the top and a narrow second room
+    final poly = [for (final p in [[0, 0], [615, 0], [615, 85], [545, 85], [545, 400], [478, 400], [478, 85], [410, 85], [410, 400], [0, 400]]) Pt(p[0].toDouble(), p[1].toDouble())];
+    final c = await ctrlWith(blank().copyWith(roomW: 615, roomD: 400, spaces: [SpaceData(id: "main", name: "Main Room", poly: poly)]));
+    expect(layoutProblem(P.layoutOf(c.curRoom).polys), isNull);
+    c.dropSticker(byId("itm_sofa"));
+    c.planAddOpening("door");
+    final id = c.pick!.id!;
+    // drop it in the strip just before the second room: it lines up with that room's wall at x = 478
+    c.planDragOpening(id, 470, 40);
+    final lay = P.layoutOf(c.curRoom);
+    expect(lay.spaces.length, 2);
+    final door = lay.openings.firstWhere((o) => o.id == id);
+    expect([door.dir, door.x], ["v", 478]);
+    expect(door.y > 0 && door.y < 85, isTrue);
+    expect(door.w <= 75 && door.w >= kMinOpening, isTrue);
+    expect(lay.polys.every((p) => wallOf([p], door) != null), isTrue);
+    expect(layoutProblem(lay.polys), isNull);
+    expect([c.curRoom.roomW, c.curRoom.roomD], [615, 400]);
+    expect(c.curRoom.stickers.length, 1);
+    expect(lay.spaces.first.name, "Main Room");
+    // a door dropped right next to a wall still goes on that wall, without a new one
+    c.planAddOpening("door");
+    final second = c.pick!.id!;
+    c.planDragOpening(second, 200, 392);
+    final after = P.layoutOf(c.curRoom);
+    expect(after.spaces.length, 2);
+    final d2 = after.openings.firstWhere((o) => o.id == second);
+    expect([d2.dir, d2.y], ["h", 400]);
+    // windows never make walls: in open floor they go to the nearest wall
+    c.planAddOpening("window");
+    final win = c.pick!.id!;
+    c.planDragOpening(win, 200, 200);
+    expect(P.layoutOf(c.curRoom).spaces.length, 2);
+    expect(wallOf(P.layoutOf(c.curRoom).polys, P.layoutOf(c.curRoom).openings.firstWhere((o) => o.id == win)), isNotNull);
+    // Reset Floor Plan takes the new wall away again
+    c.planReset();
+    expect(c.curRoom.spaces, isNull);
+  });
 }

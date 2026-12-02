@@ -872,15 +872,73 @@ class Planner {
     return PlanEdit(openings: [for (final x in lay.openings) x.id == id ? next : x]);
   }
 
-  /// Where an opening dragged to (x, y) in the plan would land, or null.
-  List<Opening>? dragOpening(RoomData room, String id, double x, double y) {
+  static const wallSnap = 20.0; // a door dropped this close to a wall goes on that wall
+
+  /// Where an opening dragged to (x, y) in the plan would land, or null. Dropped on a wall it
+  /// slides along that wall; a door or gap dropped in an open part of the floor puts up a wall
+  /// across the room there, with the door in it, and splits that floor into two spaces
+  /// (then `spaces` is set).
+  ({List<Opening> openings, List<SpaceData>? spaces})? dragOpening(RoomData room, String id, double x, double y) {
     final lay = layoutOf(room);
     final o = lay.openings.where((q) => q.id == id).firstOrNull;
     if (o == null) return null;
+    final others = [for (final q in lay.openings) if (q.id != id) q];
     final near = nearestWall(lay.polys, x, y, o.w);
-    if (near == null) return null;
-    final moved = o.copyWith(dir: near.dir, w: near.w).withAlong(near.along, near.line);
-    final placed = freeAlong(moved, near.e.lo, near.e.hi, near.e.coord, [for (final q in lay.openings) if (q.id != id) q]);
-    return placed == null ? null : [for (final q in lay.openings) q.id == id ? placed : q];
+    ({List<Opening> openings, List<SpaceData>? spaces})? onWall() {
+      if (near == null) return null;
+      final moved = o.copyWith(dir: near.dir, w: near.w).withAlong(near.along, near.line);
+      final placed = freeAlong(moved, near.e.lo, near.e.hi, near.e.coord, others);
+      return placed == null ? null : (openings: [for (final q in lay.openings) q.id == id ? placed : q], spaces: null);
+    }
+
+    if (near != null && near.dist <= wallSnap) return onWall();
+    return (o.kind != 'window' ? _wallAcross(room, o, x, y) : null) ?? onWall();
+  }
+
+  /// A new wall across the floor at (x, y) holding the opening: along the shorter line across,
+  /// lined up with a nearby wall or corner when one is within 30 cm.
+  ({List<Opening> openings, List<SpaceData>? spaces})? _wallAcross(RoomData room, Opening o, double x, double y) {
+    final lay = layoutOf(room);
+    final s = lay.polys.indexWhere((p) => pointInPoly(Pt(x, y), p));
+    if (s < 0) return null;
+    final poly = lay.polys[s];
+    double nearLine(double v, Iterable<double> values) {
+      double? best;
+      for (final c in values) {
+        if ((c - v).abs() <= 30 && (best == null || (c - v).abs() < (best - v).abs())) best = c;
+      }
+      return best ?? round5(v);
+    }
+
+    final cx = nearLine(x, poly.map((p) => p.x)), cy = nearLine(y, poly.map((p) => p.y));
+    final lines = [
+      chordThrough(poly, cx, y, 'v') ?? chordThrough(poly, round5(x), y, 'v'),
+      chordThrough(poly, x, cy, 'h') ?? chordThrough(poly, x, round5(y), 'h'),
+    ].whereType<({String dir, double line, double lo, double hi, double len, Pt a, Pt b})>().toList()
+      ..sort((a, b) => a.len.compareTo(b.len));
+    final others = [for (final q in lay.openings) if (q.id != o.id) q];
+    for (final c in lines) {
+      if (c.len < kMinOpening + 10) continue;
+      final parts = splitPoly(poly, c.a, c.b);
+      if (parts == null) continue;
+      final big = polyArea(parts[0]) >= polyArea(parts[1]) ? parts[0] : parts[1];
+      final small = identical(big, parts[0]) ? parts[1] : parts[0];
+      final polys = [for (int i = 0; i < lay.polys.length; i++) i == s ? big : lay.polys[i], small];
+      if (layoutProblem(polys) != null) continue;
+      final w = math.min(o.w, c.len - 10);
+      final along = clampD(c.dir == 'v' ? y : x, c.lo + w / 2, c.hi - w / 2);
+      final door = o.copyWith(dir: c.dir, w: w).withAlong(along, c.line);
+      final rest = reconcileOpenings(polys, others).openings;
+      if (clash(door, rest)) continue;
+      int n = lay.spaces.length + 1;
+      while (lay.spaces.any((sp) => sp.name == 'Space $n')) {
+        n++;
+      }
+      return (
+        openings: [...rest, door],
+        spaces: [for (int i = 0; i < lay.spaces.length; i++) i == s ? lay.spaces[i].withPoly(big) : lay.spaces[i], SpaceData(id: uid('sp'), name: 'Space $n', poly: small)],
+      );
+    }
+    return null;
   }
 }

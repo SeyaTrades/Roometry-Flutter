@@ -351,8 +351,11 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
   }
 
   void planDragOpening(String id, double x, double y) {
-    final list = plan.dragOpening(curRoom, id, x, y);
-    if (list != null) _withOpenings(list, PlanPick.opening(id));
+    final r = plan.dragOpening(curRoom, id, x, y);
+    if (r == null) return;
+    // A door dropped in open floor brings a new wall with it.
+    if (r.spaces != null) return _commit(PlanEdit(spaces: r.spaces, openings: r.openings), (_, _, _) => PlanPick.opening(id));
+    _withOpenings(r.openings, PlanPick.opening(id));
   }
 
   void planRemoveOpening(String id) => _withOpenings([for (final o in plan.layoutOf(curRoom).openings) if (o.id != id) o], null);

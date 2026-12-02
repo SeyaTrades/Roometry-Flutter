@@ -103,7 +103,9 @@ class FloorPlanPanel extends StatelessWidget {
                 label: const Text('Remove'),
               ),
             ),
-            _hint('Drag it along the wall, or onto another wall, to move it.'),
+            _hint(opening.kind == 'window'
+                ? 'Drag it along the wall, or onto another wall, to move it.'
+                : 'Drag it along a wall or onto another wall, or drop it in an open part of the room to put up a wall there with the door in it.'),
           ]),
         if (space >= 0)
           _Section(title: 'Selected: ${lay.spaces[space].name}', children: [

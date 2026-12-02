@@ -437,7 +437,7 @@ Opening? fitOpening(List<Poly> polys, Opening o, [double maxDist = 150]) {
 }
 
 /// Closest wall to a point, as the opening fields that would place it there.
-({int s, Edge e, String dir, double along, double line, double w})? nearestWall(List<Poly> polys, double px, double py, double w) {
+({int s, Edge e, String dir, double along, double line, double w, double dist})? nearestWall(List<Poly> polys, double px, double py, double w) {
   ({double dist, int s, Edge e, double width, double along})? best;
   for (int s = 0; s < polys.length; s++) {
     for (final e in edgesOf(polys[s])) {
@@ -451,7 +451,67 @@ Opening? fitOpening(List<Poly> polys, Opening o, [double maxDist = 150]) {
   if (best == null) return null;
   final e = best.e;
   final c = clampD(best.along, e.lo + best.width / 2, e.hi - best.width / 2);
-  return (s: best.s, e: e, dir: e.dir, along: c, line: e.coord, w: best.width);
+  return (s: best.s, e: e, dir: e.dir, along: c, line: e.coord, w: best.width, dist: best.dist);
+}
+
+/// The straight line across the floor through (px, py), wall to wall: dir 'v' runs north to
+/// south at x = px, 'h' west to east at y = py. Null when it would run along an existing wall.
+({String dir, double line, double lo, double hi, double len, Pt a, Pt b})? chordThrough(Poly poly, double px, double py, String dir) {
+  final es = edgesOf(poly);
+  final across = dir == 'v' ? 'h' : 'v';
+  final pos = dir == 'v' ? px : py, at = dir == 'v' ? py : px;
+  double lo = double.negativeInfinity, hi = double.infinity;
+  for (final e in es) {
+    if (e.dir != across || pos < e.lo - kEps || pos > e.hi + kEps) continue;
+    if (e.coord <= at + kEps && e.coord > lo) lo = e.coord;
+    if (e.coord >= at - kEps && e.coord < hi) hi = e.coord;
+  }
+  if (!lo.isFinite || !hi.isFinite || hi - lo < kEps) return null;
+  if (es.any((e) => e.dir == dir && (e.coord - pos).abs() < kEps && math.min(e.hi, hi) - math.max(e.lo, lo) > kEps)) return null;
+  final mid = dir == 'v' ? Pt(pos, (lo + hi) / 2) : Pt((lo + hi) / 2, pos);
+  if (!pointInPoly(mid, poly)) return null;
+  return (
+    dir: dir,
+    line: pos,
+    lo: lo,
+    hi: hi,
+    len: hi - lo,
+    a: dir == 'v' ? Pt(pos, lo) : Pt(lo, pos),
+    b: dir == 'v' ? Pt(pos, hi) : Pt(hi, pos),
+  );
+}
+
+/// Cut a polygon in two along a straight line between two points on its outline.
+List<Poly>? splitPoly(Poly poly, Pt a, Pt b) {
+  bool same(Pt p, Pt q) => (p.x - q.x).abs() < kEps && (p.y - q.y).abs() < kEps;
+  List<Pt>? insert(List<Pt> pts, Pt p) {
+    if (pts.any((q) => same(q, p))) return pts;
+    for (int k = 0; k < pts.length; k++) {
+      final q = pts[k], r = pts[(k + 1) % pts.length];
+      final onH = (q.y - r.y).abs() < kEps && (p.y - q.y).abs() < kEps && p.x >= math.min(q.x, r.x) - kEps && p.x <= math.max(q.x, r.x) + kEps;
+      final onV = (q.x - r.x).abs() < kEps && (p.x - q.x).abs() < kEps && p.y >= math.min(q.y, r.y) - kEps && p.y <= math.max(q.y, r.y) + kEps;
+      if (onH || onV) return [...pts.sublist(0, k + 1), p, ...pts.sublist(k + 1)];
+    }
+    return null;
+  }
+
+  var pts = insert([...poly], a);
+  if (pts == null) return null;
+  pts = insert(pts, b);
+  if (pts == null) return null;
+  final all = pts;
+  final n = all.length, ia = all.indexWhere((q) => same(q, a)), ib = all.indexWhere((q) => same(q, b));
+  List<Pt> walk(int from, int to) {
+    final out = <Pt>[];
+    for (int k = from;; k = (k + 1) % n) {
+      out.add(all[k]);
+      if (k == to) break;
+    }
+    return out;
+  }
+
+  final one = tidy(walk(ia, ib)), two = tidy(walk(ib, ia));
+  return one.length >= 4 && two.length >= 4 ? [one, two] : null;
 }
 
 /// Closest free position for an opening along a wall stretch [lo, hi] at [coord].

@@ -329,7 +329,7 @@ class _RoomViewState extends State<RoomView> {
       if (res != null) {
         g.drop = Offset((g.x + dx) / g.k, (g.y + dy) / g.k);
         final lay = P.layoutOf(g.room);
-        setState(() => _edit = _Edit(P.previewRoom(g.room, PlanEdit(spaces: lay.spaces, openings: res))));
+        setState(() => _edit = _Edit(P.previewRoom(g.room, PlanEdit(spaces: res.spaces ?? lay.spaces, openings: res.openings))));
       }
       return;
     }

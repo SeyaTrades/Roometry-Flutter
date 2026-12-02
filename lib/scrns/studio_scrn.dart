@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../core/app_cfg.dart';
 import '../data/app_ctrl.dart';
@@ -20,7 +22,10 @@ class StudioScrn extends StatefulWidget { // 3-breakpoint dual-view planner + 5-
 class _StudioScrnState extends State<StudioScrn> {
   String _curCat = 'All';
   bool _roomOnly = false;
-  bool _showTray = true;
+  String _sheet = 'mid'; // phones: the catalog sheet sits 'down' (a bar), in the 'mid'dle, or 'up'
+  bool _wasMaker = false;
+  double _pull = 0; // how far the list has been pulled down past its top
+  double _grab = 0; // how far the sheet's handle has been dragged
   int _sideTab = 0; // desktop right sidebar: 0 = catalog, 1 = coordinates
   int _topLevel = 0; // top plan filter: 0 = all, 1 = floor only, 2 = upper only
   bool _fullDepth = false; // wall cut: false = half depth, true = full room
@@ -41,6 +46,10 @@ class _StudioScrnState extends State<StudioScrn> {
 
   void _onCtrl() { // short messages from the planner (blocked moves, floor plan changes)
     final c = widget.ctrl;
+    if (c.maker != _wasMaker) {
+      _wasMaker = c.maker;
+      if (c.maker && _sheet == 'down' && mounted) setState(() => _sheet = 'mid');
+    }
     if (c.noticeN == _seenNotice || !mounted) return;
     _seenNotice = c.noticeN;
     final text = c.notice;
@@ -50,10 +59,94 @@ class _StudioScrnState extends State<StudioScrn> {
       ..showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 3)));
   }
 
-  // Leaves the catalog at least one row of furniture, also while the action strip shows.
-  double _phoneStageH(UiCfg ui) {
-    final strip = !widget.ctrl.maker && widget.ctrl.pickedSticker != null;
-    return (ui.sh * 0.44 - (strip ? 70 : 0)).clamp(210.0, 480.0);
+  void _raise() => setState(() => _sheet = _sheet == 'down' ? 'mid' : 'up');
+  void _lower() => setState(() => _sheet = _sheet == 'up' ? 'mid' : 'down');
+
+  /// Place a piece; on phones the catalog then gets out of the way so it can be positioned.
+  void _place(ItemData item) {
+    widget.ctrl.dropSticker(item);
+    if (!UiCfg.of(context).isWide && mounted) setState(() => _sheet = 'down');
+  }
+
+  /// Height of the catalog sheet inside the area below the toolbar.
+  double _sheetHeight(double region, bool strip) {
+    if (_sheet == 'down') return 52;
+    if (_sheet == 'up') return math.max(200.0, region - (strip ? 220 : 120));
+    return math.max(200.0, (region * 0.5).roundToDouble());
+  }
+
+  /// Scrolling down the list slides the sheet up; pulling down at the top slides it down.
+  bool _onListScroll(ScrollNotification n) {
+    if (n is ScrollUpdateNotification) {
+      final d = n.scrollDelta ?? 0;
+      if (d > 4 && n.metrics.pixels > 30 && _sheet == 'mid') _raise();
+      if (n.metrics.pixels < -40 && _pull == 0) {
+        _pull = 1;
+        _lower();
+      }
+    } else if (n is OverscrollNotification && n.overscroll < 0 && n.dragDetails != null) {
+      _pull += -n.overscroll;
+      if (_pull > 40 && _pull < 1000) {
+        _pull = 1000; // once per pull
+        _lower();
+      }
+    } else if (n is ScrollEndNotification) {
+      _pull = 0;
+    }
+    return false;
+  }
+
+  Widget _phoneSheet(UiCfg ui) {
+    final down = _sheet == 'down';
+    return Container(
+      decoration: const BoxDecoration(
+        color: PalCfg.bg,
+        border: Border(top: BorderSide(color: PalCfg.border)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: [
+        Semantics(
+          button: true,
+          label: down ? 'Show the catalog' : 'Hide the catalog',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _sheet = down ? 'mid' : 'down'),
+            onVerticalDragStart: (_) => _grab = 0,
+            onVerticalDragUpdate: (d) => _grab += d.delta.dy,
+            onVerticalDragEnd: (d) {
+              final v = d.primaryVelocity ?? 0;
+              if (_grab < -30 || v < -300) {
+                _raise();
+              } else if (_grab > 30 || v > 300) {
+                _lower();
+              }
+            },
+            child: MouseRegion(
+              cursor: SystemMouseCursors.grab,
+              child: Padding(
+                padding: EdgeInsets.only(top: 8, bottom: down ? 0 : 8),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Container(width: 40, height: 5, decoration: BoxDecoration(color: const Color(0xFFC9C6BD), borderRadius: BorderRadius.circular(3))),
+                  if (down)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        const Icon(Icons.keyboard_arrow_up, size: 18, color: PalCfg.accent),
+                        Text(
+                          widget.ctrl.maker ? 'Floor Plan Maker' : 'Furniture Catalog · ${widget.ctrl.items.length} items',
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: PalCfg.accent),
+                        ),
+                      ]),
+                    ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        if (!down) Expanded(child: widget.ctrl.maker ? _makerPanel(ui) : _buildTray(context, ui)),
+      ]),
+    );
   }
 
   Widget _makerPanel(UiCfg ui) => SingleChildScrollView(
@@ -83,7 +176,7 @@ class _StudioScrnState extends State<StudioScrn> {
           return SafeArea(
             child: Row(
               children: [
-                Expanded(flex: 3, child: _buildStage(context, ui, expand: true)),
+                Expanded(flex: 3, child: _buildStage(context, ui)),
                 Container(width: 1, color: PalCfg.border),
                 Expanded(flex: 2, child: _buildSide(context, ui)),
               ],
@@ -95,9 +188,22 @@ class _StudioScrnState extends State<StudioScrn> {
         return SafeArea( // phone & portrait tablet stay stacked vertically
           child: Column(
             children: [
-              if (_showTray) _buildStage(context, ui, expand: false) else Expanded(child: _buildStage(context, ui, expand: true)),
-              if (picked != null) _buildBar(context, picked, ui),
-              if (_showTray) Expanded(child: widget.ctrl.maker ? _makerPanel(ui) : _buildTray(context, ui)) else _trayBar(ui),
+              _buildHead(context, ui),
+              _buildTool(context, ui),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, box) => Column(children: [
+                    Expanded(child: _buildBox(context, ui)),
+                    if (picked != null) _buildBar(context, picked, ui),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      height: _sheetHeight(box.maxHeight, picked != null),
+                      child: _phoneSheet(ui),
+                    ),
+                  ]),
+                ),
+              ),
             ],
           ),
         );
@@ -173,13 +279,12 @@ class _StudioScrnState extends State<StudioScrn> {
     );
   }
 
-  Widget _buildStage(BuildContext context, UiCfg ui, {required bool expand}) {
+  Widget _buildStage(BuildContext context, UiCfg ui) {
     return Column(
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       children: [
         _buildHead(context, ui),
         _buildTool(context, ui),
-        if (expand) Expanded(child: _buildBox(context, ui)) else SizedBox(height: _phoneStageH(ui), width: double.infinity, child: _buildBox(context, ui)),
+        Expanded(child: _buildBox(context, ui)),
       ],
     );
   }
@@ -397,14 +502,14 @@ class _StudioScrnState extends State<StudioScrn> {
               ),
             if (!ui.isDesk && !ui.isWide)
               OutlinedButton.icon(
-                onPressed: () => setState(() => _showTray = !_showTray),
+                onPressed: () => setState(() => _sheet = _sheet == 'down' ? 'mid' : 'down'),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   minimumSize: const Size(0, 30),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                icon: Icon(_showTray ? Icons.keyboard_arrow_down : Icons.add_box_outlined, size: 15),
-                label: Text(_showTray ? 'Expand' : 'Catalog', style: const TextStyle(fontSize: 11)),
+                icon: Icon(_sheet != 'down' ? Icons.keyboard_arrow_down : Icons.add_box_outlined, size: 15),
+                label: Text(_sheet != 'down' ? 'Expand' : 'Catalog', style: const TextStyle(fontSize: 11)),
               ),
     ];
 
@@ -538,19 +643,6 @@ class _StudioScrnState extends State<StudioScrn> {
     );
   }
 
-  Widget _trayBar(UiCfg ui) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: ui.pad, vertical: 8),
-      decoration: const BoxDecoration(color: PalCfg.surface, border: Border(top: BorderSide(color: PalCfg.border))),
-      child: FilledButton.tonalIcon(
-        onPressed: () => setState(() => _showTray = true),
-        icon: const Icon(Icons.keyboard_arrow_up, size: 18),
-        label: Text('Open Furniture Catalog (${widget.ctrl.items.length})'),
-      ),
-    );
-  }
-
   Widget _buildTray(BuildContext context, UiCfg ui) {
     final cats = ['All', ...{for (final i in widget.ctrl.items) i.cat}];
     final shown = _shownItems();
@@ -584,7 +676,7 @@ class _StudioScrnState extends State<StudioScrn> {
             child: LayoutBuilder(
               builder: (context, box) {
                 if (shown.isEmpty) return const Center(child: Text('No items match this filter', style: TextStyle(color: PalCfg.muted)));
-                return GridView.builder(
+                final grid = GridView.builder(
                   padding: EdgeInsets.all(ui.pad),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: ui.gridCols(box.maxWidth),
@@ -595,6 +687,7 @@ class _StudioScrnState extends State<StudioScrn> {
                   itemCount: shown.length,
                   itemBuilder: (context, i) => _buildCard(context, shown[i]),
                 );
+                return ui.isWide ? grid : NotificationListener<ScrollNotification>(onNotification: _onListScroll, child: grid);
               },
             ),
           ),
@@ -605,7 +698,7 @@ class _StudioScrnState extends State<StudioScrn> {
 
   Widget _buildCard(BuildContext context, ItemData item) {
     return InkWell(
-      onTap: () => widget.ctrl.dropSticker(item),
+      onTap: () => _place(item),
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.all(6),
@@ -616,7 +709,7 @@ class _StudioScrnState extends State<StudioScrn> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 InkWell(
-                  onTap: () => InfoSht.show(context, item, unit: widget.ctrl.prefs.unit, onDrop: () => widget.ctrl.dropSticker(item)),
+                  onTap: () => InfoSht.show(context, item, unit: widget.ctrl.prefs.unit, onDrop: () => _place(item)),
                   child: const Icon(Icons.info_outline, size: 15, color: PalCfg.muted),
                 ),
               ],
