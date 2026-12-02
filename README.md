@@ -1,4 +1,4 @@
-# Veneer Room Planner · Flutter
+# Roometry Room Planner · Flutter
 
 [Open the Flutter room planner](https://veneer-flutter.vercel.app) · [React Native version](https://github.com/SeyaTrades/veneer-react-native)
 

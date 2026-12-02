@@ -14,18 +14,18 @@ void main() {
     prefRepo: PrefDisk(),
   );
   ctrl.initApp();
-  runApp(VeneerApp(ctrl: ctrl));
+  runApp(RoometryApp(ctrl: ctrl));
 }
 
-class VeneerApp extends StatelessWidget {
+class RoometryApp extends StatelessWidget {
   final AppCtrl ctrl;
 
-  const VeneerApp({super.key, required this.ctrl});
+  const RoometryApp({super.key, required this.ctrl});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Veneer',
+      title: 'Roometry',
       debugShowCheckedModeBanner: false,
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse, PointerDeviceKind.trackpad}, // allows mouse drag on web lists

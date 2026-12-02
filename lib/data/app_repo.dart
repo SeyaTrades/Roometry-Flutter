@@ -59,7 +59,13 @@ class AuthDisk implements AuthRepo { // local mock auth backed by shared_prefere
   }
 
   @override
-  Future<UserData> demoUser() async => signIn('demo@veneer.app', 'demo1234');
+  Future<UserData> demoUser() async {
+    // Same id as before the Roometry name change, so rooms saved with the demo account stay.
+    final user = UserData(id: 'usr_${'demo@veneer.app'.hashCode.abs()}', email: 'demo@roometry.app', name: 'demo');
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_userKey, jsonEncode(user.toMap()));
+    return user;
+  }
 
   @override
   Future<void> signOut() async {

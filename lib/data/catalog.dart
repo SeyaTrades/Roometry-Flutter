@@ -1,4 +1,4 @@
-// The shared Veneer catalog: room types, 100 pieces of furniture with store links, and the
+// The shared Roometry catalog: room types, 100 pieces of furniture with store links, and the
 // lookbooks. It is the same file the React Native app ships (assets/catalog.json).
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;

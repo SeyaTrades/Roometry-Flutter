@@ -109,7 +109,7 @@ class _AuthScrnState extends State<AuthScrn> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(_isSignup ? 'Create Account' : 'Sign In to Veneer', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+            Text(_isSignup ? 'Create Account' : 'Sign In to Roometry', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: PalCfg.ink)),
             const SizedBox(height: 4),
             const Text('Your rooms stay on this device. Use the demo account to try saving one.', style: TextStyle(fontSize: 12, color: PalCfg.muted)),
             const SizedBox(height: 16),
