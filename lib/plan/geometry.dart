@@ -533,6 +533,30 @@ Poly reshape(Poly poly, String kind) {
   return tidy([for (final q in shapePoly(kind, b[2] - b[0], b[3] - b[1])) Pt(q.x + b[0], q.y + b[1])]);
 }
 
+/// The biggest axis-aligned rectangle inside a rectilinear polygon, as [x, y, w, d].
+List<double>? largestRect(Poly poly) {
+  final xs = {for (final p in poly) p.x}.toList()..sort();
+  final ys = {for (final p in poly) p.y}.toList()..sort();
+  final edges = edgesOf(poly);
+  List<double>? best;
+  double bestArea = 0;
+  for (int i = 0; i < xs.length; i++) {
+    for (int j = i + 1; j < xs.length; j++) {
+      for (int k = 0; k < ys.length; k++) {
+        for (int l = k + 1; l < ys.length; l++) {
+          final area = (xs[j] - xs[i]) * (ys[l] - ys[k]);
+          if (best != null && area <= bestArea) continue;
+          if (rectInEdges([xs[i], ys[k], xs[j], ys[l]], edges)) {
+            best = [xs[i], ys[k], xs[j] - xs[i], ys[l] - ys[k]];
+            bestArea = area;
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
 Poly scalePoly(Poly poly, double sx, double sy) => tidy([for (final q in poly) Pt((q.x * sx).roundToDouble(), (q.y * sy).roundToDouble())]);
 
 /// First wall hit when looking from (x, y) towards dir ('left'|'right'|'up'|'down').

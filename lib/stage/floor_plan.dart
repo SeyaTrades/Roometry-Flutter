@@ -17,8 +17,7 @@ class FloorPlanPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final room = ctrl.curRoom, P = ctrl.plan, unit = ctrl.prefs.unit, pick = ctrl.pick;
     final lay = P.layoutOf(room);
-    final original = P.studioOf(room);
-    final untouched = room.spaces == null && room.openings == null && room.roomW == original.defW && room.roomD == original.defD && room.stickers.isEmpty;
+    final untouched = room.spaces == null && room.openings == null;
     final nudge = unit == UnitKind.metric ? 10.0 : 10.16;
     final wall = P.pickedWall(room, pick);
     final space = pick != null && pick.kind == 'space' ? lay.spaces.indexWhere((s) => s.id == pick.id) : -1;
@@ -138,20 +137,18 @@ class FloorPlanPanel extends StatelessWidget {
                 ? null
                 : () => _confirm(
                       context,
-                      title: 'Reset studio?',
+                      title: 'Reset floor plan?',
                       message:
-                          'Do you want to reset the studio? Walls, added spaces, doors and windows go back to this room type’s original layout, and all furniture is removed.',
+                          'Do you want to reset the floor plan? The room goes back to its original shape with its own doors and windows. Furniture in the parts that are removed is deleted; furniture in the original room stays.',
                       no: 'No',
                       yes: 'Yes',
                       onYes: ctrl.planReset,
                     ),
             style: OutlinedButton.styleFrom(foregroundColor: PalCfg.warn),
             icon: const Icon(Icons.close, size: 18),
-            label: const Text('Reset Studio'),
+            label: const Text('Reset Floor Plan'),
           ),
-          _hint(untouched
-              ? 'The studio is already empty and in its original layout.'
-              : 'Puts the room back to its original size and shape and removes all furniture.'),
+          _hint(untouched ? 'The floor plan is already the original layout.' : 'Puts the room back to its original shape. Furniture outside it is removed.'),
         ]),
       ],
     );

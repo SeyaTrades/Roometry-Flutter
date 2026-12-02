@@ -357,13 +357,14 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
 
   void planRemoveOpening(String id) => _withOpenings([for (final o in plan.layoutOf(curRoom).openings) if (o.id != id) o], null);
 
-  /// Reset Studio: back to the room type's own rectangle, walls and windows, with no furniture.
+  /// Back to the original room. Furniture standing in the parts that go is removed.
   void planReset() {
-    _draft(plan.resetPlan(curRoom.copyWith(stickers: const [])));
-    curId = null;
+    final r = plan.resetPlan(curRoom);
+    _draft(r.room);
+    if (curId != null && !r.room.stickers.any((s) => s.id == curId)) curId = null;
     pick = null;
     preview = null;
-    say('Studio reset');
+    say(r.removed > 0 ? 'Floor plan reset · ${r.removed} ${r.removed == 1 ? 'item' : 'items'} removed' : 'Floor plan reset');
   }
 
   // ------------------------------------------------------------------ rooms
@@ -405,7 +406,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     preview = null;
     viewSpace = null;
     if (keepItems) {
-      final base = curRoom.copyWith(studioId: studioId, clearSpaces: true, clearOpenings: true);
+      final base = curRoom.copyWith(studioId: studioId, clearSpaces: true, clearOpenings: true, clearBase: true);
       _draft(plan.resize(base, st.defW, st.defD, st.defH));
     } else {
       hasDraft = false;

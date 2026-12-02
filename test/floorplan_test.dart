@@ -108,7 +108,7 @@ void main() {
     expect(P.commitEdit(room, P.sectionEdit(room, 0, 1, 0, 400, 100)).room.roomW, 500);
     final grown = P.commitEdit(room, P.cornerEdit(room, 0, 2, 50, 80)).room;
     expect([grown.roomW, grown.roomD], [450, 480]);
-    expect(grown.spaces, isNull);
+    expect(P.layoutOf(grown).plain, isTrue);
     expect(P.sectionEdit(room, 0, 0, 150, 250, 30).error, 'short');
     expect(P.sectionEdit(room, 0, 1, 0, 400, -380).error, isNotNull);
     expect(P.solveSection(room, 0, 1, 0, 400, -390, 5).d, -300);
@@ -384,23 +384,59 @@ void main() {
     expect(P.viewerSpace(c.curRoom, null, P.layoutOf(c.curRoom).spaces[1].id), 1);
   });
 
-  test("reset studio returns the room type's original layout and removes the furniture", () async {
+  test('reset floor plan returns the original room and removes only furniture outside it', () async {
     final c = await ctrlWith(newRoom(living));
     c.dropSticker(byId('itm_sofa'));
+    final sofa = c.curRoom.stickers.first;
     c.planAddSpace(0, edgeIdx(c.curRoom, 0, 'E'), 'l', 200, 300, 40);
+    // a plant standing in the added space
+    c.dropSticker(byId('itm_plant'));
+    final a = bboxOf([P.layoutOf(c.curRoom).polys[1]]);
+    c.setCoords(only(c, 'itm_plant').id, xCm: (a[0] + a[2]) / 2, yCm: a[1] + 40);
+    expect(P.spaceAt(c.curRoom, only(c, 'itm_plant').xCm, only(c, 'itm_plant').yCm), 1);
     c.planAddOpening('door');
     c.planSection(0, edgeIdx(c.curRoom, 0, 'S'), 100, 200, -60);
     expect(c.curRoom.spaces != null && c.curRoom.openings != null, isTrue);
     c.planReset();
     expect(c.curRoom.spaces, isNull);
+    expect(c.curRoom.base, isNull);
     expect(c.curRoom.openings, isNull);
     expect([c.curRoom.roomW, c.curRoom.roomD], [living.defW, living.defD]);
     expect(P.layoutOf(c.curRoom).openings.length, 1);
-    expect(c.curRoom.stickers, isEmpty);
-    expect(c.curId, isNull);
+    expect([for (final s in c.curRoom.stickers) s.itemId], ['itm_sofa']); // the plant went with its space
+    expect(c.curRoom.stickers.first.id, sofa.id);
+    expect(P.rectInFloor(c.curRoom, P.rectOf(c.curRoom.stickers.first)), isTrue);
     expect(c.pick, isNull);
-    expect(c.notice, contains('Studio reset'));
+    expect(c.notice, contains('Floor plan reset · 1 item removed'));
     expect(c.hasDraft, isTrue);
+  });
+
+  test('reset floor plan removes a dragged-out corner and what stands in it, keeping the rest in place', () async {
+    final c = await ctrlWith(blank());
+    c.dropSticker(byId('itm_sofa'));
+    final sofa = c.curRoom.stickers.first;
+    c.setCoords(sofa.id, xCm: 120, yCm: 100);
+    // pull the right part of the north wall out by 1.5 m: a strip sticks out at the top right
+    c.planSection(0, 0, 250, 400, 150);
+    expect([c.curRoom.roomW, c.curRoom.roomD], [400, 550]);
+    expect(c.curRoom.base, [0, 150, 400, 400]); // the original room moved down with the plan
+    c.dropSticker(byId('itm_nstand'));
+    c.setCoords(only(c, 'itm_nstand').id, xCm: 325, yCm: 75);
+    expect(only(c, 'itm_nstand').yCm < 150, isTrue);
+    c.planReset();
+    expect([c.curRoom.roomW, c.curRoom.roomD], [400, 400]);
+    expect(c.curRoom.spaces, isNull);
+    expect([for (final s in c.curRoom.stickers) [s.itemId, s.xCm, s.yCm]], [['itm_sofa', 120, 100]]);
+    expect(c.notice, contains('1 item removed'));
+  });
+
+  test('a room grown by dragging a corner remembers its original size', () {
+    final room = blank();
+    final grown = P.commitEdit(room, P.cornerEdit(room, 0, 2, 50, 80)).room;
+    expect([grown.roomW, grown.roomD], [450, 480]);
+    expect(P.layoutOf(grown).plain, isTrue);
+    expect(grown.base, [0, 0, 400, 400]);
+    expect(P.resetPlan(grown).room.roomW, 400);
   });
 
   test('a door can be cut through the wall two rooms share, and moved along it', () async {

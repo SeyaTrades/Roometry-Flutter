@@ -357,6 +357,7 @@ class RoomData { // saved room layout or community lookbook
   final DateTime savedAt;
   final List<SpaceData>? spaces; // null = the plain roomW × roomD rectangle
   final List<Opening>? openings; // null = the studio type's own windows
+  final List<double>? base; // the original room [x, y, w, d] for Reset Floor Plan; null = the whole plan
 
   const RoomData({
     required this.id,
@@ -373,6 +374,7 @@ class RoomData { // saved room layout or community lookbook
     required this.savedAt,
     this.spaces,
     this.openings,
+    this.base,
   });
 
   factory RoomData.fromCatalog(Map<String, dynamic> m) => RoomData(
@@ -407,6 +409,8 @@ class RoomData { // saved room layout or community lookbook
     bool clearSpaces = false,
     List<Opening>? openings,
     bool clearOpenings = false,
+    List<double>? base,
+    bool clearBase = false,
   }) {
     return RoomData(
       id: id ?? this.id,
@@ -423,6 +427,7 @@ class RoomData { // saved room layout or community lookbook
       savedAt: savedAt ?? this.savedAt,
       spaces: clearSpaces ? null : (spaces ?? this.spaces),
       openings: clearOpenings ? null : (openings ?? this.openings),
+      base: clearBase ? null : (base ?? this.base),
     );
   }
 
@@ -442,6 +447,7 @@ class RoomData { // saved room layout or community lookbook
       'updated_at': savedAt.toIso8601String(),
       if (spaces != null) 'spaces': spaces!.map((s) => s.toMap()).toList(),
       if (openings != null) 'openings': openings!.map((o) => o.toMap()).toList(),
+      if (base != null) 'base': base,
     };
   }
 
@@ -462,6 +468,7 @@ class RoomData { // saved room layout or community lookbook
       savedAt: DateTime.tryParse((m['updated_at'] as String?) ?? '') ?? DateTime.now(),
       spaces: m['spaces'] == null ? null : [for (final s in m['spaces'] as List) SpaceData.fromMap(Map<String, dynamic>.from(s as Map))],
       openings: m['openings'] == null ? null : [for (final o in m['openings'] as List) Opening.fromMap(Map<String, dynamic>.from(o as Map))],
+      base: m['base'] == null ? null : [for (final v in m['base'] as List) (v as num).toDouble()],
     );
   }
 }

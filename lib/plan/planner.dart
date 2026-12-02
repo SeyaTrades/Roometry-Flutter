@@ -513,22 +513,29 @@ class Planner {
 
   /// Adopt new geometry: shift everything so the plan starts at 0,0, update the overall
   /// size, keep the doors and windows on their walls and move furniture back onto the floor.
-  RoomData withLayout(RoomData room, List<SpaceData> spaces, List<Opening>? openings, {double? ceilH}) {
+  RoomData withLayout(RoomData room, List<SpaceData> spaces, List<Opening>? openings, {double? ceilH, List<double>? base}) {
     final b = bboxOf([for (final s in spaces) s.poly]);
     final dx = -b[0], dy = -b[1];
     Pt shift(Pt p) => Pt(r2(p.x + dx), r2(p.y + dy));
     final next = [for (final s in spaces) s.withPoly([for (final p in s.poly) shift(p)])];
-    final single = next.length == 1 && next[0].poly.length == 4 && next[0].id == 'main' && next[0].name == 'Main Room';
-    final base = openings ?? ((single && dx == 0 && dy == 0) ? null : layoutOf(room).openings);
+    final w = r2(b[2] - b[0]), d = r2(b[3] - b[1]);
+    // The original room moves with the plan when it is shifted back to 0,0.
+    final o = base ?? baseOf(room);
+    final origin = [r2(o[0] + dx), r2(o[1] + dy), o[2], o[3]];
+    final whole = origin[0].abs() < 0.5 && origin[1].abs() < 0.5 && (origin[2] - w).abs() < 0.5 && (origin[3] - d).abs() < 0.5;
+    final single = whole && next.length == 1 && next[0].poly.length == 4 && next[0].id == 'main' && next[0].name == 'Main Room';
+    final keep = openings ?? ((single && dx == 0 && dy == 0) ? null : layoutOf(room).openings);
     final ch = ceilH ?? room.ceilH;
     var out = room.copyWith(
       ceilH: ch,
-      roomW: r2(b[2] - b[0]),
-      roomD: r2(b[3] - b[1]),
+      roomW: w,
+      roomD: d,
+      base: single ? null : origin,
+      clearBase: single,
       spaces: single ? null : next,
       clearSpaces: single,
-      openings: base == null ? null : [for (final o in base) o.copyWith(x: r2(o.x + dx), y: r2(o.y + dy))],
-      clearOpenings: base == null,
+      openings: keep == null ? null : [for (final o in keep) o.copyWith(x: r2(o.x + dx), y: r2(o.y + dy))],
+      clearOpenings: keep == null,
       stickers: [for (final s in room.stickers) s.copyWith(xCm: s.xCm + dx, yCm: s.yCm + dy)],
     );
     if (out.openings != null) out = out.copyWith(openings: _clampOpenings(out.openings, ch));
@@ -547,12 +554,28 @@ class Planner {
     final openings = room.openings == null
         ? null
         : reconcileOpenings(polys, [for (final o in room.openings!) o.copyWith(x: (o.x * sx).roundToDouble(), y: (o.y * sy).roundToDouble())]).openings;
-    return withLayout(room, [for (int n = 0; n < lay.spaces.length; n++) lay.spaces[n].withPoly(polys[n])], openings, ceilH: h);
+    final o = baseOf(room); // the original room scales with the plan
+    final base = [(o[0] * sx).roundToDouble(), (o[1] * sy).roundToDouble(), (o[2] * sx).roundToDouble(), (o[3] * sy).roundToDouble()];
+    return withLayout(room, [for (int n = 0; n < lay.spaces.length; n++) lay.spaces[n].withPoly(polys[n])], openings, ceilH: h, base: base);
   }
 
-  RoomData resetPlan(RoomData room) {
-    final st = studioOf(room);
-    return resize(room.copyWith(clearSpaces: true, clearOpenings: true), st.defW, st.defD, room.ceilH);
+  /// The room as it was before walls were dragged or spaces added, as [x, y, w, d] in the
+  /// plan's current coordinates. Reset Floor Plan goes back to it.
+  List<double> baseOf(RoomData room) {
+    if (room.base != null) return room.base!;
+    if (room.spaces != null) return largestRect(layoutOf(room).polys.first) ?? [0, 0, room.roomW, room.roomD];
+    return [0, 0, room.roomW, room.roomD];
+  }
+
+  /// Back to the original room: added spaces and dragged-out parts go, along with the
+  /// furniture standing in them; furniture in the original room stays.
+  ({RoomData room, int removed}) resetPlan(RoomData room) {
+    final b = baseOf(room);
+    bool inside(StickerData s) => s.xCm >= b[0] - 0.5 && s.xCm <= b[0] + b[2] + 0.5 && s.yCm >= b[1] - 0.5 && s.yCm <= b[1] + b[3] + 0.5;
+    final kept = [for (final s in room.stickers) if (inside(s)) s];
+    final main = SpaceData(id: 'main', name: 'Main Room', poly: rectPoly(b[0], b[1], b[2], b[3]));
+    final next = withLayout(room.copyWith(stickers: kept, clearBase: true, clearOpenings: true), [main], const [], base: b);
+    return (room: next.copyWith(clearOpenings: true), removed: room.stickers.length - kept.length);
   }
 
   // ------------------------------------------------------------------ wall views
