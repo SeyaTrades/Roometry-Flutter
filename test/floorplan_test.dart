@@ -2,12 +2,12 @@
 // React Native app's tests/floorplan.test.cjs, run against the Dart port.
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:veneer_test/data/app_ctrl.dart';
-import 'package:veneer_test/data/app_data.dart';
-import 'package:veneer_test/data/app_repo.dart';
-import 'package:veneer_test/data/catalog.dart';
-import 'package:veneer_test/plan/geometry.dart';
-import 'package:veneer_test/plan/planner.dart';
+import 'package:roometry_flutter/data/app_ctrl.dart';
+import 'package:roometry_flutter/data/app_data.dart';
+import 'package:roometry_flutter/data/app_repo.dart';
+import 'package:roometry_flutter/data/catalog.dart';
+import 'package:roometry_flutter/plan/geometry.dart';
+import 'package:roometry_flutter/plan/planner.dart';
 
 final cat = Catalog.parse(File('assets/catalog.json').readAsStringSync());
 final P = Planner(cat.items, cat.studios);

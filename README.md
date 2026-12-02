@@ -1,6 +1,6 @@
-# Roometry Room Planner · Flutter
+# Roometry (Flutter)
 
-[Open the Flutter room planner](https://veneer-flutter.vercel.app) · [React Native version](https://github.com/SeyaTrades/veneer-react-native)
+[Open the Flutter room planner](https://roometry-flutter.vercel.app) · [React Native version](https://github.com/SeyaTrades/Roometry-React)
 
 Will a sofa fit next to your table? Pick a room in **Studio**, tap a piece of furniture, and drag it into place. Switch from **Top Plan** to **Wall** to see how it looks from the side. The total at the top uses sample prices in pesos. The catalog has the same 100 pieces, pictures and store links as the React Native app (`assets/catalog.json`).
 
