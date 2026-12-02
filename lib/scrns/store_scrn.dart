@@ -161,7 +161,7 @@ class _StoreScrnState extends State<StoreScrn> {
         children: [
           AspectRatio(
             aspectRatio: 1.5,
-            child: RoomView(room: room, studio: studio, findItem: widget.ctrl.itemById, mode: _cardView, unit: unit, readOnly: true),
+            child: RoomView(room: room, studio: studio, planner: widget.ctrl.plan, mode: _cardView, unit: unit, readOnly: true),
           ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -180,7 +180,7 @@ class _StoreScrnState extends State<StoreScrn> {
                   ],
                 ),
                 const SizedBox(height: 3),
-                Text('${studio.name} • ${UnitCfg.fmtRoom(room.roomW, room.roomD, unit)}', style: const TextStyle(fontSize: 11, color: PalCfg.muted)),
+                Text('${studio.name} • ${widget.ctrl.plan.roomSize(room, unit)}', style: const TextStyle(fontSize: 11, color: PalCfg.muted)),
                 Text('${room.stickers.length} items • Est. ${UiCfg.fmtPeso(cost)}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: overCap ? PalCfg.warn : PalCfg.accent)),
                 const SizedBox(height: 10),
                 Wrap(

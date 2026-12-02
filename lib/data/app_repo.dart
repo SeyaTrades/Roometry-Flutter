@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_data.dart';
-import 'seed_data.dart';
+import 'catalog.dart';
 
 abstract class AuthRepo { // auth contract for local mock or supabase swap
   Future<UserData?> curUser(); // returns null when running in guest mode
@@ -68,17 +68,17 @@ class AuthDisk implements AuthRepo { // local mock auth backed by shared_prefere
   }
 }
 
-class ItemDisk implements ItemRepo { // serves local seed catalog until supabase tables exist
+class ItemDisk implements ItemRepo { // serves the bundled catalog until supabase tables exist
   @override
   Future<List<StudioRef>> pullStudios() async {
     // TODO(db): select studios from supabase
-    return SeedData.studios;
+    return (await Catalog.load()).studios;
   }
 
   @override
   Future<List<ItemData>> pullItems() async {
     // TODO(db): select catalog_items joined with store_listings
-    return SeedData.items;
+    return (await Catalog.load()).items;
   }
 }
 
@@ -110,7 +110,7 @@ class RoomDisk implements RoomRepo { // persists saved rooms & merges user publi
     // TODO(db): select saved_rooms where is_public = true
     final all = await _readAll();
     final userPublic = all.where((r) => r.isPublic).toList();
-    return [...userPublic, ...SeedData.lookbooks];
+    return [...userPublic, ...(await Catalog.load()).lookbooks];
   }
 
   @override

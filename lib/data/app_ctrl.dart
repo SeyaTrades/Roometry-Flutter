@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../core/app_cfg.dart';
+import '../plan/geometry.dart';
+import '../plan/planner.dart';
 import 'app_data.dart';
 import 'app_repo.dart';
 
@@ -20,6 +22,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
   List<ItemData> items = [];
   List<RoomData> savedRooms = [];
   List<RoomData> lookbooks = [];
+  Planner plan = Planner(const [], const [StudioRef(id: 'std_blank', name: 'Blank Studio', kind: RoomKind.blank, wallHex: 0xFFF2EFE9, floorHex: 0xFFD9CFC1)]);
 
   UserData? curUser;
   PrefData prefs = const PrefData();
@@ -30,6 +33,16 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
   bool inLoad = true;
   bool inSave = false;
   bool hasDraft = false;
+
+  // Floor Plan Maker
+  bool maker = false;
+  PlanPick? pick; // the wall piece, space or opening chosen in the maker
+  String? viewSpace; // the space the wall views look from
+  RoomData? preview; // the plan as it is while a wall is being dragged
+
+  // A short message for the screen to show; `noticeN` goes up each time.
+  String? notice;
+  int noticeN = 0;
 
   RoomData curRoom = RoomData(
     id: 'draft_init',
@@ -54,7 +67,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     return curRoom.stickers.where((s) => s.id == curId).firstOrNull;
   }
 
-  ItemData? itemById(String id) => items.where((i) => i.id == id).firstOrNull;
+  ItemData? itemById(String id) => plan.items[id];
 
   double get roomCost {
     double sum = 0;
@@ -77,6 +90,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
 
     studios = await itemRepo.pullStudios();
     items = await itemRepo.pullItems();
+    plan = Planner(items, studios);
     prefs = await prefRepo.pullPrefs();
     curUser = await authRepo.curUser();
     lookbooks = await roomRepo.pullPublic();
@@ -89,9 +103,24 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     notifyListeners();
   }
 
+  void say(String text) {
+    notice = text;
+    noticeN++;
+    notifyListeners();
+  }
+
+  void _draft(RoomData next) {
+    curRoom = next;
+    hasDraft = true;
+  }
+
   void setMode(StageMode mode) {
     if (stageMode == mode) return;
     stageMode = mode;
+    if (mode == StageMode.wall) {
+      maker = false;
+      pick = null;
+    }
     notifyListeners();
   }
 
@@ -118,119 +147,82 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     notifyListeners();
   }
 
-  StickerData _clampItem(StickerData s, ItemData? item, RoomData room) { // binds rotated footprint inside room walls & ceiling
-    if (item == null) return s;
-    final halfW = item.planW(s.rotDeg) / 2;
-    final halfD = item.planD(s.rotDeg) / 2;
-    final minX = halfW;
-    final maxX = room.roomW - halfW;
-    final minY = halfD;
-    final maxY = room.roomD - halfD;
-    final maxElev = (room.ceilH - item.hCm).clamp(0.0, room.ceilH);
-
-    final cx = minX >= maxX ? room.roomW / 2 : s.xCm.clamp(minX, maxX);
-    final cy = minY >= maxY ? room.roomD / 2 : s.yCm.clamp(minY, maxY);
-    final ce = s.elevCm.clamp(0.0, maxElev);
-    return s.copyWith(xCm: cx, yCm: cy, elevCm: ce);
-  }
+  // ------------------------------------------------------------------ furniture
+  StickerData? _sticker(String id) => curRoom.stickers.where((s) => s.id == id).firstOrNull;
 
   void setRoomDim(double wCm, double dCm, double hCm) {
-    final cw = wCm.clamp(StageCfg.minRoom, StageCfg.maxRoom);
-    final cd = dCm.clamp(StageCfg.minRoom, StageCfg.maxRoom);
-    final ch = hCm.clamp(StageCfg.minCeil, StageCfg.maxCeil);
-    final resized = curRoom.copyWith(roomW: cw, roomD: cd, ceilH: ch);
-    final clamped = [
-      for (final s in resized.stickers) _clampItem(s, itemById(s.itemId), resized),
-    ];
-    curRoom = resized.copyWith(stickers: clamped);
-    hasDraft = true;
+    _draft(plan.resize(curRoom, wCm, dCm, hCm));
+    pick = null;
     notifyListeners();
   }
 
   void dropSticker(ItemData item) {
-    final id = 'stk_${DateTime.now().microsecondsSinceEpoch}';
-    final sameZone = curRoom.stickers.where((s) => s.zIdx >= item.spawnZ && s.zIdx < item.spawnZ + 9);
-    final nextZ = sameZone.isEmpty ? item.spawnZ : sameZone.map((s) => s.zIdx).reduce((a, b) => a > b ? a : b) + 1;
-    final offset = (curRoom.stickers.length % 5 - 2) * 20.0; // staggers repeated drops 20 cm apart
-    final rawY = item.zone == PlaceZone.wall ? (item.dCm / 2) + 2 : (curRoom.roomD / 2) + offset;
-
-    final raw = StickerData(
-      id: id,
-      itemId: item.id,
-      xCm: UnitCfg.snapCm((curRoom.roomW / 2) + offset, prefs.unit, on: prefs.snapOn),
-      yCm: UnitCfg.snapCm(rawY, prefs.unit, on: prefs.snapOn),
-      elevCm: item.defElev,
-      zIdx: nextZ,
-    );
-    curRoom = curRoom.copyWith(stickers: [...curRoom.stickers, _clampItem(raw, item, curRoom)]);
-    curId = id;
+    final s = plan.spawn(curRoom, item, prefs);
+    _draft(curRoom.copyWith(stickers: [...curRoom.stickers, s]));
+    curId = s.id;
     panMode = false; // auto-exits pan mode so user can immediately drag the dropped piece
-    hasDraft = true;
     notifyListeners();
   }
 
-  void moveItem(String id, double xCm, double yCm, {bool doSnap = true}) {
-    final next = curRoom.stickers.map((s) {
-      if (s.id != id || s.isLocked) return s;
-      final sx = doSnap ? UnitCfg.snapCm(xCm, prefs.unit, on: prefs.snapOn) : xCm;
-      final sy = doSnap ? UnitCfg.snapCm(yCm, prefs.unit, on: prefs.snapOn) : yCm;
-      return _clampItem(s.copyWith(xCm: sx, yCm: sy), itemById(s.itemId), curRoom);
-    }).toList();
-    curRoom = curRoom.copyWith(stickers: next);
-    hasDraft = true;
+  /// Move, lift or turn a piece with everything stacked on it. False when it does not fit.
+  bool _move(String id, {double? xCm, double? yCm, double? elevCm, int? rotDeg, String? blocked}) {
+    final s = _sticker(id);
+    if (s == null || s.isLocked) return false;
+    final r = plan.moveItem(curRoom, id, xCm: xCm, yCm: yCm, elevCm: elevCm, rotDeg: rotDeg);
+    if (r == null) {
+      say(blocked ?? 'Something is in the way there.');
+      return false;
+    }
+    _draft(curRoom.copyWith(stickers: r.stickers));
     notifyListeners();
+    return true;
   }
 
-  void setCoords(String id, {double? xCm, double? yCm, double? elevCm}) {
-    final next = curRoom.stickers.map((s) {
-      if (s.id != id || s.isLocked) return s;
-      return _clampItem(
-        s.copyWith(xCm: xCm ?? s.xCm, yCm: yCm ?? s.yCm, elevCm: elevCm ?? s.elevCm),
-        itemById(s.itemId),
-        curRoom,
+  void moveItem(String id, double xCm, double yCm, {bool doSnap = true}) => _move(
+        id,
+        xCm: doSnap ? UnitCfg.snapCm(xCm, prefs.unit, on: prefs.snapOn) : xCm,
+        yCm: doSnap ? UnitCfg.snapCm(yCm, prefs.unit, on: prefs.snapOn) : yCm,
       );
-    }).toList();
-    curRoom = curRoom.copyWith(stickers: next);
-    hasDraft = true;
-    notifyListeners();
-  }
+
+  /// The stage hands back where a dragged piece ended up (already checked against the plan).
+  void commitMove(StickerData next) => _move(next.id, xCm: next.xCm, yCm: next.yCm, elevCm: next.elevCm);
+
+  void setCoords(String id, {double? xCm, double? yCm, double? elevCm}) => _move(id, xCm: xCm, yCm: yCm, elevCm: elevCm);
 
   void nudgeItem(String id, double dxCm, double dyCm, {double dElev = 0}) {
-    final s = curRoom.stickers.where((e) => e.id == id).firstOrNull;
+    final s = _sticker(id);
     if (s == null || s.isLocked) return;
-    setCoords(id, xCm: s.xCm + dxCm, yCm: s.yCm + dyCm, elevCm: s.elevCm + dElev);
+    _move(id, xCm: s.xCm + dxCm, yCm: s.yCm + dyCm, elevCm: dElev == 0 ? null : s.elevCm + dElev);
   }
 
   void turnItem(String id) { // rotates 90 deg clockwise in Top Plan & updates NESW projection
-    final next = curRoom.stickers.map((s) {
-      if (s.id != id || s.isLocked) return s;
-      final item = itemById(s.itemId);
-      final nextDeg = (s.rotDeg + 90) % 360;
-      return _clampItem(s.copyWith(rotDeg: nextDeg), item, curRoom);
-    }).toList();
-    curRoom = curRoom.copyWith(stickers: next);
-    hasDraft = true;
-    notifyListeners();
+    final s = _sticker(id);
+    if (s == null) return;
+    _move(id, rotDeg: (s.rotDeg + 90) % 360, blocked: 'There is no room to turn that here.');
   }
 
   void toggleLock(String id) {
-    final next = curRoom.stickers.map((s) => s.id == id ? s.copyWith(isLocked: !s.isLocked) : s).toList();
-    curRoom = curRoom.copyWith(stickers: next);
-    hasDraft = true;
+    _draft(curRoom.copyWith(stickers: [for (final s in curRoom.stickers) s.id == id ? s.copyWith(isLocked: !s.isLocked) : s]));
     notifyListeners();
   }
 
   void copySticker(String id) {
-    final src = curRoom.stickers.where((s) => s.id == id).firstOrNull;
+    final src = _sticker(id);
     if (src == null) return;
-    final item = itemById(src.itemId);
-    final newId = 'stk_${DateTime.now().microsecondsSinceEpoch}';
-    final topZ = curRoom.stickers.map((s) => s.zIdx).reduce((a, b) => a > b ? a : b) + 1;
-    final shift = src.xCm > curRoom.roomW * 0.75 ? -25.0 : 25.0; // nudges inward if near east wall
-    final dupe = _clampItem(src.copyWith(id: newId, xCm: src.xCm + shift, isLocked: false, zIdx: topZ), item, curRoom);
-    curRoom = curRoom.copyWith(stickers: [...curRoom.stickers, dupe]);
-    curId = newId;
-    hasDraft = true;
+    final dupe = plan.duplicate(src, curRoom);
+    _draft(curRoom.copyWith(stickers: [...curRoom.stickers, dupe]));
+    curId = dupe.id;
+    notifyListeners();
+  }
+
+  /// Put another of the same piece on top of this one.
+  void stackItem(String id) {
+    final src = _sticker(id);
+    if (src == null || src.isLocked) return;
+    final c = plan.stackCopy(src, curRoom);
+    if (c == null) return say('There is no room to stack another on top of that.');
+    _draft(curRoom.copyWith(stickers: [...curRoom.stickers, c]));
+    curId = c.id;
     notifyListeners();
   }
 
@@ -246,36 +238,152 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     final reindexed = [
       for (int i = 0; i < sorted.length; i++) sorted[i].copyWith(zIdx: i),
     ]; // re-indexing guarantees 1 step crosses 1 neighbor
-    curRoom = curRoom.copyWith(stickers: reindexed);
-    hasDraft = true;
+    _draft(curRoom.copyWith(stickers: reindexed));
     notifyListeners();
   }
 
   void cutSticker(String id) {
-    final target = curRoom.stickers.where((s) => s.id == id).firstOrNull;
+    final target = _sticker(id);
     if (target == null || target.isLocked) return; // locked items ignore delete
-    final next = curRoom.stickers.where((s) => s.id != id).toList();
-    curRoom = curRoom.copyWith(stickers: next);
+    final fallen = plan.descendants(curRoom, id);
+    var next = curRoom.copyWith(stickers: curRoom.stickers.where((s) => s.id != id).toList());
+    if (fallen.isNotEmpty) next = plan.dropFallen(next, fallen);
+    _draft(next);
     if (curId == id) curId = null;
-    hasDraft = true;
     notifyListeners();
   }
 
+  String? stackedOn(StickerData s) {
+    if (s.onId == null) return null;
+    final p = _sticker(s.onId!);
+    return p == null ? null : itemById(p.itemId)?.name;
+  }
+
+  // ------------------------------------------------------------------ floor plan maker
+  void toggleMaker([bool? on]) {
+    maker = on ?? !maker;
+    pick = null;
+    preview = null;
+    stageMode = StageMode.plan;
+    curId = null;
+    panMode = false;
+    notifyListeners();
+  }
+
+  void setPick(PlanPick? p) {
+    pick = p;
+    notifyListeners();
+  }
+
+  void setViewSpace(String? id) {
+    viewSpace = id;
+    curId = null;
+    notifyListeners();
+  }
+
+  void setPreview(RoomData? room) {
+    if (identical(preview, room)) return;
+    preview = room;
+    notifyListeners();
+  }
+
+  void _commit(PlanEdit edit, [PlanPick? Function(double dx, double dy, RoomData next)? pickAfter]) {
+    if (edit.error != null) return say(reasonText(edit.error));
+    final r = plan.commitEdit(curRoom, edit);
+    _draft(r.room);
+    if (curId != null && !r.room.stickers.any((s) => s.id == curId)) curId = null;
+    pick = pickAfter?.call(r.dx, r.dy, r.room);
+    preview = null;
+    final notes = <String>[
+      if (edit.dropped > 0) '${edit.dropped} ${edit.dropped == 1 ? 'door or window' : 'doors and windows'} no longer fit',
+      if (r.moved > 0) '${r.moved} ${r.moved == 1 ? 'item' : 'items'} moved onto the floor',
+    ];
+    if (notes.isNotEmpty) return say(notes.join(' · '));
+    notifyListeners();
+  }
+
+  void _withOpenings(List<Opening> list, PlanPick? p) {
+    _draft(curRoom.copyWith(openings: list));
+    pick = p;
+    notifyListeners();
+  }
+
+  void planSection(int s, int e, double t0, double t1, double d) {
+    final edge = plan.layoutOf(curRoom).edges[s][e];
+    _commit(plan.sectionEdit(curRoom, s, e, t0, t1, d), (dx, dy, _) {
+      final axis = edge.dir == 'h' ? edge.ny : edge.nx;
+      final p0 = posAt(edge, t0), p1 = posAt(edge, t1);
+      final lo = p0 < p1 ? p0 : p1, hi = p0 < p1 ? p1 : p0;
+      return edge.dir == 'h'
+          ? PlanPick.wall('h', edge.coord + d * axis + dy, lo + dx, hi + dx)
+          : PlanPick.wall('v', edge.coord + d * axis + dx, lo + dy, hi + dy);
+    });
+  }
+
+  void planCorner(int s, int v, double dx, double dy) => _commit(plan.cornerEdit(curRoom, s, v, dx, dy));
+
+  void planShape(int s, String kind) => _commit(plan.shapeEdit(curRoom, s, kind));
+
+  void planAddSpace(int s, int e, String shape, double w, double d, double offset, {bool door = false}) {
+    final edit = plan.addSpaceEdit(curRoom, s, e, shape, w, d, offset, door: door);
+    // With a door, leave it selected so it can be dragged to where it should go.
+    _commit(edit, (_, _, next) => edit.doorId != null ? PlanPick.opening(edit.doorId) : PlanPick.space(next.spaces!.last.id));
+  }
+
+  void planLink(int s) {
+    final r = plan.linkEdit(curRoom, s);
+    if (r.error != null) return say(reasonText(r.error));
+    _withOpenings(r.openings!, PlanPick.opening(r.id));
+  }
+
+  void planRemoveSpace(int s) => _commit(plan.removeSpaceEdit(curRoom, s));
+
+  void planAddOpening(String kind) {
+    final r = plan.addOpening(curRoom, kind, pick);
+    if (r.error != null) return say(reasonText(r.error));
+    _withOpenings(r.openings!, PlanPick.opening(r.id));
+  }
+
+  void planSetOpening(String id, Opening Function(Opening) change) {
+    final r = plan.setOpening(curRoom, id, change);
+    if (r.error != null) return say('That does not fit on the wall.');
+    _withOpenings(r.openings!, pick);
+  }
+
+  void planDragOpening(String id, double x, double y) {
+    final list = plan.dragOpening(curRoom, id, x, y);
+    if (list != null) _withOpenings(list, PlanPick.opening(id));
+  }
+
+  void planRemoveOpening(String id) => _withOpenings([for (final o in plan.layoutOf(curRoom).openings) if (o.id != id) o], null);
+
+  /// Back to the room type's own rectangle, walls and windows. Furniture stays.
+  void planReset() {
+    final before = curRoom.stickers;
+    final next = plan.resetPlan(curRoom);
+    int moved = 0;
+    for (int i = 0; i < next.stickers.length && i < before.length; i++) {
+      if ((before[i].xCm - next.stickers[i].xCm).abs() > 0.5 || (before[i].yCm - next.stickers[i].yCm).abs() > 0.5) moved++;
+    }
+    _draft(next);
+    pick = null;
+    preview = null;
+    say(moved > 0 ? 'Floor plan reset · $moved ${moved == 1 ? 'item' : 'items'} moved onto the floor' : 'Floor plan reset');
+  }
+
+  // ------------------------------------------------------------------ rooms
   void setTitle(String title) {
-    curRoom = curRoom.copyWith(title: title.trim().isEmpty ? 'Untitled Room' : title.trim());
-    hasDraft = true;
+    _draft(curRoom.copyWith(title: title.trim().isEmpty ? 'Untitled Room' : title.trim()));
     notifyListeners();
   }
 
   void setBudget(double? cap) {
-    curRoom = curRoom.copyWith(budgetCap: cap, clearCap: cap == null);
-    hasDraft = true;
+    _draft(curRoom.copyWith(budgetCap: cap, clearCap: cap == null));
     notifyListeners();
   }
 
   void setPublic(bool val) {
-    curRoom = curRoom.copyWith(isPublic: val);
-    hasDraft = true;
+    _draft(curRoom.copyWith(isPublic: val));
     notifyListeners();
   }
 
@@ -298,13 +406,12 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     }
     final st = studios.firstWhere((s) => s.id == studioId, orElse: () => curStudio);
     curId = null;
+    pick = null;
+    preview = null;
+    viewSpace = null;
     if (keepItems) {
-      final resized = curRoom.copyWith(studioId: studioId, roomW: st.defW, roomD: st.defD, ceilH: st.defH);
-      final clamped = [
-        for (final s in resized.stickers) _clampItem(s, itemById(s.itemId), resized),
-      ];
-      curRoom = resized.copyWith(stickers: clamped);
-      hasDraft = true;
+      final base = curRoom.copyWith(studioId: studioId, clearSpaces: true, clearOpenings: true);
+      _draft(plan.resize(base, st.defW, st.defD, st.defH));
     } else {
       hasDraft = false;
       curRoom = RoomData(
@@ -345,29 +452,30 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
 
   void loadRoom(RoomData room) {
     curId = null;
+    pick = null;
+    preview = null;
+    viewSpace = null;
     curRoom = room;
     hasDraft = false;
     notifyListeners();
   }
 
   void cloneRoom(RoomData room) {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final cloned = [
-      for (int i = 0; i < room.stickers.length; i++) room.stickers[i].copyWith(id: 'stk_${now}_$i', isLocked: false),
-    ];
+    final ids = {for (final s in room.stickers) s.id: uid('stk')};
     curId = null;
-    curRoom = RoomData(
-      id: 'draft_$now',
+    pick = null;
+    preview = null;
+    viewSpace = null;
+    curRoom = room.copyWith(
+      id: uid('draft'),
       userId: curUser?.id ?? 'guest',
-      studioId: room.studioId,
       title: _uniqueTitle('${room.title} Remix'),
-      roomW: room.roomW,
-      roomD: room.roomD,
-      ceilH: room.ceilH,
-      budgetCap: room.budgetCap,
       isPublic: false,
       cloneFrom: room.id,
-      stickers: cloned,
+      stickers: [
+        for (final s in room.stickers)
+          s.copyWith(id: ids[s.id], isLocked: false, onId: s.onId == null ? null : ids[s.onId], clearOn: s.onId == null || ids[s.onId] == null),
+      ],
       savedAt: DateTime.now(),
     );
     hasDraft = true;

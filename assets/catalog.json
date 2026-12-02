@@ -1,0 +1,5181 @@
+{
+  "studios": [
+    {
+      "id": "std_blank",
+      "name": "Blank Studio",
+      "kind": "blank",
+      "floor": "#d9cfc1",
+      "wall": "#f2efe9",
+      "roomW": 400.0,
+      "roomD": 400.0,
+      "ceilH": 260.0
+    },
+    {
+      "id": "std_living",
+      "name": "Living Room",
+      "kind": "living",
+      "floor": "#c7a987",
+      "wall": "#ede8df",
+      "roomW": 450.0,
+      "roomD": 380.0,
+      "ceilH": 260.0
+    },
+    {
+      "id": "std_bed",
+      "name": "Bedroom",
+      "kind": "bedroom",
+      "floor": "#bfa282",
+      "wall": "#e6ece8",
+      "roomW": 340.0,
+      "roomD": 320.0,
+      "ceilH": 260.0
+    },
+    {
+      "id": "std_kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "floor": "#cfd2cd",
+      "wall": "#f4f6f6",
+      "roomW": 300.0,
+      "roomD": 240.0,
+      "ceilH": 260.0
+    },
+    {
+      "id": "std_dining",
+      "name": "Dining Room",
+      "kind": "dining",
+      "floor": "#b89778",
+      "wall": "#f1e7dd",
+      "roomW": 360.0,
+      "roomD": 320.0,
+      "ceilH": 260.0
+    }
+  ],
+  "items": [
+    {
+      "id": "itm_sofa",
+      "name": "KLIPPAN Loveseat",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "sofa_love",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 180.0,
+      "dCm": 88.0,
+      "hCm": 66.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 14250.0,
+      "listings": [
+        {
+          "id": "l1",
+          "store": "IKEA PH",
+          "regPrice": 14999.0,
+          "salePrice": null,
+          "bestPrice": 14999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/klippan-loveseat-vissle-gray-s49010615/"
+        },
+        {
+          "id": "l2",
+          "store": "Shopee Mall",
+          "regPrice": 15800.0,
+          "salePrice": 14250.0,
+          "bestPrice": 14250.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=2%20seater%20fabric%20loveseat%20sofa"
+        }
+      ]
+    },
+    {
+      "id": "itm_armchair",
+      "name": "POÄNG Armchair",
+      "cat": "Chairs",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "chair_lounge",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 68.0,
+      "dCm": 82.0,
+      "hCm": 100.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 4899.0,
+      "listings": [
+        {
+          "id": "l3",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=POANG%20armchair"
+        },
+        {
+          "id": "l4",
+          "store": "Lazada",
+          "regPrice": 5499.0,
+          "salePrice": 4899.0,
+          "bestPrice": 4899.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=bentwood%20lounge%20armchair"
+        }
+      ]
+    },
+    {
+      "id": "itm_dchair",
+      "name": "PINNTORP Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "chair_dining",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 45.0,
+      "dCm": 50.0,
+      "hCm": 84.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2375.0,
+      "listings": [
+        {
+          "id": "l5",
+          "store": "IKEA PH",
+          "regPrice": 2499.0,
+          "salePrice": null,
+          "bestPrice": 2499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=PINNTORP%20chair"
+        },
+        {
+          "id": "l6",
+          "store": "Mandaue",
+          "regPrice": 2795.0,
+          "salePrice": 2375.0,
+          "bestPrice": 2375.0,
+          "promoTag": "15% OFF",
+          "url": "https://mandauefoam.ph/search?q=dining%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_bed",
+      "name": "SLATTUM Bed Frame",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "bed_frame",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 154.0,
+      "dCm": 206.0,
+      "hCm": 85.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 7690.0,
+      "listings": [
+        {
+          "id": "l7",
+          "store": "IKEA PH",
+          "regPrice": 7999.0,
+          "salePrice": null,
+          "bestPrice": 7999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/slattum-upholstered-bed-frame-vissle-dark-gray-80571246/"
+        },
+        {
+          "id": "l8",
+          "store": "Shopee Mall",
+          "regPrice": 8990.0,
+          "salePrice": 7690.0,
+          "bestPrice": 7690.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://shopee.ph/search?keyword=upholstered%20double%20bed%20frame"
+        }
+      ]
+    },
+    {
+      "id": "itm_dtable",
+      "name": "PINNTORP Table",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "table_dining",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 125.0,
+      "dCm": 75.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 7600.0,
+      "listings": [
+        {
+          "id": "l9",
+          "store": "IKEA PH",
+          "regPrice": 7999.0,
+          "salePrice": null,
+          "bestPrice": 7999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=PINNTORP%20table"
+        },
+        {
+          "id": "l10",
+          "store": "Mandaue",
+          "regPrice": 8950.0,
+          "salePrice": 7600.0,
+          "bestPrice": 7600.0,
+          "promoTag": "15% OFF",
+          "url": "https://mandauefoam.ph/search?q=dining%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_ctable",
+      "name": "LACK Coffee Table",
+      "cat": "Tables",
+      "rooms": [
+        "living"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "table_coffee",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 90.0,
+      "dCm": 55.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 1399.0,
+      "listings": [
+        {
+          "id": "l11",
+          "store": "IKEA PH",
+          "regPrice": 1499.0,
+          "salePrice": null,
+          "bestPrice": 1499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lack-coffee-table-white-70449906/"
+        },
+        {
+          "id": "l12",
+          "store": "Lazada",
+          "regPrice": 1750.0,
+          "salePrice": 1399.0,
+          "bestPrice": 1399.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=minimalist%20coffee%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_nstand",
+      "name": "KNARREVIK Nightstand",
+      "cat": "Tables",
+      "rooms": [
+        "bedroom",
+        "living"
+      ],
+      "styles": [
+        "Industrial",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "table_side",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 37.0,
+      "dCm": 28.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 549.0,
+      "listings": [
+        {
+          "id": "l13",
+          "store": "IKEA PH",
+          "regPrice": 599.0,
+          "salePrice": null,
+          "bestPrice": 599.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=KNARREVIK"
+        },
+        {
+          "id": "l14",
+          "store": "Shopee Mall",
+          "regPrice": 699.0,
+          "salePrice": 549.0,
+          "bestPrice": 549.0,
+          "promoTag": "BUNDLE",
+          "url": "https://shopee.ph/search?keyword=metal%20bedside%20nightstand"
+        }
+      ]
+    },
+    {
+      "id": "itm_tvunit",
+      "name": "LACK TV Unit",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "tv_unit",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 90.0,
+      "dCm": 26.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 2799.0,
+      "listings": [
+        {
+          "id": "l25",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/tv-stands-10810/"
+        },
+        {
+          "id": "l26",
+          "store": "Lazada",
+          "regPrice": 3299.0,
+          "salePrice": 2799.0,
+          "bestPrice": 2799.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=minimalist%20tv%20console%20bench"
+        }
+      ]
+    },
+    {
+      "id": "itm_shelf",
+      "name": "BILLY Bookcase",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "shelf_tall",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 80.0,
+      "dCm": 28.0,
+      "hCm": 202.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 3390.0,
+      "listings": [
+        {
+          "id": "l15",
+          "store": "IKEA PH",
+          "regPrice": 3499.0,
+          "salePrice": null,
+          "bestPrice": 3499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/billy-bookcases-58288/"
+        },
+        {
+          "id": "l16",
+          "store": "Lazada",
+          "regPrice": 3990.0,
+          "salePrice": 3390.0,
+          "bestPrice": 3390.0,
+          "promoTag": "FREE SHIP",
+          "url": "https://www.lazada.com.ph/catalog/?q=tall%20white%20bookcase"
+        }
+      ]
+    },
+    {
+      "id": "itm_dresser",
+      "name": "MALM 3-Drawer Chest",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom",
+        "living"
+      ],
+      "styles": [
+        "Minimalist",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "dresser_malm",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 80.0,
+      "dCm": 48.0,
+      "hCm": 78.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 5845.0,
+      "listings": [
+        {
+          "id": "l27",
+          "store": "IKEA PH",
+          "regPrice": 5999.0,
+          "salePrice": null,
+          "bestPrice": 5999.0,
+          "promoTag": null,
+          "url": "https://ikea.com/ph/en/p/malm-3-drawer-chest-white-90354643"
+        },
+        {
+          "id": "l28",
+          "store": "Mandaue",
+          "regPrice": 6495.0,
+          "salePrice": 5845.0,
+          "bestPrice": 5845.0,
+          "promoTag": "10% OFF",
+          "url": "https://mandauefoam.ph/search?q=chest%20of%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_wardrobe",
+      "name": "BRIMNES Wardrobe",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "wardrobe_tall",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 117.0,
+      "dCm": 50.0,
+      "hCm": 190.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 9999.0,
+      "listings": [
+        {
+          "id": "l29",
+          "store": "IKEA PH",
+          "regPrice": 11999.0,
+          "salePrice": 9999.0,
+          "bestPrice": 9999.0,
+          "promoTag": "FAMILY",
+          "url": "https://www.ikea.com/ph/en/p/brimnes-wardrobe-with-3-doors-white-10407928/"
+        },
+        {
+          "id": "l30",
+          "store": "Shopee Mall",
+          "regPrice": 11500.0,
+          "salePrice": 10200.0,
+          "bestPrice": 10200.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=3%20door%20wardrobe%20cabinet%20mirror"
+        }
+      ]
+    },
+    {
+      "id": "itm_knoxbase",
+      "name": "KNOXHULT Base & Sink",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "knox_base",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "wCm": 122.0,
+      "dCm": 61.0,
+      "hCm": 91.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 11100.0,
+      "listings": [
+        {
+          "id": "l31",
+          "store": "IKEA PH",
+          "regPrice": 11500.0,
+          "salePrice": null,
+          "bestPrice": 11500.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/knoxhult-base-cabinet-with-doors-and-drawer-white-70334236/"
+        },
+        {
+          "id": "l32",
+          "store": "Lazada",
+          "regPrice": 12400.0,
+          "salePrice": 11100.0,
+          "bestPrice": 11100.0,
+          "promoTag": "10% OFF",
+          "url": "https://www.lazada.com.ph/catalog/?q=kitchen%20sink%20base%20cabinet"
+        }
+      ]
+    },
+    {
+      "id": "itm_knoxwall",
+      "name": "KNOXHULT Wall Cabinet",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "knox_wall",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 120.0,
+      "dCm": 31.0,
+      "hCm": 75.0,
+      "defElev": 145.0,
+      "canFlip": true,
+      "spawnZ": 5,
+      "minPrice": 5790.0,
+      "listings": [
+        {
+          "id": "l33",
+          "store": "IKEA PH",
+          "regPrice": 6000.0,
+          "salePrice": null,
+          "bestPrice": 6000.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=KNOXHULT%20wall%20cabinet"
+        },
+        {
+          "id": "l34",
+          "store": "Shopee Mall",
+          "regPrice": 6490.0,
+          "salePrice": 5790.0,
+          "bestPrice": 5790.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=hanging%20kitchen%20wall%20cabinet"
+        }
+      ]
+    },
+    {
+      "id": "itm_island",
+      "name": "VADHOLMA Island",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Industrial",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "island_kit",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 126.0,
+      "dCm": 79.0,
+      "hCm": 90.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 24500.0,
+      "listings": [
+        {
+          "id": "l35",
+          "store": "IKEA PH",
+          "regPrice": 69999.0,
+          "salePrice": null,
+          "bestPrice": 69999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/vadholma-kitchen-island-black-oak-80359189/"
+        },
+        {
+          "id": "l36",
+          "store": "Mandaue",
+          "regPrice": 28900.0,
+          "salePrice": 24500.0,
+          "bestPrice": 24500.0,
+          "promoTag": "ALT PICK",
+          "url": "https://mandauefoam.ph/search?q=kitchen%20island"
+        }
+      ]
+    },
+    {
+      "id": "itm_lamp",
+      "name": "BARLAST Floor Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "lamp_floor",
+      "views": [
+        "front"
+      ],
+      "wCm": 34.0,
+      "dCm": 34.0,
+      "hCm": 150.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 449.0,
+      "listings": [
+        {
+          "id": "l17",
+          "store": "IKEA PH",
+          "regPrice": 499.0,
+          "salePrice": null,
+          "bestPrice": 499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/barlast-floor-lamp-black-white-30437806/"
+        },
+        {
+          "id": "l18",
+          "store": "Shopee Mall",
+          "regPrice": 599.0,
+          "salePrice": 449.0,
+          "bestPrice": 449.0,
+          "promoTag": "25% OFF",
+          "url": "https://shopee.ph/search?keyword=standing%20floor%20lamp%20minimalist"
+        }
+      ]
+    },
+    {
+      "id": "itm_pendant",
+      "name": "SINNERLIG Pendant",
+      "cat": "Lighting",
+      "rooms": [
+        "dining",
+        "kitchen",
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "ceiling",
+      "shapeKey": "lamp_pendant",
+      "views": [
+        "front"
+      ],
+      "wCm": 50.0,
+      "dCm": 50.0,
+      "hCm": 54.0,
+      "defElev": 190.0,
+      "canFlip": false,
+      "spawnZ": 18,
+      "minPrice": 1490.0,
+      "listings": [
+        {
+          "id": "l37",
+          "store": "IKEA PH",
+          "regPrice": 1999.0,
+          "salePrice": null,
+          "bestPrice": 1999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/sinnerlig-pendant-lamp-bamboo-handmade-80508537/"
+        },
+        {
+          "id": "l38",
+          "store": "Shopee Mall",
+          "regPrice": 1850.0,
+          "salePrice": 1490.0,
+          "bestPrice": 1490.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=woven%20bamboo%20pendant%20lamp"
+        }
+      ]
+    },
+    {
+      "id": "itm_rug",
+      "name": "STOENSE Area Rug",
+      "cat": "Rugs",
+      "rooms": [
+        "living",
+        "bedroom",
+        "dining"
+      ],
+      "styles": [
+        "Cozy",
+        "Minimalist"
+      ],
+      "zone": "rug",
+      "shapeKey": "rug_rect",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 195.0,
+      "dCm": 133.0,
+      "hCm": 2.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 0,
+      "minPrice": 3230.0,
+      "listings": [
+        {
+          "id": "l19",
+          "store": "IKEA PH",
+          "regPrice": 3499.0,
+          "salePrice": null,
+          "bestPrice": 3499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=STOENSE%20rug"
+        },
+        {
+          "id": "l20",
+          "store": "Mandaue",
+          "regPrice": 3800.0,
+          "salePrice": 3230.0,
+          "bestPrice": 3230.0,
+          "promoTag": "15% OFF",
+          "url": "https://mandauefoam.ph/search?q=area%20rug"
+        }
+      ]
+    },
+    {
+      "id": "itm_plant",
+      "name": "FEJKA Potted Bamboo",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "plant_tall",
+      "views": [
+        "front"
+      ],
+      "wCm": 45.0,
+      "dCm": 45.0,
+      "hCm": 120.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 1999.0,
+      "listings": [
+        {
+          "id": "l21",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=FEJKA%20bamboo"
+        },
+        {
+          "id": "l22",
+          "store": "Shopee Mall",
+          "regPrice": 2499.0,
+          "salePrice": 1999.0,
+          "bestPrice": 1999.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=tall%20faux%20bamboo%20potted%20plant"
+        }
+      ]
+    },
+    {
+      "id": "itm_mirror",
+      "name": "NISSEDAL Mirror",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "wall",
+      "shapeKey": "wall_mirror",
+      "views": [
+        "front"
+      ],
+      "wCm": 65.0,
+      "dCm": 4.0,
+      "hCm": 150.0,
+      "defElev": 50.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 2799.0,
+      "listings": [
+        {
+          "id": "l23",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/nissedal-mirror-white-10320322/"
+        },
+        {
+          "id": "l24",
+          "store": "Lazada",
+          "regPrice": 3200.0,
+          "salePrice": 2799.0,
+          "bestPrice": 2799.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=black%20frame%20wall%20mirror"
+        }
+      ]
+    },
+    {
+      "id": "itm_wshelf",
+      "name": "LACK Wall Shelf",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "shelf_wall",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 110.0,
+      "dCm": 26.0,
+      "hCm": 18.0,
+      "defElev": 135.0,
+      "canFlip": true,
+      "spawnZ": 5,
+      "minPrice": 499.0,
+      "listings": [
+        {
+          "id": "l39",
+          "store": "IKEA PH",
+          "regPrice": 899.0,
+          "salePrice": null,
+          "bestPrice": 899.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lack-wall-shelf-white-70282181/"
+        },
+        {
+          "id": "l40",
+          "store": "Shopee Mall",
+          "regPrice": 699.0,
+          "salePrice": 499.0,
+          "bestPrice": 499.0,
+          "promoTag": "28% OFF",
+          "url": "https://shopee.ph/search?keyword=floating%20white%20wall%20shelf"
+        }
+      ]
+    },
+    {
+      "id": "itm_sofa3",
+      "name": "LANDSKRONA 3-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "sofa_three",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 204.0,
+      "dCm": 89.0,
+      "hCm": 78.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 29990.0,
+      "listings": [
+        {
+          "id": "l41",
+          "store": "IKEA PH",
+          "regPrice": 30999.0,
+          "salePrice": null,
+          "bestPrice": 30999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/landskrona-sofa-gunnared-dark-gray-wood-s39270312/"
+        },
+        {
+          "id": "l42",
+          "store": "Lazada",
+          "regPrice": 33500.0,
+          "salePrice": 29990.0,
+          "bestPrice": 29990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=3%20seater%20fabric%20sofa"
+        }
+      ]
+    },
+    {
+      "id": "itm_stool",
+      "name": "FRANKLIN Bar Stool",
+      "cat": "Chairs",
+      "rooms": [
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Industrial",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "stool_bar",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 40.0,
+      "dCm": 42.0,
+      "hCm": 95.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 1790.0,
+      "listings": [
+        {
+          "id": "l43",
+          "store": "IKEA PH",
+          "regPrice": 1999.0,
+          "salePrice": null,
+          "bestPrice": 1999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/franklin-bar-stool-with-backrest-foldable-counter-height-white-white-10404878/"
+        },
+        {
+          "id": "l44",
+          "store": "Shopee Mall",
+          "regPrice": 2290.0,
+          "salePrice": 1790.0,
+          "bestPrice": 1790.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=foldable%20bar%20stool%20with%20backrest"
+        }
+      ]
+    },
+    {
+      "id": "itm_bed1",
+      "name": "TARVA Single Bed Frame",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "bed_single",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 97.0,
+      "dCm": 207.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 4905.0,
+      "listings": [
+        {
+          "id": "l45",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/tarva-bed-frame-pine-20354463/"
+        },
+        {
+          "id": "l46",
+          "store": "Mandaue",
+          "regPrice": 5450.0,
+          "salePrice": 4905.0,
+          "bestPrice": 4905.0,
+          "promoTag": "VOUCHER",
+          "url": "https://mandauefoam.ph/search?q=single%20bed%20frame%20pine"
+        }
+      ]
+    },
+    {
+      "id": "itm_sidetbl",
+      "name": "LACK Side Table",
+      "cat": "Tables",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "table_lackside",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 55.0,
+      "dCm": 55.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 599.0,
+      "listings": [
+        {
+          "id": "l47",
+          "store": "IKEA PH",
+          "regPrice": 599.0,
+          "salePrice": null,
+          "bestPrice": 599.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/lack-series-09063/"
+        },
+        {
+          "id": "l48",
+          "store": "Lazada",
+          "regPrice": 749.0,
+          "salePrice": 649.0,
+          "bestPrice": 649.0,
+          "promoTag": "15% OFF",
+          "url": "https://www.lazada.com.ph/catalog/?q=square%20side%20table%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_rtable",
+      "name": "DOCKSTA Round Dining Table",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "table_round",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 103.0,
+      "dCm": 103.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 9999.0,
+      "listings": [
+        {
+          "id": "l49",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/docksta-table-white-white-s79324997/"
+        },
+        {
+          "id": "l50",
+          "store": "Mandaue",
+          "regPrice": 10900.0,
+          "salePrice": null,
+          "bestPrice": 10900.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=round%20dining%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_desk",
+      "name": "MICKE Desk",
+      "cat": "Tables",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "desk_micke",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 105.0,
+      "dCm": 50.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 5290.0,
+      "listings": [
+        {
+          "id": "l51",
+          "store": "IKEA PH",
+          "regPrice": 5999.0,
+          "salePrice": null,
+          "bestPrice": 5999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/micke-desk-white-80354276/"
+        },
+        {
+          "id": "l52",
+          "store": "Shopee Mall",
+          "regPrice": 6490.0,
+          "salePrice": 5290.0,
+          "bestPrice": 5290.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=study%20desk%20with%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_kallax",
+      "name": "KALLAX Shelf Unit",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "shelf_kallax",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 77.0,
+      "dCm": 39.0,
+      "hCm": 147.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 4650.0,
+      "listings": [
+        {
+          "id": "l53",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/kallax-shelf-unit-white-20351884/"
+        },
+        {
+          "id": "l54",
+          "store": "Lazada",
+          "regPrice": 5600.0,
+          "salePrice": 4650.0,
+          "bestPrice": 4650.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=cube%20storage%20shelf%20unit"
+        }
+      ]
+    },
+    {
+      "id": "itm_besta",
+      "name": "BESTÅ TV Bench with Doors",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "floor",
+      "shapeKey": "tv_besta",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 180.0,
+      "dCm": 42.0,
+      "hCm": 38.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 13490.0,
+      "listings": [
+        {
+          "id": "l57",
+          "store": "IKEA PH",
+          "regPrice": 15150.0,
+          "salePrice": null,
+          "bestPrice": 15150.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/tv-stands-10810/"
+        },
+        {
+          "id": "l58",
+          "store": "Shopee Mall",
+          "regPrice": 15900.0,
+          "salePrice": 13490.0,
+          "bestPrice": 13490.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=low%20tv%20console%20cabinet%20dark%20brown"
+        }
+      ]
+    },
+    {
+      "id": "itm_cart",
+      "name": "RÅSKOG Trolley",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Industrial",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "cart_raskog",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 35.0,
+      "dCm": 45.0,
+      "hCm": 77.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 1390.0,
+      "listings": [
+        {
+          "id": "l59",
+          "store": "IKEA PH",
+          "regPrice": 1499.0,
+          "salePrice": null,
+          "bestPrice": 1499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/trolleys-fu005/"
+        },
+        {
+          "id": "l60",
+          "store": "Lazada",
+          "regPrice": 1690.0,
+          "salePrice": 1390.0,
+          "bestPrice": 1390.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=3%20tier%20rolling%20kitchen%20cart"
+        }
+      ]
+    },
+    {
+      "id": "itm_tlamp",
+      "name": "FADO Table Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom",
+        "dining"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "lamp_table",
+      "views": [
+        "front"
+      ],
+      "wCm": 25.0,
+      "dCm": 25.0,
+      "hCm": 34.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 1190.0,
+      "listings": [
+        {
+          "id": "l61",
+          "store": "IKEA PH",
+          "regPrice": 1299.0,
+          "salePrice": null,
+          "bestPrice": 1299.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/fado-table-lamp-white-40096374/"
+        },
+        {
+          "id": "l62",
+          "store": "Shopee Mall",
+          "regPrice": 1450.0,
+          "salePrice": 1190.0,
+          "bestPrice": 1190.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=round%20table%20lamp%20warm%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_rrug",
+      "name": "LOHALS Rug (133×195)",
+      "cat": "Rugs",
+      "rooms": [
+        "living",
+        "bedroom",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "rug",
+      "shapeKey": "rug_jute",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 133.0,
+      "dCm": 195.0,
+      "hCm": 2.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 0,
+      "minPrice": 4499.0,
+      "listings": [
+        {
+          "id": "l63",
+          "store": "IKEA PH",
+          "regPrice": 4499.0,
+          "salePrice": null,
+          "bestPrice": 4499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lohals-rug-flatwoven-natural-50511287/"
+        },
+        {
+          "id": "l64",
+          "store": "Mandaue",
+          "regPrice": 4900.0,
+          "salePrice": null,
+          "bestPrice": 4900.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=jute%20rug%20133x195"
+        }
+      ]
+    },
+    {
+      "id": "itm_monstera",
+      "name": "FEJKA Potted Monstera",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "plant_monstera",
+      "views": [
+        "front"
+      ],
+      "wCm": 50.0,
+      "dCm": 50.0,
+      "hCm": 110.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 1290.0,
+      "listings": [
+        {
+          "id": "l65",
+          "store": "IKEA PH",
+          "regPrice": 1499.0,
+          "salePrice": null,
+          "bestPrice": 1499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/fejka-series-700612/"
+        },
+        {
+          "id": "l66",
+          "store": "Shopee Mall",
+          "regPrice": 1690.0,
+          "salePrice": 1290.0,
+          "bestPrice": 1290.0,
+          "promoTag": "25% OFF",
+          "url": "https://shopee.ph/search?keyword=artificial%20monstera%20plant%20in%20pot"
+        }
+      ]
+    },
+    {
+      "id": "itm_clock",
+      "name": "JÄNKIG Wall Clock",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "wall",
+      "shapeKey": "clock_jankig",
+      "views": [
+        "front"
+      ],
+      "wCm": 30.0,
+      "dCm": 4.0,
+      "hCm": 30.0,
+      "defElev": 140.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 549.0,
+      "listings": [
+        {
+          "id": "l67",
+          "store": "IKEA PH",
+          "regPrice": 590.0,
+          "salePrice": null,
+          "bestPrice": 590.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/jaenkig-wall-clock-gold-30534039/"
+        },
+        {
+          "id": "l68",
+          "store": "Lazada",
+          "regPrice": 690.0,
+          "salePrice": 549.0,
+          "bestPrice": 549.0,
+          "promoTag": "20% OFF",
+          "url": "https://www.lazada.com.ph/catalog/?q=gold%20round%20wall%20clock%2030cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_frame",
+      "name": "RIBBA Picture Frame",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "dining"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "frame_wall",
+      "views": [
+        "front"
+      ],
+      "wCm": 50.0,
+      "dCm": 3.0,
+      "hCm": 70.0,
+      "defElev": 120.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 690.0,
+      "listings": [
+        {
+          "id": "l69",
+          "store": "IKEA PH",
+          "regPrice": 790.0,
+          "salePrice": null,
+          "bestPrice": 790.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/search/?q=RIBBA%20frame%2050x70"
+        },
+        {
+          "id": "l70",
+          "store": "Shopee Mall",
+          "regPrice": 950.0,
+          "salePrice": 690.0,
+          "bestPrice": 690.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://shopee.ph/search?keyword=black%20picture%20frame%2050x70"
+        }
+      ]
+    },
+    {
+      "id": "itm_ektorp",
+      "name": "EKTORP 2-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Cozy",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "ektorp",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 179.0,
+      "dCm": 88.0,
+      "hCm": 88.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 19990.0,
+      "listings": [
+        {
+          "id": "l71",
+          "store": "IKEA PH",
+          "regPrice": 20999.0,
+          "salePrice": null,
+          "bestPrice": 20999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/ektorp-series-07488/"
+        },
+        {
+          "id": "l72",
+          "store": "Shopee Mall",
+          "regPrice": 22500.0,
+          "salePrice": 19990.0,
+          "bestPrice": 19990.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=2%20seater%20loveseat%20sofa%20fabric"
+        }
+      ]
+    },
+    {
+      "id": "itm_kivik",
+      "name": "KIVIK 3-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "kivik",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 228.0,
+      "dCm": 95.0,
+      "hCm": 83.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 23990.0,
+      "listings": [
+        {
+          "id": "l73",
+          "store": "IKEA PH",
+          "regPrice": 25999.0,
+          "salePrice": null,
+          "bestPrice": 25999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/kivik-sofa-tibbleby-beige-gray-s59440592/"
+        },
+        {
+          "id": "l74",
+          "store": "Lazada",
+          "regPrice": 27500.0,
+          "salePrice": 23990.0,
+          "bestPrice": 23990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=3%20seater%20sofa%20wide%20arms"
+        }
+      ]
+    },
+    {
+      "id": "itm_soderhamn",
+      "name": "SÖDERHAMN 3-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "soderhamn",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 198.0,
+      "dCm": 99.0,
+      "hCm": 83.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 33999.0,
+      "listings": [
+        {
+          "id": "l75",
+          "store": "IKEA PH",
+          "regPrice": 33999.0,
+          "salePrice": null,
+          "bestPrice": 33999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/soederhamn-series-22178/"
+        },
+        {
+          "id": "l76",
+          "store": "Mandaue",
+          "regPrice": 35500.0,
+          "salePrice": null,
+          "bestPrice": 35500.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=3%20seater%20sofa"
+        }
+      ]
+    },
+    {
+      "id": "itm_vimle",
+      "name": "VIMLE 3-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "vimle",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 241.0,
+      "dCm": 98.0,
+      "hCm": 83.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 34990.0,
+      "listings": [
+        {
+          "id": "l77",
+          "store": "IKEA PH",
+          "regPrice": 36999.0,
+          "salePrice": null,
+          "bestPrice": 36999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/three-seat-sofas-10670/"
+        },
+        {
+          "id": "l78",
+          "store": "Shopee Mall",
+          "regPrice": 39500.0,
+          "salePrice": 34990.0,
+          "bestPrice": 34990.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=large%203%20seater%20sofa%20wide%20armrest"
+        }
+      ]
+    },
+    {
+      "id": "itm_gronlid",
+      "name": "GRÖNLID 3-Seat Sofa",
+      "cat": "Sofas",
+      "rooms": [
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Cozy",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "gronlid",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 202.0,
+      "dCm": 104.0,
+      "hCm": 99.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 26490.0,
+      "listings": [
+        {
+          "id": "l79",
+          "store": "IKEA PH",
+          "regPrice": 28490.0,
+          "salePrice": null,
+          "bestPrice": 28490.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/groenlid-series-40704/"
+        },
+        {
+          "id": "l80",
+          "store": "Lazada",
+          "regPrice": 30500.0,
+          "salePrice": 26490.0,
+          "bestPrice": 26490.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://www.lazada.com.ph/catalog/?q=3%20seat%20sofa%20washable%20cover"
+        }
+      ]
+    },
+    {
+      "id": "itm_ingolf",
+      "name": "INGOLF Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Cozy",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "ingolf",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 40.0,
+      "dCm": 52.0,
+      "hCm": 91.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 3790.0,
+      "listings": [
+        {
+          "id": "l81",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/ingolf-chair-brown-black-00363331/"
+        },
+        {
+          "id": "l82",
+          "store": "Mandaue",
+          "regPrice": 4290.0,
+          "salePrice": 3790.0,
+          "bestPrice": 3790.0,
+          "promoTag": "VOUCHER",
+          "url": "https://mandauefoam.ph/search?q=wooden%20dining%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_nordviken",
+      "name": "NORDVIKEN Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Industrial",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "nordviken",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 44.0,
+      "dCm": 55.0,
+      "hCm": 97.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2290.0,
+      "listings": [
+        {
+          "id": "l83",
+          "store": "IKEA PH",
+          "regPrice": 2499.0,
+          "salePrice": null,
+          "bestPrice": 2499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/nordviken-chair-black-70369546/"
+        },
+        {
+          "id": "l84",
+          "store": "Shopee Mall",
+          "regPrice": 2790.0,
+          "salePrice": 2290.0,
+          "bestPrice": 2290.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=black%20wooden%20dining%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_bergmund",
+      "name": "BERGMUND Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Modern",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "bergmund",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 47.0,
+      "dCm": 58.0,
+      "hCm": 97.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 4490.0,
+      "listings": [
+        {
+          "id": "l85",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/bergmund-series-53224/"
+        },
+        {
+          "id": "l86",
+          "store": "Lazada",
+          "regPrice": 5490.0,
+          "salePrice": 4490.0,
+          "bestPrice": 4490.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=upholstered%20dining%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_lisabo_chair",
+      "name": "LISABO Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "lisabo_chair",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 42.0,
+      "dCm": 49.0,
+      "hCm": 85.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2999.0,
+      "listings": [
+        {
+          "id": "l87",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lisabo-chair-ash-80457236/"
+        },
+        {
+          "id": "l88",
+          "store": "Mandaue",
+          "regPrice": 3290.0,
+          "salePrice": null,
+          "bestPrice": 3290.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=ash%20wood%20dining%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_stefan",
+      "name": "STEFAN Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Cozy",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "stefan",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 42.0,
+      "dCm": 49.0,
+      "hCm": 89.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 1790.0,
+      "listings": [
+        {
+          "id": "l89",
+          "store": "IKEA PH",
+          "regPrice": 1950.0,
+          "salePrice": null,
+          "bestPrice": 1950.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/stefan-chair-brown-black-80363426/"
+        },
+        {
+          "id": "l90",
+          "store": "Shopee Mall",
+          "regPrice": 2190.0,
+          "salePrice": 1790.0,
+          "bestPrice": 1790.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=brown%20wooden%20chair"
+        }
+      ]
+    },
+    {
+      "id": "itm_markus",
+      "name": "MARKUS Office Chair",
+      "cat": "Chairs",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "floor",
+      "shapeKey": "markus",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 62.0,
+      "dCm": 62.0,
+      "hCm": 140.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 9490.0,
+      "listings": [
+        {
+          "id": "l91",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/markus-office-chair-vissle-dark-gray-50261151/"
+        },
+        {
+          "id": "l92",
+          "store": "Lazada",
+          "regPrice": 11490.0,
+          "salePrice": 9490.0,
+          "bestPrice": 9490.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=ergonomic%20office%20chair%20high%20back"
+        }
+      ]
+    },
+    {
+      "id": "itm_nordviken_bar",
+      "name": "NORDVIKEN Bar Stool",
+      "cat": "Chairs",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Industrial",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "nordviken_bar",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 44.0,
+      "dCm": 47.0,
+      "hCm": 104.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 3990.0,
+      "listings": [
+        {
+          "id": "l93",
+          "store": "IKEA PH",
+          "regPrice": 4499.0,
+          "salePrice": null,
+          "bestPrice": 4499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/nordviken-bar-stool-with-backrest-antique-stain-00488557/"
+        },
+        {
+          "id": "l94",
+          "store": "Shopee Mall",
+          "regPrice": 4990.0,
+          "salePrice": 3990.0,
+          "bestPrice": 3990.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=bar%20stool%20with%20backrest%20wood"
+        }
+      ]
+    },
+    {
+      "id": "itm_ekenaset",
+      "name": "EKENÄSET Armchair",
+      "cat": "Chairs",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "ekenaset",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 82.0,
+      "dCm": 80.0,
+      "hCm": 86.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 9990.0,
+      "listings": [
+        {
+          "id": "l95",
+          "store": "IKEA PH",
+          "regPrice": 10999.0,
+          "salePrice": null,
+          "bestPrice": 10999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/ekenaset-armchair-kilanda-light-beige-70533491/"
+        },
+        {
+          "id": "l96",
+          "store": "Lazada",
+          "regPrice": 11990.0,
+          "salePrice": 9990.0,
+          "bestPrice": 9990.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=accent%20armchair%20fabric"
+        }
+      ]
+    },
+    {
+      "id": "itm_malm_bed",
+      "name": "MALM Bed Frame (Single)",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "malm_bed",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 105.0,
+      "dCm": 209.0,
+      "hCm": 100.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 9810.0,
+      "listings": [
+        {
+          "id": "l97",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/malm-bed-frame-black-brown-40265178/"
+        },
+        {
+          "id": "l98",
+          "store": "Mandaue",
+          "regPrice": 10900.0,
+          "salePrice": 9810.0,
+          "bestPrice": 9810.0,
+          "promoTag": "VOUCHER",
+          "url": "https://mandauefoam.ph/search?q=single%20bed%20frame%20wood"
+        }
+      ]
+    },
+    {
+      "id": "itm_hemnes_bed",
+      "name": "HEMNES Bed Frame (150×200)",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "hemnes_bed",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 164.0,
+      "dCm": 211.0,
+      "hCm": 66.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 15750.0,
+      "listings": [
+        {
+          "id": "l99",
+          "store": "IKEA PH",
+          "regPrice": 15999.0,
+          "salePrice": null,
+          "bestPrice": 15999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/hemnes-bed-frame-white-stain-40354382/"
+        },
+        {
+          "id": "l100",
+          "store": "Mandaue",
+          "regPrice": 17500.0,
+          "salePrice": 15750.0,
+          "bestPrice": 15750.0,
+          "promoTag": "VOUCHER",
+          "url": "https://mandauefoam.ph/search?q=queen%20bed%20frame%20solid%20wood"
+        }
+      ]
+    },
+    {
+      "id": "itm_songesand",
+      "name": "SONGESAND Bed Frame (150×200)",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "songesand",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 166.0,
+      "dCm": 209.0,
+      "hCm": 64.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 9990.0,
+      "listings": [
+        {
+          "id": "l101",
+          "store": "IKEA PH",
+          "regPrice": 10999.0,
+          "salePrice": null,
+          "bestPrice": 10999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/songesand-bed-frame-white-luroey-s19241288/"
+        },
+        {
+          "id": "l102",
+          "store": "Shopee Mall",
+          "regPrice": 11990.0,
+          "salePrice": 9990.0,
+          "bestPrice": 9990.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=wooden%20bed%20frame%20queen%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_songesand_st",
+      "name": "SONGESAND Bed Frame with Storage",
+      "cat": "Beds",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "songesand_st",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 166.0,
+      "dCm": 209.0,
+      "hCm": 64.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 10990.0,
+      "listings": [
+        {
+          "id": "l103",
+          "store": "IKEA PH",
+          "regPrice": 11999.0,
+          "salePrice": null,
+          "bestPrice": 11999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/songesand-bed-frame-with-2-storage-boxes-brown-luroey-s79241110/"
+        },
+        {
+          "id": "l104",
+          "store": "Lazada",
+          "regPrice": 13490.0,
+          "salePrice": 10990.0,
+          "bestPrice": 10990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=bed%20frame%20with%20storage%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_vittsjo",
+      "name": "VITTSJÖ Coffee Table",
+      "cat": "Tables",
+      "rooms": [
+        "living"
+      ],
+      "styles": [
+        "Industrial",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "vittsjo",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 75.0,
+      "dCm": 75.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 2690.0,
+      "listings": [
+        {
+          "id": "l105",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/vittsjoe-coffee-table-black-brown-glass-00213313/"
+        },
+        {
+          "id": "l106",
+          "store": "Lazada",
+          "regPrice": 3290.0,
+          "salePrice": 2690.0,
+          "bestPrice": 2690.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://www.lazada.com.ph/catalog/?q=round%20glass%20coffee%20table%20metal"
+        }
+      ]
+    },
+    {
+      "id": "itm_lisabo_table",
+      "name": "LISABO Table (140×78)",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Japandi",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "lisabo_table",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 140.0,
+      "dCm": 78.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 9999.0,
+      "listings": [
+        {
+          "id": "l107",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lisabo-table-ash-veneer-80365717/"
+        },
+        {
+          "id": "l108",
+          "store": "Mandaue",
+          "regPrice": 10900.0,
+          "salePrice": null,
+          "bestPrice": 10900.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=ash%20dining%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_norden",
+      "name": "NORDEN Gateleg Table",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "norden",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 152.0,
+      "dCm": 80.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 13490.0,
+      "listings": [
+        {
+          "id": "l109",
+          "store": "IKEA PH",
+          "regPrice": 14999.0,
+          "salePrice": null,
+          "bestPrice": 14999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/norden-gateleg-table-birch-80423883/"
+        },
+        {
+          "id": "l110",
+          "store": "Shopee Mall",
+          "regPrice": 15990.0,
+          "salePrice": 13490.0,
+          "bestPrice": 13490.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=gateleg%20folding%20dining%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_sands110",
+      "name": "SANDSBERG Table (110×67)",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Industrial",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "sands110",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 110.0,
+      "dCm": 67.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 2590.0,
+      "listings": [
+        {
+          "id": "l111",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/sandsberg-table-black-s09420394/"
+        },
+        {
+          "id": "l112",
+          "store": "Lazada",
+          "regPrice": 3290.0,
+          "salePrice": 2590.0,
+          "bestPrice": 2590.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=black%20small%20dining%20table"
+        }
+      ]
+    },
+    {
+      "id": "itm_alex",
+      "name": "ALEX Desk",
+      "cat": "Tables",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "alex",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 132.0,
+      "dCm": 58.0,
+      "hCm": 76.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 8990.0,
+      "listings": [
+        {
+          "id": "l113",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/alex-desk-white-60483439/"
+        },
+        {
+          "id": "l114",
+          "store": "Shopee Mall",
+          "regPrice": 10990.0,
+          "salePrice": 8990.0,
+          "bestPrice": 8990.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://shopee.ph/search?keyword=white%20desk%20with%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_trotten",
+      "name": "TROTTEN Desk",
+      "cat": "Tables",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "trotten",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 120.0,
+      "dCm": 70.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 3490.0,
+      "listings": [
+        {
+          "id": "l115",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/trotten-desk-beige-white-s29434390/"
+        },
+        {
+          "id": "l116",
+          "store": "Lazada",
+          "regPrice": 4490.0,
+          "salePrice": 3490.0,
+          "bestPrice": 3490.0,
+          "promoTag": "20% OFF",
+          "url": "https://www.lazada.com.ph/catalog/?q=simple%20study%20table%20120cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_bekant",
+      "name": "BEKANT Desk",
+      "cat": "Tables",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "floor",
+      "shapeKey": "bekant",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 120.0,
+      "dCm": 80.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 10490.0,
+      "listings": [
+        {
+          "id": "l117",
+          "store": "IKEA PH",
+          "regPrice": 10490.0,
+          "salePrice": null,
+          "bestPrice": 10490.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/bekant-system-18960/"
+        },
+        {
+          "id": "l118",
+          "store": "Mandaue",
+          "regPrice": 11500.0,
+          "salePrice": null,
+          "bestPrice": 11500.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=office%20desk%20120x80"
+        }
+      ]
+    },
+    {
+      "id": "itm_lisabo_round",
+      "name": "LISABO Round Table (105)",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "lisabo_round",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 105.0,
+      "dCm": 105.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 10990.0,
+      "listings": [
+        {
+          "id": "l119",
+          "store": "IKEA PH",
+          "regPrice": 11999.0,
+          "salePrice": null,
+          "bestPrice": 11999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lisabo-table-ash-veneer-60416497/"
+        },
+        {
+          "id": "l120",
+          "store": "Shopee Mall",
+          "regPrice": 12990.0,
+          "salePrice": 10990.0,
+          "bestPrice": 10990.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=round%20dining%20table%20wood%20105cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_sands67",
+      "name": "SANDSBERG Table (67×67)",
+      "cat": "Tables",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Industrial",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "sands67",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 67.0,
+      "dCm": 67.0,
+      "hCm": 74.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 1790.0,
+      "listings": [
+        {
+          "id": "l121",
+          "store": "IKEA PH",
+          "regPrice": 1999.0,
+          "salePrice": null,
+          "bestPrice": 1999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/sandsberg-table-black-s39420401/"
+        },
+        {
+          "id": "l122",
+          "store": "Lazada",
+          "regPrice": 2290.0,
+          "salePrice": 1790.0,
+          "bestPrice": 1790.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=small%20square%20table%20black"
+        }
+      ]
+    },
+    {
+      "id": "itm_lack_big",
+      "name": "LACK Coffee Table (118×78)",
+      "cat": "Tables",
+      "rooms": [
+        "living"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "lack_big",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 118.0,
+      "dCm": 78.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 2590.0,
+      "listings": [
+        {
+          "id": "l123",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lack-coffee-table-white-40449899/"
+        },
+        {
+          "id": "l124",
+          "store": "Shopee Mall",
+          "regPrice": 3290.0,
+          "salePrice": 2590.0,
+          "bestPrice": 2590.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=large%20coffee%20table%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_hemnes_case",
+      "name": "HEMNES Bookcase",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "hemnes_case",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 90.0,
+      "dCm": 37.0,
+      "hCm": 198.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 14999.0,
+      "listings": [
+        {
+          "id": "l125",
+          "store": "IKEA PH",
+          "regPrice": 14999.0,
+          "salePrice": null,
+          "bestPrice": 14999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/hemnes-bookcase-white-stain-light-brown-80413501/"
+        },
+        {
+          "id": "l126",
+          "store": "Mandaue",
+          "regPrice": 15990.0,
+          "salePrice": null,
+          "bestPrice": 15990.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=tall%20bookcase%20solid%20wood"
+        }
+      ]
+    },
+    {
+      "id": "itm_besta_doors",
+      "name": "BESTÅ Shelf Unit with Doors",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "besta_doors",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 120.0,
+      "dCm": 42.0,
+      "hCm": 64.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 6990.0,
+      "listings": [
+        {
+          "id": "l127",
+          "store": "IKEA PH",
+          "regPrice": 7600.0,
+          "salePrice": null,
+          "bestPrice": 7600.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/besta-basic-storage-units-700226/"
+        },
+        {
+          "id": "l128",
+          "store": "Lazada",
+          "regPrice": 8290.0,
+          "salePrice": 6990.0,
+          "bestPrice": 6990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=floor%20cabinet%202%20door%20storage%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_ivar",
+      "name": "IVAR Cabinet",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "ivar",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 80.0,
+      "dCm": 30.0,
+      "hCm": 83.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 5490.0,
+      "listings": [
+        {
+          "id": "l129",
+          "store": "IKEA PH",
+          "regPrice": 6499.0,
+          "salePrice": null,
+          "bestPrice": 6499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/ivar-cabinet-pine-50214999/"
+        },
+        {
+          "id": "l130",
+          "store": "Shopee Mall",
+          "regPrice": 6990.0,
+          "salePrice": 5490.0,
+          "bestPrice": 5490.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=pine%20wood%20storage%20cabinet"
+        }
+      ]
+    },
+    {
+      "id": "itm_eket",
+      "name": "EKET Wall Cabinet with 2 Drawers",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "wall",
+      "shapeKey": "eket",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 35.0,
+      "dCm": 35.0,
+      "hCm": 35.0,
+      "defElev": 130.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 3390.0,
+      "listings": [
+        {
+          "id": "l131",
+          "store": "IKEA PH",
+          "regPrice": 3800.0,
+          "salePrice": null,
+          "bestPrice": 3800.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/eket-wall-cabinet-with-2-drawers-white-s49329388/"
+        },
+        {
+          "id": "l132",
+          "store": "Lazada",
+          "regPrice": 4190.0,
+          "salePrice": 3390.0,
+          "bestPrice": 3390.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=cube%20wall%20shelf%20cabinet%20drawer"
+        }
+      ]
+    },
+    {
+      "id": "itm_pax_forsand",
+      "name": "PAX/FORSAND Wardrobe (100×60)",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "pax_forsand",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 100.0,
+      "dCm": 60.0,
+      "hCm": 201.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 15050.0,
+      "listings": [
+        {
+          "id": "l133",
+          "store": "IKEA PH",
+          "regPrice": 15050.0,
+          "salePrice": null,
+          "bestPrice": 15050.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/pax-forsand-wardrobe-white-white-s29500653/"
+        },
+        {
+          "id": "l134",
+          "store": "Mandaue",
+          "regPrice": 16500.0,
+          "salePrice": null,
+          "bestPrice": 16500.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=wardrobe%202%20door"
+        }
+      ]
+    },
+    {
+      "id": "itm_pax175",
+      "name": "PAX Wardrobe Frame (175×58)",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "pax175",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 175.0,
+      "dCm": 58.0,
+      "hCm": 201.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 26990.0,
+      "listings": [
+        {
+          "id": "l135",
+          "store": "IKEA PH",
+          "regPrice": 28250.0,
+          "salePrice": null,
+          "bestPrice": 28250.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/pax-wardrobe-white-s09128565/"
+        },
+        {
+          "id": "l136",
+          "store": "Shopee Mall",
+          "regPrice": 31990.0,
+          "salePrice": 26990.0,
+          "bestPrice": 26990.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=3%20door%20wardrobe%20cabinet"
+        }
+      ]
+    },
+    {
+      "id": "itm_hauga_slide",
+      "name": "HAUGA Wardrobe with Sliding Doors",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "hauga_slide",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 118.0,
+      "dCm": 55.0,
+      "hCm": 199.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 13990.0,
+      "listings": [
+        {
+          "id": "l137",
+          "store": "IKEA PH",
+          "regPrice": 14999.0,
+          "salePrice": null,
+          "bestPrice": 14999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/hauga-wardrobe-with-sliding-doors-white-40456917/"
+        },
+        {
+          "id": "l138",
+          "store": "Lazada",
+          "regPrice": 16490.0,
+          "salePrice": 13990.0,
+          "bestPrice": 13990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=sliding%20door%20wardrobe%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_hauga_open",
+      "name": "HAUGA Open Wardrobe with 3 Drawers",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "hauga_open",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 70.0,
+      "dCm": 55.0,
+      "hCm": 199.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 8790.0,
+      "listings": [
+        {
+          "id": "l139",
+          "store": "IKEA PH",
+          "regPrice": 9999.0,
+          "salePrice": null,
+          "bestPrice": 9999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/hauga-open-wardrobe-with-3-drawers-white-00456924/"
+        },
+        {
+          "id": "l140",
+          "store": "Shopee Mall",
+          "regPrice": 10990.0,
+          "salePrice": 8790.0,
+          "bestPrice": 8790.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=open%20wardrobe%20with%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_rast",
+      "name": "RAST 3-Drawer Chest",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "rast",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 60.0,
+      "dCm": 35.0,
+      "hCm": 59.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 3999.0,
+      "listings": [
+        {
+          "id": "l141",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/chests-of-drawers-10451/"
+        },
+        {
+          "id": "l142",
+          "store": "Mandaue",
+          "regPrice": 4490.0,
+          "salePrice": null,
+          "bestPrice": 4490.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=pine%20chest%20of%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_kullen",
+      "name": "KULLEN 6-Drawer Chest",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "kullen",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 140.0,
+      "dCm": 40.0,
+      "hCm": 72.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 5990.0,
+      "listings": [
+        {
+          "id": "l143",
+          "store": "IKEA PH",
+          "regPrice": 6999.0,
+          "salePrice": null,
+          "bestPrice": 6999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/kullen-6-drawer-dresser-white-50355734/"
+        },
+        {
+          "id": "l144",
+          "store": "Lazada",
+          "regPrice": 7690.0,
+          "salePrice": 5990.0,
+          "bestPrice": 5990.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://www.lazada.com.ph/catalog/?q=wide%20chest%20of%206%20drawers"
+        }
+      ]
+    },
+    {
+      "id": "itm_malm6",
+      "name": "MALM 6-Drawer Chest",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "malm6",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 80.0,
+      "dCm": 48.0,
+      "hCm": 123.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 6990.0,
+      "listings": [
+        {
+          "id": "l145",
+          "store": "IKEA PH",
+          "regPrice": 7999.0,
+          "salePrice": null,
+          "bestPrice": 7999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/chests-of-drawers-10451/?page=3"
+        },
+        {
+          "id": "l146",
+          "store": "Shopee Mall",
+          "regPrice": 8990.0,
+          "salePrice": 6990.0,
+          "bestPrice": 6990.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=6%20drawer%20tall%20chest%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_trones",
+      "name": "TRONES Shoe/Storage Cabinet",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "blank",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "trones",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 52.0,
+      "dCm": 18.0,
+      "hCm": 39.0,
+      "defElev": 100.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 1390.0,
+      "listings": [
+        {
+          "id": "l147",
+          "store": "IKEA PH",
+          "regPrice": 1499.0,
+          "salePrice": null,
+          "bestPrice": 1499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/trones-shoe-storage-cabinet-white-80397308/"
+        },
+        {
+          "id": "l148",
+          "store": "Lazada",
+          "regPrice": 1690.0,
+          "salePrice": 1390.0,
+          "bestPrice": 1390.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=wall%20shoe%20cabinet%20flip%20down"
+        }
+      ]
+    },
+    {
+      "id": "itm_lack_unit",
+      "name": "LACK Wall Shelf Unit",
+      "cat": "Storage",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "lack_unit",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 30.0,
+      "dCm": 26.0,
+      "hCm": 190.0,
+      "defElev": 20.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 3390.0,
+      "listings": [
+        {
+          "id": "l149",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lack-wall-shelf-unit-white-40282187/"
+        },
+        {
+          "id": "l150",
+          "store": "Shopee Mall",
+          "regPrice": 4390.0,
+          "salePrice": 3390.0,
+          "bestPrice": 3390.0,
+          "promoTag": "15% OFF",
+          "url": "https://shopee.ph/search?keyword=wall%20shelf%20unit%20narrow%20white"
+        }
+      ]
+    },
+    {
+      "id": "itm_brimnes2",
+      "name": "BRIMNES Wardrobe with 2 Doors",
+      "cat": "Storage",
+      "rooms": [
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "brimnes2",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 78.0,
+      "dCm": 50.0,
+      "hCm": 190.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 8999.0,
+      "listings": [
+        {
+          "id": "l151",
+          "store": "IKEA PH",
+          "regPrice": 8999.0,
+          "salePrice": null,
+          "bestPrice": 8999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/brimnes-wardrobe-with-2-doors-white-20400479/"
+        },
+        {
+          "id": "l152",
+          "store": "Mandaue",
+          "regPrice": 9990.0,
+          "salePrice": null,
+          "bestPrice": 9990.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=wardrobe%202%20doors"
+        }
+      ]
+    },
+    {
+      "id": "itm_enhet_base",
+      "name": "ENHET Base Cabinet with Oven Drawer",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "enhet_base",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 60.0,
+      "dCm": 62.0,
+      "hCm": 75.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 5890.0,
+      "listings": [
+        {
+          "id": "l153",
+          "store": "IKEA PH",
+          "regPrice": 6400.0,
+          "salePrice": null,
+          "bestPrice": 6400.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/enhet-base-cabinet-for-oven-with-drawer-white-s99394890/"
+        },
+        {
+          "id": "l154",
+          "store": "Lazada",
+          "regPrice": 7190.0,
+          "salePrice": 5890.0,
+          "bestPrice": 5890.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=kitchen%20base%20cabinet%2060cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_enhet_wall",
+      "name": "ENHET Wall Cabinet with Door",
+      "cat": "Kitchen",
+      "rooms": [
+        "kitchen"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "wall",
+      "shapeKey": "enhet_wall",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 60.0,
+      "dCm": 32.0,
+      "hCm": 75.0,
+      "defElev": 145.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 4290.0,
+      "listings": [
+        {
+          "id": "l155",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/enhet-kitchen-ka004/"
+        },
+        {
+          "id": "l156",
+          "store": "Shopee Mall",
+          "regPrice": 5490.0,
+          "salePrice": 4290.0,
+          "bestPrice": 4290.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=kitchen%20wall%20cabinet%2060cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_bekvam",
+      "name": "BEKVÄM Kitchen Cart",
+      "cat": "Kitchen",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Cozy",
+        "Japandi"
+      ],
+      "zone": "floor",
+      "shapeKey": "bekvam",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 58.0,
+      "dCm": 50.0,
+      "hCm": 85.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 4999.0,
+      "listings": [
+        {
+          "id": "l157",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/bekvaem-kitchen-cart-birch-10240349/"
+        },
+        {
+          "id": "l158",
+          "store": "Mandaue",
+          "regPrice": 5490.0,
+          "salePrice": null,
+          "bestPrice": 5490.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=kitchen%20cart%20wood%20wheels"
+        }
+      ]
+    },
+    {
+      "id": "itm_stenstorp",
+      "name": "STENSTORP Kitchen Cart",
+      "cat": "Kitchen",
+      "rooms": [
+        "dining",
+        "kitchen"
+      ],
+      "styles": [
+        "Modern",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "stenstorp",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 45.0,
+      "dCm": 43.0,
+      "hCm": 90.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 10,
+      "minPrice": 7990.0,
+      "listings": [
+        {
+          "id": "l159",
+          "store": "IKEA PH",
+          "regPrice": 8990.0,
+          "salePrice": null,
+          "bestPrice": 8990.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/stenstorp-kitchen-cart-white-oak-20201917/"
+        },
+        {
+          "id": "l160",
+          "store": "Shopee Mall",
+          "regPrice": 9990.0,
+          "salePrice": 7990.0,
+          "bestPrice": 7990.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=kitchen%20island%20cart%20with%20drawer"
+        }
+      ]
+    },
+    {
+      "id": "itm_hektar",
+      "name": "HEKTAR Floor Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Industrial",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "hektar",
+      "views": [
+        "front"
+      ],
+      "wCm": 29.0,
+      "dCm": 29.0,
+      "hCm": 181.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2990.0,
+      "listings": [
+        {
+          "id": "l161",
+          "store": "IKEA PH",
+          "regPrice": 3499.0,
+          "salePrice": null,
+          "bestPrice": 3499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/hektar-floor-lamp-dark-gray-00216547/"
+        },
+        {
+          "id": "l162",
+          "store": "Lazada",
+          "regPrice": 3890.0,
+          "salePrice": 2990.0,
+          "bestPrice": 2990.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=industrial%20floor%20lamp%20dark%20gray"
+        }
+      ]
+    },
+    {
+      "id": "itm_arstid",
+      "name": "ÅRSTID Floor Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "arstid",
+      "views": [
+        "front"
+      ],
+      "wCm": 43.0,
+      "dCm": 43.0,
+      "hCm": 144.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2190.0,
+      "listings": [
+        {
+          "id": "l163",
+          "store": "IKEA PH",
+          "regPrice": 2499.0,
+          "salePrice": null,
+          "bestPrice": 2499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/arstid-floor-lamp-brass-white-60321319/"
+        },
+        {
+          "id": "l164",
+          "store": "Shopee Mall",
+          "regPrice": 2790.0,
+          "salePrice": 2190.0,
+          "bestPrice": 2190.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=brass%20floor%20lamp%20white%20shade"
+        }
+      ]
+    },
+    {
+      "id": "itm_tagarp",
+      "name": "TÅGARP Floor Uplighter",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "floor",
+      "shapeKey": "tagarp",
+      "views": [
+        "front"
+      ],
+      "wCm": 28.0,
+      "dCm": 28.0,
+      "hCm": 145.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 690.0,
+      "listings": [
+        {
+          "id": "l165",
+          "store": "IKEA PH",
+          "regPrice": 699.0,
+          "salePrice": null,
+          "bestPrice": 699.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/tagarp-floor-uplighter-black-white-20464046/"
+        },
+        {
+          "id": "l166",
+          "store": "Lazada",
+          "regPrice": 890.0,
+          "salePrice": 690.0,
+          "bestPrice": 690.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://www.lazada.com.ph/catalog/?q=floor%20uplighter%20black"
+        }
+      ]
+    },
+    {
+      "id": "itm_tertial",
+      "name": "TERTIAL Work Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "bedroom",
+        "living",
+        "blank"
+      ],
+      "styles": [
+        "Industrial",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "tertial",
+      "views": [
+        "front"
+      ],
+      "wCm": 20.0,
+      "dCm": 40.0,
+      "hCm": 38.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 890.0,
+      "listings": [
+        {
+          "id": "l167",
+          "store": "IKEA PH",
+          "regPrice": 999.0,
+          "salePrice": null,
+          "bestPrice": 999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/tertial-work-lamp-dark-gray-30355438/"
+        },
+        {
+          "id": "l168",
+          "store": "Shopee Mall",
+          "regPrice": 1190.0,
+          "salePrice": 890.0,
+          "bestPrice": 890.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=adjustable%20desk%20lamp%20clamp"
+        }
+      ]
+    },
+    {
+      "id": "itm_nymane",
+      "name": "NYMÅNE Pendant Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "ceiling",
+      "shapeKey": "nymane",
+      "views": [
+        "front"
+      ],
+      "wCm": 40.0,
+      "dCm": 40.0,
+      "hCm": 30.0,
+      "defElev": 190.0,
+      "canFlip": false,
+      "spawnZ": 18,
+      "minPrice": 2490.0,
+      "listings": [
+        {
+          "id": "l169",
+          "store": "IKEA PH",
+          "regPrice": 2790.0,
+          "salePrice": null,
+          "bestPrice": 2790.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/nymane-pendant-lamp-white-90407142/"
+        },
+        {
+          "id": "l170",
+          "store": "Lazada",
+          "regPrice": 3090.0,
+          "salePrice": 2490.0,
+          "bestPrice": 2490.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=white%20dome%20pendant%20lamp%2040cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_regolit",
+      "name": "REGOLIT/HEMMA Pendant Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "ceiling",
+      "shapeKey": "regolit",
+      "views": [
+        "front"
+      ],
+      "wCm": 45.0,
+      "dCm": 45.0,
+      "hCm": 40.0,
+      "defElev": 190.0,
+      "canFlip": false,
+      "spawnZ": 18,
+      "minPrice": 3290.0,
+      "listings": [
+        {
+          "id": "l171",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/regolit-hemma-pendant-lamp-white-s19471222/"
+        },
+        {
+          "id": "l172",
+          "store": "Shopee Mall",
+          "regPrice": 4290.0,
+          "salePrice": 3290.0,
+          "bestPrice": 3290.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://shopee.ph/search?keyword=paper%20lantern%20pendant%20lamp"
+        }
+      ]
+    },
+    {
+      "id": "itm_ranarp",
+      "name": "RANARP Pendant Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Industrial",
+        "Cozy"
+      ],
+      "zone": "ceiling",
+      "shapeKey": "ranarp",
+      "views": [
+        "front"
+      ],
+      "wCm": 38.0,
+      "dCm": 38.0,
+      "hCm": 34.0,
+      "defElev": 190.0,
+      "canFlip": false,
+      "spawnZ": 18,
+      "minPrice": 1590.0,
+      "listings": [
+        {
+          "id": "l173",
+          "store": "IKEA PH",
+          "regPrice": 1799.0,
+          "salePrice": null,
+          "bestPrice": 1799.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/ranarp-pendant-lamp-off-white-00390971/"
+        },
+        {
+          "id": "l174",
+          "store": "Lazada",
+          "regPrice": 1990.0,
+          "salePrice": 1590.0,
+          "bestPrice": 1590.0,
+          "promoTag": "VOUCHER",
+          "url": "https://www.lazada.com.ph/catalog/?q=vintage%20cone%20pendant%20lamp"
+        }
+      ]
+    },
+    {
+      "id": "itm_skurup",
+      "name": "SKURUP Wall Lamp",
+      "cat": "Lighting",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Industrial",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "skurup",
+      "views": [
+        "front"
+      ],
+      "wCm": 18.0,
+      "dCm": 24.0,
+      "hCm": 20.0,
+      "defElev": 140.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 590.0,
+      "listings": [
+        {
+          "id": "l175",
+          "store": "IKEA PH",
+          "regPrice": 699.0,
+          "salePrice": null,
+          "bestPrice": 699.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/skurup-wall-lamp-black-70357379/"
+        },
+        {
+          "id": "l176",
+          "store": "Shopee Mall",
+          "regPrice": 790.0,
+          "salePrice": 590.0,
+          "bestPrice": 590.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=black%20wall%20spotlight%20lamp"
+        }
+      ]
+    },
+    {
+      "id": "itm_undervisning",
+      "name": "UNDERVISNING Rug",
+      "cat": "Rugs",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "rug",
+      "shapeKey": "undervisning",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 133.0,
+      "dCm": 195.0,
+      "hCm": 2.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 0,
+      "minPrice": 7290.0,
+      "listings": [
+        {
+          "id": "l177",
+          "store": "IKEA PH",
+          "regPrice": 7999.0,
+          "salePrice": null,
+          "bestPrice": 7999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/undervisning-rug-low-pile-off-white-black-handmade-30560071/"
+        },
+        {
+          "id": "l178",
+          "store": "Mandaue",
+          "regPrice": 8490.0,
+          "salePrice": 7290.0,
+          "bestPrice": 7290.0,
+          "promoTag": "FAMILY",
+          "url": "https://mandauefoam.ph/search?q=low%20pile%20area%20rug%20133x195"
+        }
+      ]
+    },
+    {
+      "id": "itm_morum160",
+      "name": "MORUM Rug (160×230)",
+      "cat": "Rugs",
+      "rooms": [
+        "living",
+        "bedroom",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "rug",
+      "shapeKey": "morum160",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 160.0,
+      "dCm": 230.0,
+      "hCm": 2.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 0,
+      "minPrice": 3590.0,
+      "listings": [
+        {
+          "id": "l179",
+          "store": "IKEA PH",
+          "regPrice": 3999.0,
+          "salePrice": null,
+          "bestPrice": 3999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/morum-rug-flatwoven-in-outdoor-beige-00203564/"
+        },
+        {
+          "id": "l180",
+          "store": "Shopee Mall",
+          "regPrice": 4490.0,
+          "salePrice": 3590.0,
+          "bestPrice": 3590.0,
+          "promoTag": "20% OFF",
+          "url": "https://shopee.ph/search?keyword=flatwoven%20indoor%20outdoor%20rug"
+        }
+      ]
+    },
+    {
+      "id": "itm_morum200",
+      "name": "MORUM Rug (200×300)",
+      "cat": "Rugs",
+      "rooms": [
+        "living",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "rug",
+      "shapeKey": "morum200",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 200.0,
+      "dCm": 300.0,
+      "hCm": 2.0,
+      "defElev": 0.0,
+      "canFlip": false,
+      "spawnZ": 0,
+      "minPrice": 5190.0,
+      "listings": [
+        {
+          "id": "l181",
+          "store": "IKEA PH",
+          "regPrice": 5999.0,
+          "salePrice": null,
+          "bestPrice": 5999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/morum-rug-flatwoven-in-outdoor-beige-10198294/"
+        },
+        {
+          "id": "l182",
+          "store": "Lazada",
+          "regPrice": 6490.0,
+          "salePrice": 5190.0,
+          "bestPrice": 5190.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=large%20flatwoven%20rug%20beige%20200x300"
+        }
+      ]
+    },
+    {
+      "id": "itm_fiddle",
+      "name": "FEJKA Potted Fiddle-Leaf Fig",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "fiddle",
+      "views": [
+        "front"
+      ],
+      "wCm": 45.0,
+      "dCm": 45.0,
+      "hCm": 95.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 2490.0,
+      "listings": [
+        {
+          "id": "l183",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/fejka-artificial-potted-plant-indoor-outdoor-fiddle-leaf-fig-60568891/"
+        },
+        {
+          "id": "l184",
+          "store": "Shopee Mall",
+          "regPrice": 3290.0,
+          "salePrice": 2490.0,
+          "bestPrice": 2490.0,
+          "promoTag": "25% OFF",
+          "url": "https://shopee.ph/search?keyword=artificial%20fiddle%20leaf%20fig%20plant"
+        }
+      ]
+    },
+    {
+      "id": "itm_winterbourn",
+      "name": "FEJKA Potted Winterbourn",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Minimalist"
+      ],
+      "zone": "floor",
+      "shapeKey": "winterbourn",
+      "views": [
+        "front"
+      ],
+      "wCm": 40.0,
+      "dCm": 40.0,
+      "hCm": 70.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 1790.0,
+      "listings": [
+        {
+          "id": "l185",
+          "store": "IKEA PH",
+          "regPrice": 1999.0,
+          "salePrice": null,
+          "bestPrice": 1999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/fejka-series-700612/"
+        },
+        {
+          "id": "l186",
+          "store": "Lazada",
+          "regPrice": 2290.0,
+          "salePrice": 1790.0,
+          "bestPrice": 1790.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=artificial%20leafy%20plant%20pot"
+        }
+      ]
+    },
+    {
+      "id": "itm_areca",
+      "name": "FEJKA Potted Areca Palm",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "areca",
+      "views": [
+        "front"
+      ],
+      "wCm": 20.0,
+      "dCm": 20.0,
+      "hCm": 45.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 449.0,
+      "listings": [
+        {
+          "id": "l187",
+          "store": "IKEA PH",
+          "regPrice": 499.0,
+          "salePrice": null,
+          "bestPrice": 499.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/fejka-series-700612/"
+        },
+        {
+          "id": "l188",
+          "store": "Shopee Mall",
+          "regPrice": 590.0,
+          "salePrice": 449.0,
+          "bestPrice": 449.0,
+          "promoTag": "VOUCHER",
+          "url": "https://shopee.ph/search?keyword=mini%20artificial%20palm%20plant"
+        }
+      ]
+    },
+    {
+      "id": "itm_branas",
+      "name": "BRÄNÄS Basket",
+      "cat": "Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Japandi",
+        "Cozy"
+      ],
+      "zone": "floor",
+      "shapeKey": "branas",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 34.0,
+      "dCm": 32.0,
+      "hCm": 32.0,
+      "defElev": 0.0,
+      "canFlip": true,
+      "spawnZ": 10,
+      "minPrice": 999.0,
+      "listings": [
+        {
+          "id": "l189",
+          "store": "IKEA PH",
+          "regPrice": 999.0,
+          "salePrice": null,
+          "bestPrice": 999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/branaes-basket-rattan-80173153/"
+        },
+        {
+          "id": "l190",
+          "store": "Mandaue",
+          "regPrice": 1190.0,
+          "salePrice": null,
+          "bestPrice": 1190.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=rattan%20storage%20basket"
+        }
+      ]
+    },
+    {
+      "id": "itm_lind_round",
+      "name": "LINDBYN Round Mirror (80 cm)",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "wall",
+      "shapeKey": "lind_round",
+      "views": [
+        "front"
+      ],
+      "wCm": 80.0,
+      "dCm": 3.0,
+      "hCm": 80.0,
+      "defElev": 100.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 2790.0,
+      "listings": [
+        {
+          "id": "l191",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lindbyn-mirror-black-40458619/"
+        },
+        {
+          "id": "l192",
+          "store": "Lazada",
+          "regPrice": 3490.0,
+          "salePrice": 2790.0,
+          "bestPrice": 2790.0,
+          "promoTag": "20% OFF",
+          "url": "https://www.lazada.com.ph/catalog/?q=round%20wall%20mirror%20black%20frame%2080cm"
+        }
+      ]
+    },
+    {
+      "id": "itm_lind_tall",
+      "name": "LINDBYN Mirror (60×170)",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Industrial"
+      ],
+      "zone": "wall",
+      "shapeKey": "lind_tall",
+      "views": [
+        "front"
+      ],
+      "wCm": 60.0,
+      "dCm": 3.0,
+      "hCm": 170.0,
+      "defElev": 10.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 4290.0,
+      "listings": [
+        {
+          "id": "l193",
+          "store": "IKEA PH",
+          "regPrice": 4999.0,
+          "salePrice": null,
+          "bestPrice": 4999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/lindbyn-mirror-black-60597233/"
+        },
+        {
+          "id": "l194",
+          "store": "Shopee Mall",
+          "regPrice": 5490.0,
+          "salePrice": 4290.0,
+          "bestPrice": 4290.0,
+          "promoTag": "FLASH DEAL",
+          "url": "https://shopee.ph/search?keyword=full%20length%20mirror%20black%20frame"
+        }
+      ]
+    },
+    {
+      "id": "itm_svartbjork",
+      "name": "SVARTBJÖRK Convex Mirror",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Modern",
+        "Minimalist"
+      ],
+      "zone": "wall",
+      "shapeKey": "svartbjork",
+      "views": [
+        "front"
+      ],
+      "wCm": 41.0,
+      "dCm": 4.0,
+      "hCm": 41.0,
+      "defElev": 130.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 1999.0,
+      "listings": [
+        {
+          "id": "l195",
+          "store": "IKEA PH",
+          "regPrice": 1999.0,
+          "salePrice": null,
+          "bestPrice": 1999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/svartbjoerk-decorative-convex-mirror-black-90544460/"
+        },
+        {
+          "id": "l196",
+          "store": "Mandaue",
+          "regPrice": 2290.0,
+          "salePrice": null,
+          "bestPrice": 2290.0,
+          "promoTag": null,
+          "url": "https://mandauefoam.ph/search?q=convex%20mirror%20decorative"
+        }
+      ]
+    },
+    {
+      "id": "itm_knapper",
+      "name": "KNAPPER Floor Mirror",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom"
+      ],
+      "styles": [
+        "Minimalist",
+        "Japandi"
+      ],
+      "zone": "wall",
+      "shapeKey": "knapper",
+      "views": [
+        "front"
+      ],
+      "wCm": 48.0,
+      "dCm": 3.0,
+      "hCm": 160.0,
+      "defElev": 5.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 2690.0,
+      "listings": [
+        {
+          "id": "l197",
+          "store": "IKEA PH",
+          "regPrice": 2999.0,
+          "salePrice": null,
+          "bestPrice": 2999.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/cat/standing-mirrors-49139/"
+        },
+        {
+          "id": "l198",
+          "store": "Lazada",
+          "regPrice": 3390.0,
+          "salePrice": 2690.0,
+          "bestPrice": 2690.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=standing%20floor%20mirror%20white%20frame"
+        }
+      ]
+    },
+    {
+      "id": "itm_mosslanda",
+      "name": "MOSSLANDA Picture Ledge",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "mosslanda",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 55.0,
+      "dCm": 11.0,
+      "hCm": 8.0,
+      "defElev": 150.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 349.0,
+      "listings": [
+        {
+          "id": "l199",
+          "store": "IKEA PH",
+          "regPrice": 399.0,
+          "salePrice": null,
+          "bestPrice": 399.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/mosslanda-picture-ledge-black-50297466/"
+        },
+        {
+          "id": "l200",
+          "store": "Shopee Mall",
+          "regPrice": 490.0,
+          "salePrice": 349.0,
+          "bestPrice": 349.0,
+          "promoTag": "10% OFF",
+          "url": "https://shopee.ph/search?keyword=picture%20ledge%20shelf%20black"
+        }
+      ]
+    },
+    {
+      "id": "itm_bergshult",
+      "name": "BERGSHULT Wall Shelf (80×20)",
+      "cat": "Wall Decor",
+      "rooms": [
+        "living",
+        "bedroom",
+        "kitchen",
+        "dining"
+      ],
+      "styles": [
+        "Minimalist",
+        "Modern"
+      ],
+      "zone": "wall",
+      "shapeKey": "bergshult",
+      "views": [
+        "front",
+        "side"
+      ],
+      "wCm": 80.0,
+      "dCm": 20.0,
+      "hCm": 8.0,
+      "defElev": 135.0,
+      "canFlip": false,
+      "spawnZ": 5,
+      "minPrice": 549.0,
+      "listings": [
+        {
+          "id": "l201",
+          "store": "IKEA PH",
+          "regPrice": 599.0,
+          "salePrice": null,
+          "bestPrice": 599.0,
+          "promoTag": null,
+          "url": "https://www.ikea.com/ph/en/p/bergshult-shelf-white-80430510/"
+        },
+        {
+          "id": "l202",
+          "store": "Lazada",
+          "regPrice": 690.0,
+          "salePrice": 549.0,
+          "bestPrice": 549.0,
+          "promoTag": "SALE",
+          "url": "https://www.lazada.com.ph/catalog/?q=floating%20wall%20shelf%20white%2080cm"
+        }
+      ]
+    }
+  ],
+  "lookbooks": [
+    {
+      "id": "lb_japandi",
+      "title": "Warm Reading Corner",
+      "studioId": "std_living",
+      "roomW": 450.0,
+      "roomD": 380.0,
+      "ceilH": 260.0,
+      "userId": "demo_creator",
+      "budgetCap": 25000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-01T00:00:00.000",
+      "stickers": [
+        {
+          "id": "s1",
+          "itemId": "itm_rug",
+          "xCm": 210.0,
+          "yCm": 155.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 0
+        },
+        {
+          "id": "s2",
+          "itemId": "itm_mirror",
+          "xCm": 210.0,
+          "yCm": 4.0,
+          "elevCm": 65.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 5
+        },
+        {
+          "id": "s3",
+          "itemId": "itm_sofa",
+          "xCm": 210.0,
+          "yCm": 50.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "s4",
+          "itemId": "itm_lamp",
+          "xCm": 80.0,
+          "yCm": 45.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "s5",
+          "itemId": "itm_plant",
+          "xCm": 360.0,
+          "yCm": 45.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        },
+        {
+          "id": "s6",
+          "itemId": "itm_ctable",
+          "xCm": 210.0,
+          "yCm": 165.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 15
+        }
+      ]
+    },
+    {
+      "id": "lb_dining",
+      "title": "Minimalist 2-Seat Nook",
+      "studioId": "std_dining",
+      "roomW": 360.0,
+      "roomD": 320.0,
+      "ceilH": 260.0,
+      "userId": "demo_creator",
+      "budgetCap": 20000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-05T00:00:00.000",
+      "stickers": [
+        {
+          "id": "s7",
+          "itemId": "itm_rug",
+          "xCm": 180.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 0
+        },
+        {
+          "id": "s8",
+          "itemId": "itm_mirror",
+          "xCm": 295.0,
+          "yCm": 4.0,
+          "elevCm": 60.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 5
+        },
+        {
+          "id": "s9",
+          "itemId": "itm_pendant",
+          "xCm": 180.0,
+          "yCm": 160.0,
+          "elevCm": 185.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 18
+        },
+        {
+          "id": "s10",
+          "itemId": "itm_dchair",
+          "xCm": 92.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 270,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "s11",
+          "itemId": "itm_dchair",
+          "xCm": 268.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 90,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "s12",
+          "itemId": "itm_dtable",
+          "xCm": 180.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 14
+        }
+      ]
+    },
+    {
+      "id": "lb_kitchen",
+      "title": "Sunday Prep Kitchen",
+      "studioId": "std_kitchen",
+      "roomW": 300.0,
+      "roomD": 240.0,
+      "ceilH": 260.0,
+      "userId": "demo_chef",
+      "budgetCap": 45000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-08T00:00:00.000",
+      "stickers": [
+        {
+          "id": "k1",
+          "itemId": "itm_knoxwall",
+          "xCm": 80.0,
+          "yCm": 18.0,
+          "elevCm": 145.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 5
+        },
+        {
+          "id": "k2",
+          "itemId": "itm_knoxbase",
+          "xCm": 80.0,
+          "yCm": 32.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "k3",
+          "itemId": "itm_island",
+          "xCm": 205.0,
+          "yCm": 155.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        },
+        {
+          "id": "k4",
+          "itemId": "itm_plant",
+          "xCm": 265.0,
+          "yCm": 35.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "k5",
+          "itemId": "itm_pendant",
+          "xCm": 205.0,
+          "yCm": 155.0,
+          "elevCm": 190.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 18
+        }
+      ]
+    },
+    {
+      "id": "lb_scandi",
+      "title": "Cozy Scandi Bedroom",
+      "studioId": "std_bed",
+      "roomW": 340.0,
+      "roomD": 320.0,
+      "ceilH": 260.0,
+      "userId": "demo_scandi",
+      "budgetCap": 32000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-10T00:00:00.000",
+      "stickers": [
+        {
+          "id": "b1",
+          "itemId": "itm_rug",
+          "xCm": 115.0,
+          "yCm": 185.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 0
+        },
+        {
+          "id": "b2",
+          "itemId": "itm_wshelf",
+          "xCm": 255.0,
+          "yCm": 15.0,
+          "elevCm": 135.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 5
+        },
+        {
+          "id": "b3",
+          "itemId": "itm_bed",
+          "xCm": 115.0,
+          "yCm": 105.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "b4",
+          "itemId": "itm_nstand",
+          "xCm": 215.0,
+          "yCm": 20.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "b5",
+          "itemId": "itm_dresser",
+          "xCm": 280.0,
+          "yCm": 28.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        },
+        {
+          "id": "b6",
+          "itemId": "itm_wardrobe",
+          "xCm": 310.0,
+          "yCm": 225.0,
+          "elevCm": 0.0,
+          "rotDeg": 90,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 13
+        }
+      ]
+    },
+    {
+      "id": "lb_corner",
+      "title": "Motel Room",
+      "studioId": "std_bed",
+      "roomW": 340.0,
+      "roomD": 320.0,
+      "ceilH": 260.0,
+      "userId": "quiet_guest",
+      "budgetCap": 18000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-12T00:00:00.000",
+      "stickers": [
+        {
+          "id": "m1",
+          "itemId": "itm_mirror",
+          "xCm": 195.0,
+          "yCm": 4.0,
+          "elevCm": 55.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 5
+        },
+        {
+          "id": "m2",
+          "itemId": "itm_bed",
+          "xCm": 105.0,
+          "yCm": 90.0,
+          "elevCm": 0.0,
+          "rotDeg": 270,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "m3",
+          "itemId": "itm_nstand",
+          "xCm": 25.0,
+          "yCm": 195.0,
+          "elevCm": 0.0,
+          "rotDeg": 270,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "m4",
+          "itemId": "itm_lamp",
+          "xCm": 315.0,
+          "yCm": 295.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        },
+        {
+          "id": "m5",
+          "itemId": "itm_armchair",
+          "xCm": 280.0,
+          "yCm": 260.0,
+          "elevCm": 0.0,
+          "rotDeg": 90,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 14
+        }
+      ]
+    },
+    {
+      "id": "lb_bright",
+      "title": "Well-Lit Living Room",
+      "studioId": "std_blank",
+      "roomW": 400.0,
+      "roomD": 400.0,
+      "ceilH": 260.0,
+      "userId": "studio_gaffer",
+      "budgetCap": 20000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-13T00:00:00.000",
+      "stickers": [
+        {
+          "id": "w1",
+          "itemId": "itm_lamp",
+          "xCm": 120.0,
+          "yCm": 135.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "w2",
+          "itemId": "itm_lamp",
+          "xCm": 160.0,
+          "yCm": 135.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "w3",
+          "itemId": "itm_lamp",
+          "xCm": 200.0,
+          "yCm": 135.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        },
+        {
+          "id": "w4",
+          "itemId": "itm_lamp",
+          "xCm": 240.0,
+          "yCm": 135.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 13
+        },
+        {
+          "id": "w5",
+          "itemId": "itm_lamp",
+          "xCm": 280.0,
+          "yCm": 135.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 14
+        },
+        {
+          "id": "w6",
+          "itemId": "itm_sofa",
+          "xCm": 200.0,
+          "yCm": 225.0,
+          "elevCm": 0.0,
+          "rotDeg": 0,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 20
+        }
+      ]
+    },
+    {
+      "id": "lb_starter",
+      "title": "Living Starter Pack",
+      "studioId": "std_blank",
+      "roomW": 400.0,
+      "roomD": 400.0,
+      "ceilH": 260.0,
+      "userId": "minimal_bro",
+      "budgetCap": 14000.0,
+      "isPublic": true,
+      "savedAt": "2026-11-14T00:00:00.000",
+      "stickers": [
+        {
+          "id": "r1",
+          "itemId": "itm_bed",
+          "xCm": 110.0,
+          "yCm": 130.0,
+          "elevCm": 0.0,
+          "rotDeg": 270,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 10
+        },
+        {
+          "id": "r2",
+          "itemId": "itm_dchair",
+          "xCm": 250.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 270,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 11
+        },
+        {
+          "id": "r3",
+          "itemId": "itm_tvunit",
+          "xCm": 370.0,
+          "yCm": 160.0,
+          "elevCm": 0.0,
+          "rotDeg": 90,
+          "flipX": false,
+          "isLocked": false,
+          "zIdx": 12
+        }
+      ]
+    }
+  ]
+}

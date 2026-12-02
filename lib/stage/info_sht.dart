@@ -3,7 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/app_cfg.dart';
 import '../data/app_ctrl.dart';
 import '../data/app_data.dart';
-import 'shape_draw.dart';
+import '../plan/planner.dart';
+import 'art.dart';
 
 class InfoSht extends StatelessWidget { // product dimensions, price comparison & external shop redirects
   final ItemData item;
@@ -58,7 +59,7 @@ class InfoSht extends StatelessWidget { // product dimensions, price comparison 
                   height: 68,
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(color: PalCfg.bg, borderRadius: BorderRadius.circular(10), border: Border.all(color: PalCfg.border)),
-                  child: ItemDraw(shapeKey: item.shapeKey),
+                  child: Art(item: item),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -189,6 +190,9 @@ class PropSht extends StatelessWidget { // AutoCAD exact coordinates, wall offse
         final pd = item.planD(s.rotDeg);
         final leftGap = (s.xCm - pw / 2).clamp(0.0, ctrl.curRoom.roomW);
         final topGap = (s.yCm - pd / 2).clamp(0.0, ctrl.curRoom.roomD);
+        final parent = ctrl.stackedOn(s);
+        final carrying = ctrl.curRoom.stickers.where((x) => x.onId == s.id).length;
+        final canStack = ctrl.plan.hasTop(item) && !Planner.floorOnly.contains(item.cat);
 
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -209,6 +213,14 @@ class PropSht extends StatelessWidget { // AutoCAD exact coordinates, wall offse
                   Chip(label: const Text('Locked', style: TextStyle(fontSize: 11, color: Colors.white)), backgroundColor: PalCfg.locked, visualDensity: VisualDensity.compact),
               ],
             ),
+            if (parent != null) ...[
+              const SizedBox(height: 6),
+              Text('Stacked on $parent', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: PalCfg.ruler)),
+            ],
+            if (carrying > 0) ...[
+              const SizedBox(height: 4),
+              Text('Carrying $carrying on top', style: const TextStyle(fontSize: 12, color: PalCfg.ruler)),
+            ],
             const SizedBox(height: 10),
             _numRow(
               context,
@@ -237,6 +249,14 @@ class PropSht extends StatelessWidget { // AutoCAD exact coordinates, wall offse
               onInc: () => ctrl.nudgeItem(s.id, 0, 0, dElev: step * 5),
               onEdit: () => _editGap(context, 'Height Above Floor', s.elevCm, (v) => ctrl.setCoords(s.id, elevCm: v)),
             ),
+            if (canStack) ...[
+              const SizedBox(height: 6),
+              OutlinedButton.icon(
+                onPressed: s.isLocked ? null : () => ctrl.stackItem(s.id),
+                icon: const Icon(Icons.copy_outlined, size: 16),
+                label: const Text('Stack a Copy on Top'),
+              ),
+            ],
             if (!asCard) ...[
               const SizedBox(height: 8),
               Wrap(
@@ -413,7 +433,7 @@ class ShopSht extends StatelessWidget { // grouped Item xQty shopping list share
                       final bestRef = [...r.item.listings]..sort((a, b) => a.bestPrice.compareTo(b.bestPrice));
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: Container(width: 44, height: 44, padding: const EdgeInsets.all(4), decoration: BoxDecoration(color: PalCfg.bg, borderRadius: BorderRadius.circular(8)), child: ItemDraw(shapeKey: r.item.shapeKey)),
+                        leading: Container(width: 44, height: 44, padding: const EdgeInsets.all(4), decoration: BoxDecoration(color: PalCfg.bg, borderRadius: BorderRadius.circular(8)), child: Art(item: r.item)),
                         title: Text('${r.item.name} ×${r.qty}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                         subtitle: Text('${UiCfg.fmtPeso(r.item.minPrice)} each • Best at ${bestRef.first.store}', style: const TextStyle(fontSize: 12, color: PalCfg.muted)),
                         trailing: Text(UiCfg.fmtPeso(r.item.minPrice * r.qty), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),

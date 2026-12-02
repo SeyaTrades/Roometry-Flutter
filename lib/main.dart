@@ -6,6 +6,7 @@ import 'data/app_repo.dart';
 import 'scrns/nav_scrn.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized(); // the catalog is read from the asset bundle at start-up
   final ctrl = AppCtrl(
     authRepo: AuthDisk(),
     itemRepo: ItemDisk(),

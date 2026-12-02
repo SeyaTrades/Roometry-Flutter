@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import '../core/app_cfg.dart';
 import '../data/app_ctrl.dart';
 import '../data/app_data.dart';
+import '../stage/art.dart';
+import '../stage/floor_plan.dart';
 import '../stage/info_sht.dart';
 import '../stage/room_view.dart';
-import '../stage/shape_draw.dart';
 
 class StudioScrn extends StatefulWidget { // 3-breakpoint dual-view planner + 5-button beginner strip
   final AppCtrl ctrl;
@@ -23,6 +24,36 @@ class _StudioScrnState extends State<StudioScrn> {
   int _sideTab = 0; // desktop right sidebar: 0 = catalog, 1 = coordinates
   int _topLevel = 0; // top plan filter: 0 = all, 1 = floor only, 2 = upper only
   bool _fullDepth = false; // wall cut: false = half depth, true = full room
+  int _seenNotice = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _seenNotice = widget.ctrl.noticeN;
+    widget.ctrl.addListener(_onCtrl);
+  }
+
+  @override
+  void dispose() {
+    widget.ctrl.removeListener(_onCtrl);
+    super.dispose();
+  }
+
+  void _onCtrl() { // short messages from the planner (blocked moves, floor plan changes)
+    final c = widget.ctrl;
+    if (c.noticeN == _seenNotice || !mounted) return;
+    _seenNotice = c.noticeN;
+    final text = c.notice;
+    if (text == null) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 3)));
+  }
+
+  Widget _makerPanel(UiCfg ui) => SingleChildScrollView(
+        padding: EdgeInsets.all(ui.pad),
+        child: FloorPlanPanel(ctrl: widget.ctrl),
+      );
 
   List<ItemData> _shownItems() {
     final kind = widget.ctrl.curStudio.kind;
@@ -54,13 +85,13 @@ class _StudioScrnState extends State<StudioScrn> {
           );
         }
 
-        final picked = widget.ctrl.pickedSticker;
+        final picked = widget.ctrl.maker ? null : widget.ctrl.pickedSticker;
         return SafeArea( // phone & portrait tablet stay stacked vertically
           child: Column(
             children: [
               if (_showTray) _buildStage(context, ui, expand: false) else Expanded(child: _buildStage(context, ui, expand: true)),
               if (picked != null) _buildBar(context, picked, ui),
-              if (_showTray) Expanded(child: _buildTray(context, ui)) else _trayBar(ui),
+              if (_showTray) Expanded(child: widget.ctrl.maker ? _makerPanel(ui) : _buildTray(context, ui)) else _trayBar(ui),
             ],
           ),
         );
@@ -69,7 +100,7 @@ class _StudioScrnState extends State<StudioScrn> {
   }
 
   Widget _buildDesk(BuildContext context, UiCfg ui) {
-    final picked = widget.ctrl.pickedSticker;
+    final picked = widget.ctrl.maker ? null : widget.ctrl.pickedSticker;
     return SafeArea(
       child: Column(
         children: [
@@ -105,6 +136,7 @@ class _StudioScrnState extends State<StudioScrn> {
 
   Widget _buildSide(BuildContext context, UiCfg ui) {
     final picked = widget.ctrl.pickedSticker;
+    if (widget.ctrl.maker) return _makerPanel(ui);
     return Column(
       children: [
         Padding(
@@ -147,44 +179,38 @@ class _StudioScrnState extends State<StudioScrn> {
   }
 
   Widget _buildBox(BuildContext context, UiCfg ui) {
+    final c = widget.ctrl;
     return Padding(
       padding: EdgeInsets.fromLTRB(ui.pad, 4, ui.pad, 6),
       child: Container(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: PalCfg.border)),
         clipBehavior: Clip.antiAlias,
         child: RoomView(
-          room: widget.ctrl.curRoom,
-          studio: widget.ctrl.curStudio,
-          findItem: widget.ctrl.itemById,
-          mode: widget.ctrl.stageMode,
-          wall: widget.ctrl.wallFace,
-          unit: widget.ctrl.prefs.unit,
-          showGrid: widget.ctrl.prefs.showGrid,
-          snapOn: widget.ctrl.prefs.snapOn,
-          panMode: widget.ctrl.panMode,
+          room: c.curRoom,
+          studio: c.curStudio,
+          planner: c.plan,
+          mode: c.stageMode,
+          wall: c.wallFace,
+          unit: c.prefs.unit,
+          showGrid: c.prefs.showGrid,
+          snapOn: c.prefs.snapOn,
+          panMode: c.panMode,
           topLevel: _topLevel,
           fullDepth: _fullDepth,
-          curId: widget.ctrl.curId,
-          onPick: widget.ctrl.pickSticker,
-          onMove: _stageMove,
+          curId: c.curId,
+          maker: c.maker,
+          pick: c.pick,
+          viewSpace: c.viewSpace,
+          onPick: c.pickSticker,
+          onMove: c.commitMove,
           onLayers: () => _openList(context),
+          onPlanPick: c.setPick,
+          onSection: c.planSection,
+          onCorner: c.planCorner,
+          onOpeningDrop: c.planDragOpening,
+          onPreview: c.setPreview,
         ),
       ),
-    );
-  }
-
-  void _stageMove(String id, double xCm, double yCm, double elevCm) {
-    if (widget.ctrl.stageMode == StageMode.plan) {
-      widget.ctrl.moveItem(id, xCm, yCm);
-      return;
-    }
-    final u = widget.ctrl.prefs.unit;
-    final snap = widget.ctrl.prefs.snapOn;
-    widget.ctrl.setCoords(
-      id,
-      xCm: UnitCfg.snapCm(xCm, u, on: snap),
-      yCm: UnitCfg.snapCm(yCm, u, on: snap),
-      elevCm: UnitCfg.snapCm(elevCm, u, on: snap),
     );
   }
 
@@ -258,6 +284,8 @@ class _StudioScrnState extends State<StudioScrn> {
     final room = widget.ctrl.curRoom;
     final unit = widget.ctrl.prefs.unit;
     final isPlan = widget.ctrl.stageMode == StageMode.plan;
+    final spaces = widget.ctrl.plan.layoutOf(room).spaces;
+    final viewer = widget.ctrl.plan.viewerSpace(room, widget.ctrl.curId, widget.ctrl.viewSpace);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(ui.pad, 4, ui.pad, 4),
@@ -289,7 +317,7 @@ class _StudioScrnState extends State<StudioScrn> {
             InkWell(
               onTap: () => _openDim(context),
               borderRadius: BorderRadius.circular(16),
-              child: _pillBox(Icons.square_foot, UnitCfg.fmtRoom(room.roomW, room.roomD, unit)),
+              child: _pillBox(Icons.square_foot, widget.ctrl.plan.roomSize(widget.ctrl.preview ?? room, unit)),
             ),
             SegmentedButton<StageMode>(
               style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
@@ -334,12 +362,37 @@ class _StudioScrnState extends State<StudioScrn> {
               ),
             ],
             FilterChip(
-              label: Text(widget.ctrl.panMode ? 'Pan View' : 'Move Items', style: const TextStyle(fontSize: 11)),
-              avatar: Icon(widget.ctrl.panMode ? Icons.pan_tool_outlined : Icons.touch_app_outlined, size: 14),
+              label: const Text('Floor Plan', style: TextStyle(fontSize: 11)),
+              avatar: const Icon(Icons.square_foot, size: 14),
               visualDensity: VisualDensity.compact,
-              selected: widget.ctrl.panMode,
-              onSelected: (_) => widget.ctrl.togglePan(),
+              selected: widget.ctrl.maker,
+              onSelected: (_) => widget.ctrl.toggleMaker(),
             ),
+            if (!isPlan && spaces.length > 1)
+              PopupMenuButton<String>(
+                tooltip: 'Choose Space To View From',
+                onSelected: widget.ctrl.setViewSpace,
+                itemBuilder: (_) => [
+                  for (final sp in spaces)
+                    PopupMenuItem(
+                      value: sp.id,
+                      child: Row(children: [
+                        Icon(sp.id == spaces[viewer].id ? Icons.check_circle : Icons.meeting_room_outlined, size: 16, color: sp.id == spaces[viewer].id ? PalCfg.accent : PalCfg.muted),
+                        const SizedBox(width: 8),
+                        Text(sp.name),
+                      ]),
+                    ),
+                ],
+                child: _pillBox(Icons.meeting_room_outlined, 'View from ${spaces[viewer].name}', hasArrow: true),
+              ),
+            if (!widget.ctrl.maker)
+              FilterChip(
+                label: Text(widget.ctrl.panMode ? 'Pan View' : 'Move Items', style: const TextStyle(fontSize: 11)),
+                avatar: Icon(widget.ctrl.panMode ? Icons.pan_tool_outlined : Icons.touch_app_outlined, size: 14),
+                visualDensity: VisualDensity.compact,
+                selected: widget.ctrl.panMode,
+                onSelected: (_) => widget.ctrl.togglePan(),
+              ),
             if (!ui.isDesk && !ui.isWide)
               OutlinedButton.icon(
                 onPressed: () => setState(() => _showTray = !_showTray),
@@ -546,7 +599,7 @@ class _StudioScrnState extends State<StudioScrn> {
                 ),
               ],
             ),
-            Expanded(child: ItemDraw(shapeKey: item.shapeKey)),
+            Expanded(child: Art(item: item)),
             const SizedBox(height: 4),
             Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
             Text(UiCfg.fmtPeso(item.minPrice), style: const TextStyle(fontSize: 10, color: PalCfg.accent, fontWeight: FontWeight.w700)),
@@ -853,7 +906,7 @@ class _StudioScrnState extends State<StudioScrn> {
               final item = widget.ctrl.itemById(s.itemId);
               return ListTile(
                 selected: s.id == widget.ctrl.curId,
-                leading: SizedBox(width: 40, height: 40, child: item == null ? null : ItemDraw(shapeKey: item.shapeKey)),
+                leading: SizedBox(width: 40, height: 40, child: item == null ? null : Art(item: item)),
                 title: Text(item?.name ?? s.itemId),
                 subtitle: Text('${s.rotDeg}°${s.isLocked ? " • Locked" : ""}'),
                 trailing: IconButton(

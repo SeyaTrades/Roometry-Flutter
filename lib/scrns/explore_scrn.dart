@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import '../core/app_cfg.dart';
 import '../data/app_ctrl.dart';
 import '../data/app_data.dart';
+import '../stage/art.dart';
 import '../stage/info_sht.dart';
 import '../stage/room_view.dart';
-import '../stage/shape_draw.dart';
+
+const double _page = 1240; // widest the Discover page grows before it centres
 
 class ExploreScrn extends StatefulWidget { // searchable catalog + community lookbook feed
   final AppCtrl ctrl;
@@ -26,9 +28,38 @@ class _ExploreScrnState extends State<ExploreScrn> {
     final q = _query.trim().toLowerCase();
     return widget.ctrl.items.where((item) {
       final styleOk = _curStyle == 'All' || item.styles.contains(_curStyle);
-      final qOk = q.isEmpty || item.name.toLowerCase().contains(q) || item.cat.toLowerCase().contains(q);
+      final qOk = '${item.name} ${item.cat}'.toLowerCase().contains(q);
       return styleOk && qOk;
     }).toList();
+  }
+
+  // A centred strip that lines up with the grid below it.
+  Widget _bar(UiCfg ui, Widget child, {double top = 8, double bottom = 4}) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _page),
+          child: SizedBox(width: double.infinity, child: Padding(padding: EdgeInsets.fromLTRB(ui.pad, top, ui.pad, bottom), child: child)),
+        ),
+      );
+
+  // Equal-width cards that wrap, centred up to the page width.
+  Widget _grid<T>(UiCfg ui, List<T> data, int Function(double w) columns, double gap, String empty, Widget Function(T entry) render) {
+    if (data.isEmpty) return Center(child: Text(empty, style: const TextStyle(color: PalCfg.muted)));
+    return LayoutBuilder(builder: (context, box) {
+      final width = box.maxWidth.clamp(0.0, _page);
+      final cols = columns(width);
+      final cell = ((width - 2 * ui.pad - (cols - 1) * gap - 0.5) / cols).clamp(1.0, double.infinity);
+      return SingleChildScrollView(
+        child: Center(
+          child: SizedBox(
+            width: width,
+            child: Padding(
+              padding: EdgeInsets.all(ui.pad),
+              child: Wrap(spacing: gap, runSpacing: gap, children: [for (final e in data) SizedBox(width: cell, child: render(e))]),
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   @override
@@ -42,19 +73,33 @@ class _ExploreScrnState extends State<ExploreScrn> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(ui.pad, 10, ui.pad, 6),
-                child: Wrap(
-                  spacing: 10,
-                  runSpacing: 8,
+              _bar(
+                ui,
+                top: ui.pad,
+                bottom: 6,
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 10,
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    const Text('Discover', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text('Discover', style: TextStyle(fontSize: ui.isSlim ? 22 : 26, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+                        const SizedBox(height: 2),
+                        Text(
+                          _tabMode == 0 ? 'Browse every piece, compare store prices, and place it in your room.' : 'Ready-made rooms. Remix one to start from it.',
+                          style: const TextStyle(fontSize: 13, color: PalCfg.muted),
+                        ),
+                      ],
+                    ),
                     SegmentedButton<int>(
+                      showSelectedIcon: false,
                       segments: const [
-                        ButtonSegment(value: 0, label: Text('Catalog', style: TextStyle(fontSize: 12))),
-                        ButtonSegment(value: 1, label: Text('Lookbooks', style: TextStyle(fontSize: 12))),
+                        ButtonSegment(value: 0, label: Text('Catalog', style: TextStyle(fontSize: 13))),
+                        ButtonSegment(value: 1, label: Text('Lookbooks', style: TextStyle(fontSize: 13))),
                       ],
                       selected: {_tabMode},
                       onSelectionChanged: (v) => setState(() => _tabMode = v.first),
@@ -73,85 +118,54 @@ class _ExploreScrnState extends State<ExploreScrn> {
   Widget _buildCat(BuildContext context, UiCfg ui) {
     final styles = ['All', ...{for (final i in widget.ctrl.items) ...i.styles}];
     final shown = _shownItems();
-    final unit = widget.ctrl.prefs.unit;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: ui.pad, vertical: 4),
-          child: TextField(
-            decoration: InputDecoration(
-              hintText: 'Search furniture or category...',
-              prefixIcon: const Icon(Icons.search, size: 20),
-              isDense: true,
-              filled: true,
-              fillColor: PalCfg.surface,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: PalCfg.border)),
-            ),
-            onChanged: (v) => setState(() => _query = v),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: ui.pad, vertical: 4),
-          child: SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final st in styles)
-                  ChoiceChip(
-                    label: Text(st, style: const TextStyle(fontSize: 11)),
-                    visualDensity: VisualDensity.compact,
-                    selected: _curStyle == st,
-                    onSelected: (_) => setState(() => _curStyle = st),
+        _bar(
+          ui,
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'Search furniture or category...',
+                        prefixIcon: const Icon(Icons.search, size: 20),
+                        isDense: true,
+                        filled: true,
+                        fillColor: PalCfg.surface,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: PalCfg.border)),
+                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: PalCfg.border)),
+                      ),
+                      onChanged: (v) => setState(() => _query = v),
+                    ),
                   ),
-              ],
-            ),
-          ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text('${shown.length} ${shown.length == 1 ? 'item' : 'items'}', style: const TextStyle(fontSize: 12, color: PalCfg.muted)),
+            ]),
+            const SizedBox(height: 10),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final st in styles)
+                ChoiceChip(
+                  label: Text(st, style: TextStyle(fontSize: 11, color: _curStyle == st ? Colors.white : PalCfg.ink)),
+                  visualDensity: VisualDensity.compact,
+                  showCheckmark: false,
+                  selectedColor: PalCfg.accent,
+                  selected: _curStyle == st,
+                  onSelected: (_) => setState(() => _curStyle = st),
+                ),
+            ]),
+          ]),
         ),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              if (shown.isEmpty) return const Center(child: Text('No matching furniture found', style: TextStyle(color: PalCfg.muted)));
-              final cols = (box.maxWidth / 160).floor().clamp(2, 5);
-              return GridView.builder(
-                padding: EdgeInsets.all(ui.pad),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: cols, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 0.82),
-                itemCount: shown.length,
-                itemBuilder: (context, i) {
-                  final item = shown[i];
-                  return InkWell(
-                    onTap: () => InfoSht.show(
-                      context,
-                      item,
-                      unit: unit,
-                      onDrop: () {
-                        widget.ctrl.dropSticker(item);
-                        widget.onStudio();
-                      },
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(color: PalCfg.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: PalCfg.border)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: Center(child: ItemDraw(shapeKey: item.shapeKey))),
-                          const SizedBox(height: 8),
-                          Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                          Text(UnitCfg.fmtItem(item.wCm, item.dCm, item.hCm, unit), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, color: PalCfg.muted)),
-                          const SizedBox(height: 3),
-                          Text('From ${UiCfg.fmtPeso(item.minPrice)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: PalCfg.accent)),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              );
-            },
-          ),
+          child: _grid<ItemData>(ui, shown, (w) => w < 560 ? 2 : (w / 240).floor().clamp(2, 5), ui.isSlim ? 10 : 16, 'No matching furniture found',
+              (i) => _ItemCard(item: i, ctrl: widget.ctrl, slim: ui.isSlim, onStudio: widget.onStudio)),
         ),
       ],
     );
@@ -159,43 +173,30 @@ class _ExploreScrnState extends State<ExploreScrn> {
 
   Widget _buildBooks(BuildContext context, UiCfg ui) {
     final books = widget.ctrl.lookbooks;
-    if (books.isEmpty) return const Center(child: Text('No community lookbooks yet', style: TextStyle(color: PalCfg.muted)));
-
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: ui.pad, vertical: 2),
-          child: Row(
-            children: [
-              const Text('Preview:', style: TextStyle(fontSize: 12, color: PalCfg.muted)),
-              const SizedBox(width: 8),
-              ChoiceChip(label: const Text('North Wall', style: TextStyle(fontSize: 11)), visualDensity: VisualDensity.compact, selected: _bookView == StageMode.wall, onSelected: (_) => setState(() => _bookView = StageMode.wall)),
+        _bar(
+          ui,
+          Row(children: [
+            const Text('Preview:', style: TextStyle(fontSize: 12, color: PalCfg.muted)),
+            const SizedBox(width: 8),
+            for (final (v, label) in [(StageMode.wall, 'North Wall'), (StageMode.plan, 'Top Plan')]) ...[
+              ChoiceChip(
+                label: Text(label, style: TextStyle(fontSize: 11, color: _bookView == v ? Colors.white : PalCfg.ink)),
+                visualDensity: VisualDensity.compact,
+                showCheckmark: false,
+                selectedColor: PalCfg.accent,
+                selected: _bookView == v,
+                onSelected: (_) => setState(() => _bookView = v),
+              ),
               const SizedBox(width: 6),
-              ChoiceChip(label: const Text('Top Plan', style: TextStyle(fontSize: 11)), visualDensity: VisualDensity.compact, selected: _bookView == StageMode.plan, onSelected: (_) => setState(() => _bookView = StageMode.plan)),
             ],
-          ),
+            const Spacer(),
+            Text('${books.length} rooms', style: const TextStyle(fontSize: 12, color: PalCfg.muted)),
+          ]),
         ),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final cols = box.maxWidth >= 680 ? 2 : 1;
-              if (cols == 1) {
-                return ListView.separated(
-                  padding: EdgeInsets.all(ui.pad),
-                  itemCount: books.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) => _bookCard(context, books[i]),
-                );
-              }
-              return GridView.builder(
-                padding: EdgeInsets.all(ui.pad),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 0.88),
-                itemCount: books.length,
-                itemBuilder: (context, i) => _bookCard(context, books[i]),
-              );
-            },
-          ),
-        ),
+        Expanded(child: _grid<RoomData>(ui, books, (w) => w >= 1000 ? 3 : (w >= 640 ? 2 : 1), 16, 'No community lookbooks yet', (r) => _bookCard(context, r))),
       ],
     );
   }
@@ -216,7 +217,7 @@ class _ExploreScrnState extends State<ExploreScrn> {
         children: [
           AspectRatio(
             aspectRatio: 1.5,
-            child: RoomView(room: room, studio: studio, findItem: widget.ctrl.itemById, mode: _bookView, unit: unit, readOnly: true),
+            child: RoomView(room: room, studio: studio, planner: widget.ctrl.plan, mode: _bookView, unit: unit, readOnly: true),
           ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -225,7 +226,7 @@ class _ExploreScrnState extends State<ExploreScrn> {
               children: [
                 Text(room.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
-                Text('${studio.name} • ${UnitCfg.fmtRoom(room.roomW, room.roomD, unit)}', style: const TextStyle(fontSize: 11, color: PalCfg.muted)),
+                Text('${studio.name} • ${widget.ctrl.plan.roomSize(room, unit)}', style: const TextStyle(fontSize: 11, color: PalCfg.muted)),
                 Text('${room.stickers.length} items • Est. ${UiCfg.fmtPeso(est)}', style: const TextStyle(fontSize: 12, color: PalCfg.accent, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 10),
                 Wrap(
@@ -252,6 +253,60 @@ class _ExploreScrnState extends State<ExploreScrn> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ItemCard extends StatefulWidget {
+  final ItemData item;
+  final AppCtrl ctrl;
+  final bool slim;
+  final VoidCallback onStudio;
+  const _ItemCard({required this.item, required this.ctrl, required this.slim, required this.onStudio});
+
+  @override
+  State<_ItemCard> createState() => _ItemCardState();
+}
+
+class _ItemCardState extends State<_ItemCard> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = widget.item, slim = widget.slim, unit = widget.ctrl.prefs.unit;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Material(
+        color: PalCfg.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: _hover ? PalCfg.accent : PalCfg.border)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => InfoSht.show(context, i, unit: unit, onDrop: () {
+            widget.ctrl.dropSticker(i);
+            widget.onStudio();
+          }),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            AspectRatio(aspectRatio: 300 / 222, child: ColoredBox(color: const Color(0xFFF1EEE7), child: Art(item: i))),
+            Padding(
+              padding: EdgeInsets.all(slim ? 10 : 14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(i.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: slim ? 13 : 15, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+                const SizedBox(height: 3),
+                Text('${i.cat} • ${UnitCfg.fmtItem(i.wCm, i.dCm, i.hCm, unit)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: PalCfg.muted)),
+                const SizedBox(height: 6),
+                Row(children: [
+                  Text(UiCfg.fmtPeso(i.minPrice), style: TextStyle(fontSize: slim ? 13 : 15, fontWeight: FontWeight.w700, color: PalCfg.accent)),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(i.styles.take(2).join(' · '), textAlign: TextAlign.right, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, color: PalCfg.muted)),
+                  ),
+                ]),
+              ]),
+            ),
+          ]),
+        ),
       ),
     );
   }

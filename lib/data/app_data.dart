@@ -1,3 +1,5 @@
+import '../plan/geometry.dart';
+
 enum RoomKind { blank, living, bedroom, kitchen, dining } // studio preset archetypes
 enum PlaceZone { rug, floor, wall, decor, ceiling } // governs default elevation & z-ordering
 enum ViewFace { front, side, back } // available drawn elevation sprites
@@ -26,6 +28,19 @@ class StudioRef { // room template preset & default condo shell size in cm
     this.defD = 400,
     this.defH = 260,
   });
+
+  static int _hex(String h) => int.parse('FF${h.replaceFirst('#', '')}', radix: 16);
+
+  factory StudioRef.fromCatalog(Map<String, dynamic> m) => StudioRef(
+        id: m['id'] as String,
+        name: m['name'] as String,
+        kind: RoomKind.values.firstWhere((k) => k.name == m['kind'] || (k == RoomKind.bedroom && m['kind'] == 'bedroom'), orElse: () => RoomKind.blank),
+        wallHex: _hex(m['wall'] as String),
+        floorHex: _hex(m['floor'] as String),
+        defW: (m['roomW'] as num).toDouble(),
+        defD: (m['roomD'] as num).toDouble(),
+        defH: (m['ceilH'] as num).toDouble(),
+      );
 }
 
 class StoreRef { // single merchant price entry & external link
@@ -46,6 +61,15 @@ class StoreRef { // single merchant price entry & external link
   });
 
   double get bestPrice => salePrice ?? regPrice;
+
+  factory StoreRef.fromCatalog(Map<String, dynamic> m) => StoreRef(
+        id: m['id'] as String,
+        store: m['store'] as String,
+        regPrice: (m['regPrice'] as num).toDouble(),
+        salePrice: (m['salePrice'] as num?)?.toDouble(),
+        promoTag: m['promoTag'] as String?,
+        url: m['url'] as String,
+      );
 }
 
 class ItemData { // catalog furniture spec driving both Top Plan & NESW Elevation
@@ -86,6 +110,23 @@ class ItemData { // catalog furniture spec driving both Top Plan & NESW Elevatio
     return listings.map((e) => e.bestPrice).reduce((a, b) => a < b ? a : b);
   }
 
+  factory ItemData.fromCatalog(Map<String, dynamic> m) => ItemData(
+        id: m['id'] as String,
+        name: m['name'] as String,
+        cat: m['cat'] as String,
+        rooms: [for (final r in m['rooms'] as List) RoomKind.values.firstWhere((k) => k.name == r, orElse: () => RoomKind.blank)],
+        styles: [for (final s in m['styles'] as List) s as String],
+        zone: PlaceZone.values.firstWhere((z) => z.name == m['zone']),
+        shapeKey: m['shapeKey'] as String,
+        views: [for (final v in m['views'] as List) ViewFace.values.firstWhere((f) => f.name == v)],
+        wCm: (m['wCm'] as num).toDouble(),
+        dCm: (m['dCm'] as num).toDouble(),
+        hCm: (m['hCm'] as num).toDouble(),
+        defElev: (m['defElev'] as num?)?.toDouble() ?? 0,
+        canFlip: (m['canFlip'] as bool?) ?? false,
+        listings: [for (final l in m['listings'] as List) StoreRef.fromCatalog(Map<String, dynamic>.from(l as Map))],
+      );
+
   double planW(int rotDeg) => (rotDeg % 180 == 0) ? wCm : dCm; // swaps footprint W/D on 90 or 270 turns
 
   double planD(int rotDeg) => (rotDeg % 180 == 0) ? dCm : wCm;
@@ -116,6 +157,7 @@ class StickerData { // single placed item stored in canonical room-space cm
   final bool flipX;
   final bool isLocked; // locks drag/delete & passes pointer through to pan view
   final int zIdx;
+  final String? onId; // the piece this one is stacked on, if any
 
   const StickerData({
     required this.id,
@@ -127,6 +169,7 @@ class StickerData { // single placed item stored in canonical room-space cm
     this.flipX = false,
     this.isLocked = false,
     this.zIdx = 10,
+    this.onId,
   });
 
   StickerData copyWith({
@@ -139,6 +182,8 @@ class StickerData { // single placed item stored in canonical room-space cm
     bool? flipX,
     bool? isLocked,
     int? zIdx,
+    String? onId,
+    bool clearOn = false,
   }) {
     return StickerData(
       id: id ?? this.id,
@@ -150,8 +195,22 @@ class StickerData { // single placed item stored in canonical room-space cm
       flipX: flipX ?? this.flipX,
       isLocked: isLocked ?? this.isLocked,
       zIdx: zIdx ?? this.zIdx,
+      onId: clearOn ? null : (onId ?? this.onId),
     );
   }
+
+  factory StickerData.fromCatalog(Map<String, dynamic> m) => StickerData(
+        id: m['id'] as String,
+        itemId: m['itemId'] as String,
+        xCm: (m['xCm'] as num).toDouble(),
+        yCm: (m['yCm'] as num).toDouble(),
+        elevCm: (m['elevCm'] as num?)?.toDouble() ?? 0,
+        rotDeg: (m['rotDeg'] as num?)?.toInt() ?? 0,
+        flipX: (m['flipX'] as bool?) ?? false,
+        isLocked: (m['isLocked'] as bool?) ?? false,
+        zIdx: (m['zIdx'] as num?)?.toInt() ?? 10,
+        onId: m['onId'] as String?,
+      );
 
   Map<String, dynamic> toMap() { // snake_case keys match future table columns firebase/supabase idk not sure
     return {
@@ -164,6 +223,7 @@ class StickerData { // single placed item stored in canonical room-space cm
       'flip_x': flipX,
       'is_locked': isLocked,
       'z_index': zIdx,
+      'on_id': onId,
     };
   }
 
@@ -178,8 +238,31 @@ class StickerData { // single placed item stored in canonical room-space cm
       flipX: (m['flip_x'] as bool?) ?? false,
       isLocked: (m['is_locked'] as bool?) ?? false,
       zIdx: (m['z_index'] as num?)?.toInt() ?? 10,
+      onId: m['on_id'] as String?,
     );
   }
+}
+
+class SpaceData { // one room shape inside the floor plan (main room or an attached space)
+  final String id;
+  final String name;
+  final Poly poly;
+
+  const SpaceData({required this.id, required this.name, required this.poly});
+
+  SpaceData withPoly(Poly p) => SpaceData(id: id, name: name, poly: p);
+
+  Map<String, dynamic> toMap() => {
+        'id': id,
+        'name': name,
+        'poly': [for (final p in poly) p.toList()],
+      };
+
+  factory SpaceData.fromMap(Map<String, dynamic> m) => SpaceData(
+        id: m['id'] as String,
+        name: m['name'] as String,
+        poly: [for (final p in m['poly'] as List) Pt(((p as List)[0] as num).toDouble(), (p[1] as num).toDouble())],
+      );
 }
 
 class WallProj { // projects 3D cm item coordinates onto N, E, S, or W wall plane
@@ -272,6 +355,8 @@ class RoomData { // saved room layout or community lookbook
   final String? cloneFrom;
   final List<StickerData> stickers;
   final DateTime savedAt;
+  final List<SpaceData>? spaces; // null = the plain roomW × roomD rectangle
+  final List<Opening>? openings; // null = the studio type's own windows
 
   const RoomData({
     required this.id,
@@ -286,7 +371,23 @@ class RoomData { // saved room layout or community lookbook
     this.cloneFrom,
     this.stickers = const [],
     required this.savedAt,
+    this.spaces,
+    this.openings,
   });
+
+  factory RoomData.fromCatalog(Map<String, dynamic> m) => RoomData(
+        id: m['id'] as String,
+        userId: (m['userId'] as String?) ?? 'veneer',
+        studioId: m['studioId'] as String,
+        title: m['title'] as String,
+        roomW: (m['roomW'] as num).toDouble(),
+        roomD: (m['roomD'] as num).toDouble(),
+        ceilH: (m['ceilH'] as num).toDouble(),
+        budgetCap: (m['budgetCap'] as num?)?.toDouble(),
+        isPublic: true,
+        stickers: [for (final s in m['stickers'] as List) StickerData.fromCatalog(Map<String, dynamic>.from(s as Map))],
+        savedAt: DateTime.tryParse((m['savedAt'] as String?) ?? '') ?? DateTime(2026),
+      );
 
   RoomData copyWith({
     String? id,
@@ -302,6 +403,10 @@ class RoomData { // saved room layout or community lookbook
     String? cloneFrom,
     List<StickerData>? stickers,
     DateTime? savedAt,
+    List<SpaceData>? spaces,
+    bool clearSpaces = false,
+    List<Opening>? openings,
+    bool clearOpenings = false,
   }) {
     return RoomData(
       id: id ?? this.id,
@@ -316,6 +421,8 @@ class RoomData { // saved room layout or community lookbook
       cloneFrom: cloneFrom ?? this.cloneFrom,
       stickers: stickers ?? this.stickers,
       savedAt: savedAt ?? this.savedAt,
+      spaces: clearSpaces ? null : (spaces ?? this.spaces),
+      openings: clearOpenings ? null : (openings ?? this.openings),
     );
   }
 
@@ -333,6 +440,8 @@ class RoomData { // saved room layout or community lookbook
       'cloned_from_room_id': cloneFrom,
       'placed_stickers': stickers.map((s) => s.toMap()).toList(),
       'updated_at': savedAt.toIso8601String(),
+      if (spaces != null) 'spaces': spaces!.map((s) => s.toMap()).toList(),
+      if (openings != null) 'openings': openings!.map((o) => o.toMap()).toList(),
     };
   }
 
@@ -351,6 +460,8 @@ class RoomData { // saved room layout or community lookbook
       cloneFrom: m['cloned_from_room_id'] as String?,
       stickers: rawStickers.map((e) => StickerData.fromMap(Map<String, dynamic>.from(e as Map))).toList(),
       savedAt: DateTime.tryParse((m['updated_at'] as String?) ?? '') ?? DateTime.now(),
+      spaces: m['spaces'] == null ? null : [for (final s in m['spaces'] as List) SpaceData.fromMap(Map<String, dynamic>.from(s as Map))],
+      openings: m['openings'] == null ? null : [for (final o in m['openings'] as List) Opening.fromMap(Map<String, dynamic>.from(o as Map))],
     );
   }
 }
