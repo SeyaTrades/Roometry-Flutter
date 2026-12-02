@@ -384,7 +384,7 @@ void main() {
     expect(P.viewerSpace(c.curRoom, null, P.layoutOf(c.curRoom).spaces[1].id), 1);
   });
 
-  test("reset floor plan returns the room type's original layout and keeps the furniture", () async {
+  test("reset studio returns the room type's original layout and removes the furniture", () async {
     final c = await ctrlWith(newRoom(living));
     c.dropSticker(byId('itm_sofa'));
     c.planAddSpace(0, edgeIdx(c.curRoom, 0, 'E'), 'l', 200, 300, 40);
@@ -396,10 +396,10 @@ void main() {
     expect(c.curRoom.openings, isNull);
     expect([c.curRoom.roomW, c.curRoom.roomD], [living.defW, living.defD]);
     expect(P.layoutOf(c.curRoom).openings.length, 1);
-    expect(c.curRoom.stickers.length, 1);
-    expect(P.rectInFloor(c.curRoom, P.rectOf(c.curRoom.stickers.first)), isTrue);
+    expect(c.curRoom.stickers, isEmpty);
+    expect(c.curId, isNull);
     expect(c.pick, isNull);
-    expect(c.notice, contains('Floor plan reset'));
+    expect(c.notice, contains('Studio reset'));
     expect(c.hasDraft, isTrue);
   });
 

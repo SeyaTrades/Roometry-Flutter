@@ -18,7 +18,7 @@ class FloorPlanPanel extends StatelessWidget {
     final room = ctrl.curRoom, P = ctrl.plan, unit = ctrl.prefs.unit, pick = ctrl.pick;
     final lay = P.layoutOf(room);
     final original = P.studioOf(room);
-    final untouched = room.spaces == null && room.openings == null && room.roomW == original.defW && room.roomD == original.defD;
+    final untouched = room.spaces == null && room.openings == null && room.roomW == original.defW && room.roomD == original.defD && room.stickers.isEmpty;
     final nudge = unit == UnitKind.metric ? 10.0 : 10.16;
     final wall = P.pickedWall(room, pick);
     final space = pick != null && pick.kind == 'space' ? lay.spaces.indexWhere((s) => s.id == pick.id) : -1;
@@ -138,18 +138,20 @@ class FloorPlanPanel extends StatelessWidget {
                 ? null
                 : () => _confirm(
                       context,
-                      title: 'Reset floor plan?',
+                      title: 'Reset studio?',
                       message:
-                          'Do you want to reset the floor plan? Walls, added spaces, doors and windows go back to this room type’s original layout. Your furniture stays and moves onto the floor if it has to.',
+                          'Do you want to reset the studio? Walls, added spaces, doors and windows go back to this room type’s original layout, and all furniture is removed.',
                       no: 'No',
                       yes: 'Yes',
                       onYes: ctrl.planReset,
                     ),
             style: OutlinedButton.styleFrom(foregroundColor: PalCfg.warn),
             icon: const Icon(Icons.close, size: 18),
-            label: const Text('Reset Floor Plan'),
+            label: const Text('Reset Studio'),
           ),
-          _hint(untouched ? 'The floor plan is already the original layout.' : 'Puts the room back to its original size and shape.'),
+          _hint(untouched
+              ? 'The studio is already empty and in its original layout.'
+              : 'Puts the room back to its original size and shape and removes all furniture.'),
         ]),
       ],
     );

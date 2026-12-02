@@ -357,18 +357,13 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
 
   void planRemoveOpening(String id) => _withOpenings([for (final o in plan.layoutOf(curRoom).openings) if (o.id != id) o], null);
 
-  /// Back to the room type's own rectangle, walls and windows. Furniture stays.
+  /// Reset Studio: back to the room type's own rectangle, walls and windows, with no furniture.
   void planReset() {
-    final before = curRoom.stickers;
-    final next = plan.resetPlan(curRoom);
-    int moved = 0;
-    for (int i = 0; i < next.stickers.length && i < before.length; i++) {
-      if ((before[i].xCm - next.stickers[i].xCm).abs() > 0.5 || (before[i].yCm - next.stickers[i].yCm).abs() > 0.5) moved++;
-    }
-    _draft(next);
+    _draft(plan.resetPlan(curRoom.copyWith(stickers: const [])));
+    curId = null;
     pick = null;
     preview = null;
-    say(moved > 0 ? 'Floor plan reset · $moved ${moved == 1 ? 'item' : 'items'} moved onto the floor' : 'Floor plan reset');
+    say('Studio reset');
   }
 
   // ------------------------------------------------------------------ rooms
