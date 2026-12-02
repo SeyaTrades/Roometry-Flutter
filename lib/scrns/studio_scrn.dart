@@ -50,6 +50,12 @@ class _StudioScrnState extends State<StudioScrn> {
       ..showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 3)));
   }
 
+  // Leaves the catalog at least one row of furniture, also while the action strip shows.
+  double _phoneStageH(UiCfg ui) {
+    final strip = !widget.ctrl.maker && widget.ctrl.pickedSticker != null;
+    return (ui.sh * 0.44 - (strip ? 70 : 0)).clamp(210.0, 480.0);
+  }
+
   Widget _makerPanel(UiCfg ui) => SingleChildScrollView(
         padding: EdgeInsets.all(ui.pad),
         child: FloorPlanPanel(ctrl: widget.ctrl),
@@ -173,7 +179,7 @@ class _StudioScrnState extends State<StudioScrn> {
       children: [
         _buildHead(context, ui),
         _buildTool(context, ui),
-        if (expand) Expanded(child: _buildBox(context, ui)) else SizedBox(height: ui.stageH, width: double.infinity, child: _buildBox(context, ui)),
+        if (expand) Expanded(child: _buildBox(context, ui)) else SizedBox(height: _phoneStageH(ui), width: double.infinity, child: _buildBox(context, ui)),
       ],
     );
   }
@@ -287,15 +293,7 @@ class _StudioScrnState extends State<StudioScrn> {
     final spaces = widget.ctrl.plan.layoutOf(room).spaces;
     final viewer = widget.ctrl.plan.viewerSpace(room, widget.ctrl.curId, widget.ctrl.viewSpace);
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(ui.pad, 4, ui.pad, 4),
-      child: SizedBox(
-        width: double.infinity,
-        child: Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
+    final roomPills = <Widget>[
             PopupMenuButton<String>(
               tooltip: 'Change Room Type',
               onSelected: (id) => _pickRoom(context, id),
@@ -319,6 +317,8 @@ class _StudioScrnState extends State<StudioScrn> {
               borderRadius: BorderRadius.circular(16),
               child: _pillBox(Icons.square_foot, widget.ctrl.plan.roomSize(widget.ctrl.preview ?? room, unit)),
             ),
+    ];
+    final viewTools = <Widget>[
             SegmentedButton<StageMode>(
               style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               segments: const [
@@ -364,6 +364,7 @@ class _StudioScrnState extends State<StudioScrn> {
             FilterChip(
               label: const Text('Floor Plan', style: TextStyle(fontSize: 11)),
               avatar: const Icon(Icons.square_foot, size: 14),
+              showCheckmark: false,
               visualDensity: VisualDensity.compact,
               selected: widget.ctrl.maker,
               onSelected: (_) => widget.ctrl.toggleMaker(),
@@ -389,6 +390,7 @@ class _StudioScrnState extends State<StudioScrn> {
               FilterChip(
                 label: Text(widget.ctrl.panMode ? 'Pan View' : 'Move Items', style: const TextStyle(fontSize: 11)),
                 avatar: Icon(widget.ctrl.panMode ? Icons.pan_tool_outlined : Icons.touch_app_outlined, size: 14),
+                showCheckmark: false,
                 visualDensity: VisualDensity.compact,
                 selected: widget.ctrl.panMode,
                 onSelected: (_) => widget.ctrl.togglePan(),
@@ -404,9 +406,29 @@ class _StudioScrnState extends State<StudioScrn> {
                 icon: Icon(_showTray ? Icons.keyboard_arrow_down : Icons.add_box_outlined, size: 15),
                 label: Text(_showTray ? 'Expand' : 'Catalog', style: const TextStyle(fontSize: 11)),
               ),
-          ],
+    ];
+
+    if (ui.isWide) {
+      return Padding(
+        padding: EdgeInsets.fromLTRB(ui.pad, 4, ui.pad, 4),
+        child: SizedBox(
+          width: double.infinity,
+          child: Wrap(spacing: 6, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [...roomPills, ...viewTools]),
         ),
-      ),
+      );
+    }
+    // Phones get two lines that scroll sideways instead of three wrapped rows, so the stage
+    // and catalog keep their space.
+    Widget line(List<Widget> children) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: ui.pad, vertical: 3),
+          child: Row(children: [
+            for (int i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 6), children[i]],
+          ]),
+        );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [line(roomPills), line(viewTools)]),
     );
   }
 

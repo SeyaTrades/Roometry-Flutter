@@ -438,11 +438,12 @@ class _RoomViewState extends State<RoomView> {
     final span = isPlan || widget.wall == WallFace.north || widget.wall == WallFace.south ? room.roomW : room.roomD;
     final height = isPlan ? room.roomD : room.ceilH / 0.85;
     final padding = widget.readOnly ? 8.0 : (_makerOn ? 60.0 : 22.0);
-    final fit = math.max(0.001, math.min((_size.width - 2 * padding) / span, (_size.height - 2 * padding) / height) * _camera.zoom);
+    final padTop = widget.readOnly ? padding : math.max(padding, 46.0); // clear of the Items and zoom buttons
+    final fit = math.max(0.001, math.min((_size.width - 2 * padding) / span, (_size.height - padTop - padding) / height) * _camera.zoom);
     final k = _frozen?.k ?? fit;
     final w = span * k, h = height * k;
     final left = _frozen?.left ?? (_size.width - w) / 2 + _camera.x;
-    final top = _frozen?.top ?? (_size.height - h) / 2 + _camera.y;
+    final top = _frozen?.top ?? padTop + (_size.height - padTop - padding - h) / 2 + _camera.y;
     _k = k;
     _left = left;
     _top = top;
