@@ -86,7 +86,8 @@ class _Box {
   final int rotate;
   final bool flip, far;
   final double floor, depth;
-  const _Box(this.s, this.i, this.x, this.y, this.w, this.h, this.variant, this.rotate, this.flip, {this.far = false, this.floor = 0, this.depth = 0});
+  final double iw, ih; // the piece itself before it is turned (top plan)
+  const _Box(this.s, this.i, this.x, this.y, this.w, this.h, this.variant, this.rotate, this.flip, {this.far = false, this.floor = 0, this.depth = 0, this.iw = 0, this.ih = 0});
   bool contains(double px, double py) => px >= x && px <= x + w && py >= y && py <= y + h;
 }
 
@@ -111,7 +112,7 @@ class _Edit {
 }
 
 class _Drag {
-  String kind; // item | camera | handle | wall | opening
+  String kind; // item | rotate | camera | handle | wall | opening
   final Offset p; // pointer position when it started
   final double x, y; // ...inside the stage box
   bool moved = false;
@@ -126,6 +127,8 @@ class _Drag {
   String? id;
   VoidCallback? commit;
   Offset? drop;
+  double cx = 0, cy = 0, a0 = 0; // turning: centre of the piece and the starting pointer angle
+  int rot0 = 0;
   _Drag(this.kind, this.p, this.x, this.y, this.room, this.k, this.camera);
 }
 
@@ -141,6 +144,8 @@ class _RoomViewState extends State<RoomView> {
   List<_Handle> _handles = const [];
   double _k = 1, _left = 0, _top = 0;
   List<_Box> _boxes = const [];
+  ({Offset at, Offset centre, StickerData s})? _turnHandle; // on the selected piece's bottom-right corner
+  ({int deg, bool blocked})? _turning;
   Size _size = Size.zero;
 
   Planner get P => widget.planner;
@@ -172,7 +177,8 @@ class _RoomViewState extends State<RoomView> {
     final i = P.item(s.itemId), f = P.footprint(s);
     if (isPlan) {
       final w = math.max(10.0, f[0] * k), height = math.max(10.0, f[1] * k);
-      return _Box(s, i, s.xCm * k - w / 2, s.yCm * k - height / 2, w, height, P.upper(s) ? 'upper' : 'plan', s.rotDeg, s.flipX);
+      return _Box(s, i, s.xCm * k - w / 2, s.yCm * k - height / 2, w, height, P.upper(s) ? 'upper' : 'plan', Planner.turnOf(s), s.flipX,
+          iw: math.max(10.0, i.wCm * k), ih: math.max(10.0, i.dCm * k));
     }
     final p = WallProj.of(s, i, r, widget.wall);
     final maxDepth = (widget.wall == WallFace.north || widget.wall == WallFace.south) ? r.roomD : r.roomW;
@@ -230,6 +236,16 @@ class _RoomViewState extends State<RoomView> {
   void _start(Offset at) {
     final x = at.dx - _left, y = at.dy - _top;
     if (_makerOn) return _startMaker(at, x, y);
+    final th = _turnHandle;
+    if (th != null && (th.at - Offset(x, y)).distance <= 22) {
+      _drag = _Drag('rotate', at, x, y, widget.room, _k, _camera)
+        ..start = th.s
+        ..cx = th.centre.dx
+        ..cy = th.centre.dy
+        ..a0 = math.atan2(y - th.centre.dy, x - th.centre.dx)
+        ..rot0 = Planner.turnOf(th.s);
+      return;
+    }
     final hits = _boxes.where((b) => b.contains(x, y)).toList().reversed.toList();
     final current = hits.where((b) => b.s.id == widget.curId).firstOrNull;
     _drag = _Drag('item', at, x, y, widget.room, _k, _camera)
@@ -323,6 +339,22 @@ class _RoomViewState extends State<RoomView> {
     final dx = ev.localPosition.dx - g.p.dx, dy = ev.localPosition.dy - g.p.dy;
     if (!g.moved && math.sqrt(dx * dx + dy * dy) < 3) return;
     g.moved = true;
+    if (g.kind == 'rotate') {
+      // turn to any whole degree, settling on square angles when close to one
+      final a = math.atan2(g.y + dy - g.cy, g.x + dx - g.cx);
+      var deg = ((g.rot0 + (a - g.a0) * 180 / math.pi).round() % 360 + 360) % 360;
+      final sq = (deg / 90).round() * 90;
+      if ((deg - sq).abs() <= 3) deg = sq % 360;
+      final result = P.moveItem(widget.room, g.start!.id, rotDeg: deg);
+      setState(() {
+        if (result != null) {
+          g.next = result.main;
+          _live = result.stickers;
+        }
+        _turning = (deg: deg, blocked: result == null);
+      });
+      return;
+    }
     if (g.kind == 'handle' || g.kind == 'wall') return _dragWall(g, dx, dy);
     if (g.kind == 'opening') {
       final res = P.dragOpening(g.room, g.id!, (g.x + dx) / g.k, (g.y + dy) / g.k);
@@ -374,6 +406,14 @@ class _RoomViewState extends State<RoomView> {
     final g = _drag;
     if (g == null) return;
     _drag = null;
+    if (g.kind == 'rotate') {
+      if (g.moved && g.next != null) widget.onMove?.call(g.next!); // keeps the last angle that fitted
+      setState(() {
+        _live = null;
+        _turning = null;
+      });
+      return;
+    }
     if (g.kind != 'item') {
       if (g.moved && g.kind == 'opening' && g.drop != null) {
         widget.onOpeningDrop?.call(g.id!, g.drop!.dx, g.drop!.dy);
@@ -454,6 +494,15 @@ class _RoomViewState extends State<RoomView> {
     _boxes = boxes;
     final picked = boxes.where((b) => b.s.id == widget.curId).firstOrNull;
     final makerOn = _makerOn;
+    _turnHandle = null;
+    if (picked != null && isPlan && !widget.readOnly && !makerOn && !widget.panMode && !picked.s.isLocked) {
+      final t = picked.rotate * math.pi / 180, cx = picked.x + picked.w / 2, cy = picked.y + picked.h / 2;
+      final hx = picked.iw / 2, hy = picked.ih / 2;
+      final c = Offset(cx + hx * math.cos(t) - hy * math.sin(t), cy + hx * math.sin(t) + hy * math.cos(t));
+      final out = c - Offset(cx, cy), len = out.distance == 0 ? 1.0 : out.distance;
+      _turnHandle = (at: c + out / len * 6, centre: Offset(cx, cy), s: picked.s);
+    }
+    final th = _turnHandle;
     _handles = makerOn ? _makeHandles(room, k) : const [];
     final hot = _edit?.handle ?? _hover;
     final hotSection = hot == null ? null : (e: hot.e, t0: hot.kind == 'corner' ? 0.0 : hot.t0, t1: hot.kind == 'corner' ? hot.e.len : hot.t1);
@@ -502,6 +551,32 @@ class _RoomViewState extends State<RoomView> {
           ),
         ),
       ),
+      if (th != null)
+        Positioned(
+          left: th.at.dx - 13,
+          top: th.at.dy - 13,
+          width: 26,
+          height: 26,
+          child: Container(
+            decoration: BoxDecoration(
+              color: _turning != null ? PalCfg.accent : Colors.white,
+              shape: BoxShape.circle,
+              border: Border.all(color: PalCfg.accent, width: 2),
+              boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 4, offset: Offset(0, 1))],
+            ),
+            child: Icon(Icons.rotate_right, size: 16, color: _turning != null ? Colors.white : PalCfg.accent),
+          ),
+        ),
+      if (th != null && _turning != null)
+        Positioned(
+          left: th.at.dx + 16,
+          top: th.at.dy - 12,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(color: _turning!.blocked ? PalCfg.warn : PalCfg.accent, borderRadius: BorderRadius.circular(8)),
+            child: Text(_turning!.blocked ? 'No room · ${_turning!.deg}°' : '${_turning!.deg}°', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white)),
+          ),
+        ),
     ]);
 
     final placed = Stack(children: [
@@ -541,19 +616,25 @@ class _RoomViewState extends State<RoomView> {
 
   List<Widget> _item(_Box b, bool isPlan, bool makerOn) {
     final active = b.s.id == widget.curId && !makerOn;
-    final turned = isPlan && b.rotate % 180 != 0;
-    final iw = turned ? b.h : b.w, ih = turned ? b.w : b.h;
+    final iw = isPlan ? b.iw : b.w, ih = isPlan ? b.ih : b.h;
     final opacity = makerOn ? 0.55 : (!widget.readOnly && !active && b.far ? 0.58 : 1.0);
     Widget art = Transform.rotate(angle: b.rotate * math.pi / 180, child: Transform.flip(flipX: b.flip, child: Art(item: b.i, variant: b.variant)));
     final body = Stack(clipBehavior: Clip.none, children: [
       Positioned(left: (b.w - iw) / 2, top: (b.h - ih) / 2, width: iw, height: ih, child: art),
       if (active)
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0x142D6A4F),
-              border: Border.all(color: b.s.isLocked ? PalCfg.locked : PalCfg.accent, width: 2),
-              borderRadius: BorderRadius.circular(3),
+        Positioned(
+          left: (b.w - iw) / 2,
+          top: (b.h - ih) / 2,
+          width: iw,
+          height: ih,
+          child: Transform.rotate(
+            angle: b.rotate * math.pi / 180,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0x142D6A4F),
+                border: Border.all(color: b.s.isLocked ? PalCfg.locked : PalCfg.accent, width: 2),
+                borderRadius: BorderRadius.circular(3),
+              ),
             ),
           ),
         ),

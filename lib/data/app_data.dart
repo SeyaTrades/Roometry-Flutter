@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../plan/geometry.dart';
 
 enum RoomKind { blank, living, bedroom, kitchen, dining } // studio preset archetypes
@@ -127,9 +129,10 @@ class ItemData { // catalog furniture spec driving both Top Plan & NESW Elevatio
         listings: [for (final l in m['listings'] as List) StoreRef.fromCatalog(Map<String, dynamic>.from(l as Map))],
       );
 
-  double planW(int rotDeg) => (rotDeg % 180 == 0) ? wCm : dCm; // swaps footprint W/D on 90 or 270 turns
+  // The box a piece takes on the floor, at any angle.
+  double planW(int rotDeg) => rotDeg % 180 == 0 ? wCm : (rotDeg % 90 == 0 ? dCm : wCm * math.cos(rotDeg * math.pi / 180).abs() + dCm * math.sin(rotDeg * math.pi / 180).abs());
 
-  double planD(int rotDeg) => (rotDeg % 180 == 0) ? dCm : wCm;
+  double planD(int rotDeg) => rotDeg % 180 == 0 ? dCm : (rotDeg % 90 == 0 ? wCm : wCm * math.sin(rotDeg * math.pi / 180).abs() + dCm * math.cos(rotDeg * math.pi / 180).abs());
 
   int get spawnZ { // tie-breaker layer within identical depth planes
     switch (zone) {
@@ -288,7 +291,9 @@ class WallProj { // projects 3D cm item coordinates onto N, E, S, or W wall plan
 
   static WallProj of(StickerData s, ItemData item, RoomData room, WallFace wall) {
     final wallDeg = wall.index * 90; // north=0, east=90, south=180, west=270
-    final rel = (s.rotDeg - wallDeg + 360) % 360; // relative item angle toward camera
+    final exact = ((s.rotDeg % 360) - wallDeg + 360) % 360; // item angle toward camera
+    final rel = ((exact / 90).round() * 90) % 360; // ...the nearest side of the art to show
+    final t = exact * math.pi / 180;
 
     late final double span;
     late final double u;
@@ -329,6 +334,7 @@ class WallProj { // projects 3D cm item coordinates onto N, E, S, or W wall plan
       visW = item.dCm;
     }
 
+    visW = item.wCm * math.cos(t).abs() + item.dCm * math.sin(t).abs(); // width as seen from the wall
     return WallProj(
       spanCm: span,
       uCm: u,

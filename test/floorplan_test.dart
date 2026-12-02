@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 // Floor plans, doors and windows, stacking and collisions: the same checks as the
 // React Native app's tests/floorplan.test.cjs, run against the Dart port.
 import 'dart:io';
@@ -522,5 +523,25 @@ void main() {
     // Reset Floor Plan takes the new wall away again
     c.planReset();
     expect(c.curRoom.spaces, isNull);
+  });
+
+  test('pieces turn to any degree and collide by their real turned shape', () {
+    final r = blank().copyWith(roomW: 400, roomD: 400);
+    final a = P.spawn(r, byId('itm_sofa'), const PrefData()).copyWith(id: 'a', xCm: 200, yCm: 200, rotDeg: 0);
+    // a 45 degree sofa needs a square box around it
+    final f = P.footprint(a.copyWith(rotDeg: 45));
+    expect((f[0] - (180 + 88) * math.sqrt1_2).abs() < 0.01 && (f[0] - f[1]).abs() < 0.01, isTrue);
+    // turning in the middle of the room lands on any whole degree
+    expect(P.moveItem(r.copyWith(stickers: [a]), 'a', rotDeg: 37)!.main.rotDeg, 37);
+    // two turned pieces whose boxes overlap but whose shapes do not can stand side by side
+    final t1 = a.copyWith(id: 't1', xCm: 120, yCm: 120, rotDeg: 135), t2 = a.copyWith(id: 't2', xCm: 245, yCm: 245, rotDeg: 135);
+    expect(P.rectOf(t1)[2] > P.rectOf(t2)[0], isTrue);
+    expect(P.moveItem(r.copyWith(stickers: [t1, t2]), 't2', xCm: 245, yCm: 245, rotDeg: 135), isNotNull);
+    // ...but not when they really touch
+    final hit = P.moveItem(r.copyWith(stickers: [t1, t2]), 't2', xCm: 160, yCm: 160);
+    expect(hit == null || hit.slid, isTrue); // refused, or slid clear of it
+    // a sofa turned against a wall is nudged off it, staying on the floor
+    final off = P.moveItem(r.copyWith(stickers: [a.copyWith(id: 'w', yCm: 44)]), 'w', rotDeg: 30)!;
+    expect(off.main.yCm > 44 && P.pieceInFloor(r, off.main), isTrue);
   });
 }

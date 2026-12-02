@@ -185,7 +185,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
       );
 
   /// The stage hands back where a dragged piece ended up (already checked against the plan).
-  void commitMove(StickerData next) => _move(next.id, xCm: next.xCm, yCm: next.yCm, elevCm: next.elevCm);
+  void commitMove(StickerData next) => _move(next.id, xCm: next.xCm, yCm: next.yCm, elevCm: next.elevCm, rotDeg: next.rotDeg);
 
   void setCoords(String id, {double? xCm, double? yCm, double? elevCm}) => _move(id, xCm: xCm, yCm: yCm, elevCm: elevCm);
 
@@ -198,7 +198,7 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
   void turnItem(String id) { // rotates 90 deg clockwise in Top Plan & updates NESW projection
     final s = _sticker(id);
     if (s == null) return;
-    _move(id, rotDeg: (s.rotDeg + 90) % 360, blocked: 'There is no room to turn that here.');
+    _move(id, rotDeg: ((s.rotDeg ~/ 90) + 1) * 90 % 360, blocked: 'There is no room to turn that here.');
   }
 
   void toggleLock(String id) {

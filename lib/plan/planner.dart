@@ -225,9 +225,79 @@ class Planner {
   }
 
   // ------------------------------------------------------------------ pieces
+  // Pieces turn to any whole degree. The floor sees the box around a turned piece.
+  static int turnOf(StickerData s) => ((s.rotDeg % 360) + 360) % 360;
+  static bool square(StickerData s) => turnOf(s) % 90 == 0;
+
   List<double> footprint(StickerData s) {
-    final i = item(s.itemId);
-    return s.rotDeg % 180 == 0 ? [i.wCm, i.dCm] : [i.dCm, i.wCm];
+    final i = item(s.itemId), a = turnOf(s);
+    if (a % 180 == 0) return [i.wCm, i.dCm];
+    if (a % 90 == 0) return [i.dCm, i.wCm];
+    final r = a * math.pi / 180, c = math.cos(r).abs(), n = math.sin(r).abs();
+    return [i.wCm * c + i.dCm * n, i.wCm * n + i.dCm * c];
+  }
+
+  /// The four corners of a piece as it stands, turned about its centre.
+  List<Pt> cornersOf(StickerData s) {
+    final i = item(s.itemId), r = turnOf(s) * math.pi / 180, c = math.cos(r), n = math.sin(r);
+    final hw = i.wCm / 2, hd = i.dCm / 2;
+    return [
+      for (final p in [
+        [-hw, -hd],
+        [hw, -hd],
+        [hw, hd],
+        [-hw, hd]
+      ])
+        Pt(s.xCm + p[0] * c - p[1] * n, s.yCm + p[0] * n + p[1] * c),
+    ];
+  }
+
+  /// Do two turned rectangles overlap by more than a sliver? (separating axis test)
+  static bool cornersOverlap(List<Pt> a, List<Pt> b) {
+    for (final p in [a, b]) {
+      for (int k = 0; k < 2; k++) {
+        var ax = p[k + 1].x - p[k].x, ay = p[k + 1].y - p[k].y;
+        final len = math.sqrt(ax * ax + ay * ay);
+        if (len == 0) continue;
+        ax /= len;
+        ay /= len;
+        final pa = [for (final q in a) q.x * ax + q.y * ay], pb = [for (final q in b) q.x * ax + q.y * ay];
+        if (math.min(pa.reduce(math.max), pb.reduce(math.max)) - math.max(pa.reduce(math.min), pb.reduce(math.min)) <= 0.5) return false;
+      }
+    }
+    return true;
+  }
+
+  /// Is a point well inside a convex corner loop?
+  static bool _insideCorners(Pt q, List<Pt> p) {
+    int sign = 0;
+    for (int k = 0; k < p.length; k++) {
+      final a = p[k], b = p[(k + 1) % p.length];
+      final cross = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x);
+      if (cross.abs() < 1) return false;
+      final sg = cross > 0 ? 1 : -1;
+      if (sign != 0 && sg != sign) return false;
+      sign = sg;
+    }
+    return true;
+  }
+
+  /// Does a piece, turned however it is, stand on the floor?
+  bool pieceInFloor(RoomData room, StickerData s) {
+    if (rectInFloor(room, rectOf(s))) return true;
+    final lay = layoutOf(room);
+    if (square(s) || lay.plain) return false;
+    final pts = cornersOf(s);
+    return lay.edges.any((es) =>
+        pts.every((p) => pointInEdges(p, es)) &&
+        !es.any((e) => (e.dir == 'h' ? [Pt(e.lo, e.coord), Pt(e.hi, e.coord)] : [Pt(e.coord, e.lo), Pt(e.coord, e.hi)]).any((v) => _insideCorners(v, pts))));
+  }
+
+  /// Floor area two pieces share (none when turned pieces only look close).
+  double shared(StickerData s, StickerData o) {
+    final a = overlapArea(rectOf(s), rectOf(o));
+    if (a == 0) return 0;
+    return square(s) && square(o) || cornersOverlap(cornersOf(s), cornersOf(o)) ? a : 0;
   }
 
   List<double> rectOf(StickerData s) {
@@ -295,12 +365,12 @@ class Planner {
 
   Placement placement(RoomData room, StickerData s, List<StickerData> others, {bool fixed = false}) {
     final i = item(s.itemId), r = rectOf(s);
-    if (!rectInFloor(room, r)) return const Placement.no('outside');
+    if (!pieceInFloor(room, s)) return const Placement.no('outside');
     if (i.zone == PlaceZone.rug) return Placement.ok(s.elevCm, null);
     final area = (r[2] - r[0]) * (r[3] - r[1]);
     final hits = [
       for (final o in others)
-        if (item(o.itemId).zone != PlaceZone.rug && overlapArea(r, rectOf(o)) > 0) (o: o, oi: item(o.itemId), a: overlapArea(r, rectOf(o))),
+        if (item(o.itemId).zone != PlaceZone.rug && shared(s, o) > 0) (o: o, oi: item(o.itemId), a: shared(s, o)),
     ];
     double elev = s.elevCm;
     String? onId = fixed ? s.onId : null;
@@ -354,7 +424,7 @@ class Planner {
           () {
             if (s.onId == null) return s;
             final p = map[s.onId];
-            final share = p == null ? 0.0 : overlapArea(rectOf(s), rectOf(p));
+            final share = p == null ? 0.0 : shared(s, p);
             final f = footprint(s);
             if (p == null || share < minSupport * f[0] * f[1]) {
               changed = true;
