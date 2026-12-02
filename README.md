@@ -1,6 +1,6 @@
 # Roometry (Flutter)
 
-[Open the Flutter room planner](https://roometry-flutter.vercel.app) · [React Native version](https://github.com/SeyaTrades/Roometry-React)
+[Open the Flutter room planner](https://seyatrades.github.io/Roometry-Flutter/) · [React Native version](https://github.com/SeyaTrades/Roometry-React)
 
 Will a sofa fit next to your table? Pick a room in **Studio**, tap a piece of furniture, and drag it into place. Switch from **Top Plan** to **Wall** to see how it looks from the side. The total at the top uses sample prices in pesos. The catalog has the same 100 pieces, pictures and store links as the React Native app (`assets/catalog.json`).
 
@@ -21,4 +21,10 @@ Run `flutter test` to check the floor plans, doors and windows, furniture stacki
 
 ## Update the website
 
-The website runs on Vercel from this repo. `vercel.json` tells Vercel to download Flutter, run `flutter build web --release` and publish `build/web`, so every push to `main` updates the site. To set it up, import this repo at [vercel.com/new](https://vercel.com/new) and keep the settings it reads from `vercel.json`.
+The website is served by GitHub Pages from this repo's `gh-pages` branch. To publish a new version, build it for the `/Roometry-Flutter/` address:
+
+```sh
+flutter build web --release --no-web-resources-cdn --base-href /Roometry-Flutter/
+```
+
+Then copy everything in `build/web` to the `gh-pages` branch, keeping its `.nojekyll` file, and push. (`vercel.json` is kept in case you move the site to Vercel.)
