@@ -22,7 +22,8 @@ class Piece { // a piece of wall to draw; `open` spans are not shared with anoth
   final Edge e;
   final double lo, hi;
   final List<List<double>> open;
-  const Piece(this.s, this.e, this.lo, this.hi, this.open);
+  final bool capLo, capHi; // the wall runs on past an outside corner at this end
+  const Piece(this.s, this.e, this.lo, this.hi, this.open, {this.capLo = false, this.capHi = false});
 }
 
 class Face { // a wall surface seen in a wall view
@@ -174,6 +175,21 @@ class Planner {
               ];
             }(),
         ];
+    // A corner that sits on another space's wall (where an attached space meets the room)
+    // is not an outside corner, so the wall stops there instead of poking into the room.
+    bool onOther(int s, double x, double y) {
+      for (int q = 0; q < lay.edges.length; q++) {
+        if (q == s) continue;
+        for (final f in lay.edges[q]) {
+          final hit = f.dir == 'h'
+              ? (y - f.coord).abs() < kEps && x >= f.lo - kEps && x <= f.hi + kEps
+              : (x - f.coord).abs() < kEps && y >= f.lo - kEps && y <= f.hi + kEps;
+          if (hit) return true;
+        }
+      }
+      return false;
+    }
+
     final out = <Piece>[];
     for (int s = 0; s < lay.edges.length; s++) {
       for (final e in lay.edges[s]) {
@@ -194,8 +210,12 @@ class Planner {
             if (meets(e, f)) open = cut(open, f);
           }
         }
+        final startAtLo = (e.dir == 'h' ? e.ux : e.uy) > 0;
+        bool corner(double at) => e.dir == 'h' ? onOther(s, at, e.coord) : onOther(s, e.coord, at);
+        final capLo = (startAtLo ? e.startConvex : e.endConvex) && !corner(e.lo),
+            capHi = (startAtLo ? e.endConvex : e.startConvex) && !corner(e.hi);
         for (final sp in spans) {
-          out.add(Piece(s, e, sp[0], sp[1], open));
+          out.add(Piece(s, e, sp[0], sp[1], open, capLo: capLo && sp[0] <= e.lo + kEps, capHi: capHi && sp[1] >= e.hi - kEps));
         }
       }
     }
@@ -503,16 +523,46 @@ class Planner {
       return updates;
     }
 
-    final tries = <List<double?>>[
-      [xCm, yCm],
-      if (xCm != null && yCm != null) [xCm, s.yCm],
-      if (xCm != null && yCm != null) [s.xCm, yCm],
-    ];
-    for (int t = 0; t < tries.length; t++) {
-      final u = attempt(tries[t][0], tries[t][1]);
-      if (u != null) return MoveResult(u[id]!, [for (final x in room.stickers) u[x.id] ?? x], t > 0);
+    MoveResult done(Map<String, StickerData> u, bool slid) => MoveResult(u[id]!, [for (final x in room.stickers) u[x.id] ?? x], slid);
+    final full = attempt(xCm, yCm);
+    if (full != null) return done(full, false);
+    if (xCm == null || yCm == null) return null;
+    // Blocked: go as far as possible toward where it was dragged, so it stops right against
+    // the wall or the piece in the way, sliding along it when the drag is at an angle.
+    Map<String, StickerData>? toward(double fx, double fy, double tx, double ty) {
+      double lo = 0, hi = 1;
+      Map<String, StickerData>? best;
+      for (int n = 0; n < 12; n++) {
+        final t = (lo + hi) / 2;
+        final u = attempt(fx + (tx - fx) * t, fy + (ty - fy) * t);
+        if (u != null) {
+          lo = t;
+          best = u;
+        } else {
+          hi = t;
+        }
+      }
+      return best;
     }
-    return null;
+
+    Map<String, StickerData>? then(Map<String, StickerData>? u, double tx, double ty) {
+      if (u == null) return null;
+      final m = u[id]!;
+      return toward(m.xCm, m.yCm, tx, ty) ?? u;
+    }
+
+    final options = [
+      toward(s.xCm, s.yCm, xCm, yCm),
+      then(toward(s.xCm, s.yCm, xCm, s.yCm), xCm, yCm),
+      then(toward(s.xCm, s.yCm, s.xCm, yCm), xCm, yCm),
+    ].whereType<Map<String, StickerData>>().toList();
+    if (options.isEmpty) return null;
+    double miss(Map<String, StickerData> u) {
+      final dx = u[id]!.xCm - xCm, dy = u[id]!.yCm - yCm;
+      return dx * dx + dy * dy;
+    }
+
+    return done(options.reduce((a, b) => miss(b) < miss(a) ? b : a), true);
   }
 
   StickerData spawn(RoomData room, ItemData it, PrefData prefs) {

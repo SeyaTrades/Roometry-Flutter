@@ -732,10 +732,12 @@ void _text(Canvas c, String text, Offset center, {double size = 10, Color color 
   tp.paint(c, center - Offset(tp.width / 2, tp.height / 2));
 }
 
-Rect _bandRect(Edge e, double lo, double hi, double k, [double pad = 0]) {
+Rect _bandRect(Edge e, double lo, double hi, double k, [double pad = 0, bool? capLo, bool? capHi]) {
   final startAtLo = (e.dir == 'h' ? e.ux : e.uy) > 0;
   final loConvex = startAtLo ? e.startConvex : e.endConvex, hiConvex = startAtLo ? e.endConvex : e.startConvex;
-  final extLo = lo <= e.lo + kEps && loConvex ? kWall : 0.0, extHi = hi >= e.hi - kEps && hiConvex ? kWall : 0.0;
+  // A whole wall piece says itself which ends turn an outside corner (see Planner.wallPieces).
+  final extLo = (capLo ?? (lo <= e.lo + kEps && loConvex)) ? kWall : 0.0,
+      extHi = (capHi ?? (hi >= e.hi - kEps && hiConvex)) ? kWall : 0.0;
   if (e.dir == 'h') {
     final y = e.ny < 0 ? e.coord * k - kWall : e.coord * k;
     return Rect.fromLTWH(lo * k - extLo - pad, y - pad, (hi - lo) * k + extLo + extHi + 2 * pad, kWall + 2 * pad);
@@ -797,7 +799,7 @@ class _PlanPaint extends CustomPainter {
       }
     }
     for (final p in pieces) {
-      c.drawRect(_bandRect(p.e, p.lo, p.hi, k), Paint()..color = p.e.wall == wall && !maker ? PalCfg.accent : _ink);
+      c.drawRect(_bandRect(p.e, p.lo, p.hi, k, 0, p.capLo, p.capHi), Paint()..color = p.e.wall == wall && !maker ? PalCfg.accent : _ink);
     }
     final pk = pick;
     if (maker && pk != null && pk.kind == 'wall') {
@@ -1008,8 +1010,9 @@ class _OverPaint extends CustomPainter {
     if (!maker) return;
     final bb = bboxOf(view.P.layoutOf(shown).polys);
     final dims = [
-      (x: bb[0] * k, y: bb[1] * k - 30, w: (bb[2] - bb[0]) * k, h: 1.0, cm: bb[2] - bb[0], flat: true),
-      (x: bb[0] * k - 34, y: bb[1] * k, w: 1.0, h: (bb[3] - bb[1]) * k, cm: bb[3] - bb[1], flat: false),
+      // overall size, set out past the per-wall lengths so the two never overlap
+      (x: bb[0] * k, y: bb[1] * k - 44, w: (bb[2] - bb[0]) * k, h: 1.0, cm: bb[2] - bb[0], flat: true),
+      (x: bb[0] * k - 66, y: bb[1] * k, w: 1.0, h: (bb[3] - bb[1]) * k, cm: bb[3] - bb[1], flat: false),
     ];
     for (final d in dims) {
       c.drawRect(Rect.fromLTWH(d.x, d.y, d.w, d.h), Paint()..color = const Color(0xFF6B7280));

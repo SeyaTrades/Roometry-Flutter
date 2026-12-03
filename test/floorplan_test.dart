@@ -523,6 +523,27 @@ void main() {
     expect(c.curRoom.spaces, isNull);
   });
 
+  test('an attached space: its walls stop at the room, and a dragged bed stops flush against the wall', () {
+    final room = blank();
+    final r = P.commitEdit(room, P.addSpaceEdit(room, 0, edgeIdx(room, 0, 'N'), 'rect', 300, 200, 50)).room;
+    // each side wall of the new space has an outside corner at one end only;
+    // the end on the room's wall does not poke into the room
+    final sides = P.wallPieces(r).where((p) => p.s == 1 && p.e.dir == 'v').toList();
+    expect(sides.length, 2);
+    for (final p in sides) {
+      expect([p.capLo, p.capHi].where((c) => c).length, 1);
+    }
+    // a bed dragged up past the room's north wall stops right against it
+    final main = P.layoutOf(r).polys[0];
+    final x0 = main.map((p) => p.x).reduce(math.min), top = main.map((p) => p.y).reduce(math.min);
+    final bed = byId('itm_bed');
+    final b = StickerData(id: 'b', itemId: bed.id, xCm: x0 + bed.wCm / 2, yCm: top + bed.dCm / 2 + 60);
+    final moved = P.moveItem(r.copyWith(stickers: [b]), 'b', xCm: b.xCm, yCm: top - 100);
+    expect(moved != null && moved.slid, isTrue);
+    expect((P.rectOf(moved!.main)[1] - top).abs() < 0.5, isTrue, reason: 'flush against the wall');
+    expect(P.rectInFloor(r, P.rectOf(moved.main)), isTrue);
+  });
+
   test('pieces turn to any degree and collide by their real turned shape', () {
     final r = blank().copyWith(roomW: 400, roomD: 400);
     final a = P.spawn(r, byId('itm_sofa'), const PrefData()).copyWith(id: 'a', xCm: 200, yCm: 200, rotDeg: 0);
