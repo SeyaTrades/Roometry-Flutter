@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app_data.dart';
 import 'app_repo.dart';
@@ -49,7 +50,9 @@ class AuthCloud implements AuthRepo {
 
   @override
   Future<UserData?> signUp(String email, String pass, String name) async {
-    final res = await _db.auth.signUp(email: email, password: pass, data: {'username': name});
+    // The confirmation email links back to the site the person signed up on.
+    final back = kIsWeb ? '${Uri.base.origin}${Uri.base.path}' : null;
+    final res = await _db.auth.signUp(email: email, password: pass, data: {'username': name}, emailRedirectTo: back);
     return res.session == null ? null : _toUser(res.user!); // null: Supabase wants the email confirmed first
   }
 
