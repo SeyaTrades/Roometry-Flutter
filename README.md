@@ -8,23 +8,3 @@ To change the shape of the room, tap **Floor Plan** in Studio. Drag a wall to mo
 
 If you want a room to start with, open **Discover → Lookbooks** and tap **Remix** on one you like. To keep your layout, open **Account**, tap **Use demo account**, then go back to **Studio** and tap **Save**. Your saved rooms stay in the browser or on the device where you made them.
 
-## Run it on your computer
-
-This version uses Flutter and Dart (Flutter 3.47 or later). In this folder, run:
-
-```sh
-flutter pub get
-flutter run -d chrome
-```
-
-Run `flutter test` to check the floor plans, doors and windows, furniture stacking and placement, and the catalog.
-
-## Update the website
-
-The website is served by GitHub Pages from this repo's `gh-pages` branch. To publish a new version, build it for the `/Roometry-Flutter/` address:
-
-```sh
-flutter build web --release --no-web-resources-cdn --base-href /Roometry-Flutter/
-```
-
-Then copy everything in `build/web` to the `gh-pages` branch, keeping its `.nojekyll` file, and push. (`vercel.json` is kept in case you move the site to Vercel.)
