@@ -3,15 +3,18 @@ import 'package:flutter/material.dart';
 import 'core/app_cfg.dart';
 import 'data/app_ctrl.dart';
 import 'data/app_repo.dart';
+import 'data/cloud_repo.dart';
+import 'scrns/auth_scrn.dart';
 import 'scrns/nav_scrn.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized(); // the catalog is read from the asset bundle at start-up
+  await CloudCfg.start(); // also brings back the account that was signed in last time
   final ctrl = AppCtrl(
-    authRepo: AuthDisk(),
+    authRepo: AuthCloud(),
     itemRepo: ItemDisk(),
-    roomRepo: RoomDisk(),
-    prefRepo: PrefDisk(),
+    roomRepo: RoomCloud(),
+    prefRepo: PrefCloud(),
   );
   ctrl.initApp();
   runApp(RoometryApp(ctrl: ctrl));
@@ -35,7 +38,15 @@ class RoometryApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: PalCfg.accent),
         useMaterial3: true,
       ),
-      home: NavScrn(ctrl: ctrl),
+      // The sign-in page comes first; once signed in, the planner opens with that account's rooms.
+      home: ListenableBuilder(
+        listenable: ctrl,
+        builder: (context, _) {
+          if (ctrl.inLoad) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          if (ctrl.isGuest) return LoginScrn(ctrl: ctrl);
+          return NavScrn(key: ValueKey(ctrl.curUser!.id), ctrl: ctrl);
+        },
+      ),
     );
   }
 }

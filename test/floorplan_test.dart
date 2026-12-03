@@ -38,8 +38,6 @@ class _Auth implements AuthRepo {
   @override
   Future<UserData> signUp(String e, String p, String n) async => UserData(id: 'u', email: e, name: n);
   @override
-  Future<UserData> demoUser() async => const UserData(id: 'u', email: 'u@u', name: 'u');
-  @override
   Future<void> signOut() async {}
 }
 

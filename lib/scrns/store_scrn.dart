@@ -62,7 +62,6 @@ class _StoreScrnState extends State<StoreScrn> {
               alignment: WrapAlignment.center,
               children: [
                 FilledButton(onPressed: widget.onAuth, style: FilledButton.styleFrom(backgroundColor: PalCfg.accent), child: const Text('Sign In / Register')),
-                OutlinedButton(onPressed: () => widget.ctrl.doDemo(), child: const Text('Use demo account')),
               ],
             ),
           ],

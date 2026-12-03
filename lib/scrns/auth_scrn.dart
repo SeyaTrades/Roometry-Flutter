@@ -2,8 +2,167 @@ import 'package:flutter/material.dart';
 import '../core/app_cfg.dart';
 import '../data/app_ctrl.dart';
 import '../data/app_data.dart';
+import '../data/cloud_repo.dart' show plainError;
 
-class AuthScrn extends StatefulWidget { // mock auth gate + persisted planner behavior settings
+// The first page: sign in or create an account. Once signed in, the planner opens.
+class LoginScrn extends StatelessWidget {
+  final AppCtrl ctrl;
+
+  const LoginScrn({super.key, required this.ctrl});
+
+  @override
+  Widget build(BuildContext context) {
+    final ui = UiCfg.of(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(ui.pad * 1.5),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(color: PalCfg.accent, borderRadius: BorderRadius.circular(18)),
+                    child: const Icon(Icons.weekend, size: 34, color: Colors.white),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text('Roometry', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+                  const SizedBox(height: 4),
+                  const Text('Plan your room, try layouts, and check the cost in pesos.', textAlign: TextAlign.center, style: TextStyle(color: PalCfg.muted)),
+                  const SizedBox(height: 18),
+                  AuthForm(ctrl: ctrl),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AuthForm extends StatefulWidget {
+  final AppCtrl ctrl;
+
+  const AuthForm({super.key, required this.ctrl});
+
+  @override
+  State<AuthForm> createState() => _AuthFormState();
+}
+
+class _AuthFormState extends State<AuthForm> {
+  final _formKey = GlobalKey<FormState>();
+  bool _isSignup = false;
+  bool _busy = false;
+  String? _error;
+  String? _info;
+  String _email = '';
+  String _pass = '';
+  String _name = '';
+
+  Future<void> _submit() async {
+    if (_busy || !(_formKey.currentState?.validate() ?? false)) return;
+    _formKey.currentState?.save();
+    setState(() {
+      _busy = true;
+      _error = null;
+      _info = null;
+    });
+    try {
+      if (_isSignup) {
+        final inNow = await widget.ctrl.doSignup(_email.trim(), _pass, _name.trim());
+        if (!inNow && mounted) {
+          setState(() {
+            _isSignup = false;
+            _info = 'Account created. Open the link we emailed you, then sign in here.';
+          });
+        }
+      } else {
+        await widget.ctrl.doLogin(_email.trim(), _pass);
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = plainError(e));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(color: PalCfg.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: PalCfg.border)),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(_isSignup ? 'Create Account' : 'Sign In to Roometry', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: PalCfg.ink)),
+            const SizedBox(height: 4),
+            const Text('Your saved rooms belong to your account, on any device.', style: TextStyle(fontSize: 12, color: PalCfg.muted)),
+            const SizedBox(height: 16),
+            if (_isSignup) ...[
+              TextFormField(
+                key: const ValueKey('name'),
+                decoration: const InputDecoration(labelText: 'Display Name', border: OutlineInputBorder()),
+                validator: (v) => (v == null || v.trim().length < 2) ? 'Enter a name' : null,
+                onSaved: (v) => _name = v ?? '',
+              ),
+              const SizedBox(height: 12),
+            ],
+            TextFormField(
+              key: const ValueKey('email'),
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+              validator: (v) => (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+              onSaved: (v) => _email = v ?? '',
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              key: const ValueKey('pass'),
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
+              validator: (v) => (v == null || v.length < 6) ? 'Use at least 6 characters' : null,
+              onSaved: (v) => _pass = v ?? '',
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 10),
+              Text(_error!, style: const TextStyle(color: Color(0xFFB3261E), fontSize: 13)),
+            ],
+            if (_info != null) ...[
+              const SizedBox(height: 10),
+              Text(_info!, style: const TextStyle(color: PalCfg.accent, fontSize: 13)),
+            ],
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _busy ? null : _submit,
+              style: FilledButton.styleFrom(backgroundColor: PalCfg.accent),
+              child: _busy
+                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  : Text(_isSignup ? 'Create Account' : 'Sign In'),
+            ),
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => setState(() {
+                        _isSignup = !_isSignup;
+                        _error = null;
+                        _info = null;
+                      }),
+              child: Text(_isSignup ? 'Already have an account? Sign In' : 'Need an account? Register'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AuthScrn extends StatefulWidget { // the Account tab: who is signed in, and planner settings
   final AppCtrl ctrl;
   final VoidCallback onStudio;
 
@@ -14,27 +173,6 @@ class AuthScrn extends StatefulWidget { // mock auth gate + persisted planner be
 }
 
 class _AuthScrnState extends State<AuthScrn> {
-  final _formKey = GlobalKey<FormState>();
-  bool _isSignup = false;
-  String _email = '';
-  String _pass = '';
-  String _name = '';
-
-  Future<void> _submit(BuildContext context) async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-    _formKey.currentState?.save();
-    if (_isSignup) {
-      await widget.ctrl.doSignup(_email.trim(), _pass, _name.trim());
-    } else {
-      await widget.ctrl.doLogin(_email.trim(), _pass);
-    }
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_isSignup ? 'Profile saved on this device' : 'Signed in on this device')),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final ui = UiCfg.of(context);
@@ -49,7 +187,7 @@ class _AuthScrnState extends State<AuthScrn> {
                 constraints: const BoxConstraints(maxWidth: 460),
                 child: Column(
                   children: [
-                    widget.ctrl.isGuest ? _buildForm(context) : _buildCard(),
+                    if (!widget.ctrl.isGuest) _buildCard(),
                     const SizedBox(height: 16),
                     _buildSet(),
                   ],
@@ -96,66 +234,6 @@ class _AuthScrnState extends State<AuthScrn> {
             child: OutlinedButton.icon(onPressed: () => widget.ctrl.doLogout(), icon: const Icon(Icons.logout, size: 18), label: const Text('Sign Out')),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildForm(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: PalCfg.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: PalCfg.border)),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(_isSignup ? 'Create Account' : 'Sign In to Roometry', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: PalCfg.ink)),
-            const SizedBox(height: 4),
-            const Text('Your rooms stay on this device. Use the demo account to try saving one.', style: TextStyle(fontSize: 12, color: PalCfg.muted)),
-            const SizedBox(height: 16),
-            if (_isSignup) ...[
-              TextFormField(
-                decoration: const InputDecoration(labelText: 'Display Name', border: OutlineInputBorder()),
-                validator: (v) => (v == null || v.trim().length < 2) ? 'Enter a name' : null,
-                onSaved: (v) => _name = v ?? '',
-              ),
-              const SizedBox(height: 12),
-            ],
-            TextFormField(
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
-              validator: (v) => (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
-              onSaved: (v) => _email = v ?? '',
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
-              validator: (v) => (v == null || v.length < 4) ? 'Use at least 4 characters' : null,
-              onSaved: (v) => _pass = v ?? '',
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => _submit(context),
-              style: FilledButton.styleFrom(backgroundColor: PalCfg.accent),
-              child: Text(_isSignup ? 'Create Account' : 'Sign In'),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () async {
-                await widget.ctrl.doDemo();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Signed in as Demo User')));
-                }
-              },
-              child: const Text('Use demo account'),
-            ),
-            TextButton(
-              onPressed: () => setState(() => _isSignup = !_isSignup),
-              child: Text(_isSignup ? 'Already have an account? Sign In' : 'Need an account? Register'),
-            ),
-          ],
-        ),
       ),
     );
   }

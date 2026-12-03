@@ -4,8 +4,9 @@ import '../plan/geometry.dart';
 import '../plan/planner.dart';
 import 'app_data.dart';
 import 'app_repo.dart';
+import 'cloud_repo.dart' show plainError;
 
-class AppCtrl extends ChangeNotifier { // reactive state store for active room, catalog, prefs & mock auth
+class AppCtrl extends ChangeNotifier { // reactive state store for active room, catalog, prefs & account
   final AuthRepo authRepo;
   final ItemRepo itemRepo;
   final RoomRepo roomRepo;
@@ -91,16 +92,45 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     studios = await itemRepo.pullStudios();
     items = await itemRepo.pullItems();
     plan = Planner(items, studios);
-    prefs = await prefRepo.pullPrefs();
-    curUser = await authRepo.curUser();
+    final user = await authRepo.curUser();
+    if (user != null) await _enter(user);
     lookbooks = await roomRepo.pullPublic();
-
-    if (curUser != null) {
-      savedRooms = await roomRepo.pullRooms(curUser!.id);
-    }
 
     inLoad = false;
     notifyListeners();
+  }
+
+  // Opens the planner for this account: its own rooms and settings, and a fresh room to start on.
+  Future<void> _enter(UserData user) async {
+    try {
+      savedRooms = await roomRepo.pullRooms(user.id);
+      prefs = await prefRepo.pullPrefs();
+    } catch (e) {
+      savedRooms = [];
+      say('Could not load your saved rooms. ${plainError(e)}');
+    }
+    curUser = user;
+    _freshRoom();
+  }
+
+  void _freshRoom() {
+    curId = null;
+    pick = null;
+    preview = null;
+    viewSpace = null;
+    maker = false;
+    hasDraft = false;
+    final st = curStudio;
+    curRoom = RoomData(
+      id: 'draft_${DateTime.now().millisecondsSinceEpoch}',
+      userId: curUser?.id ?? 'guest',
+      studioId: st.id,
+      title: _uniqueTitle('Untitled Room'),
+      roomW: st.defW,
+      roomD: st.defD,
+      ceilH: st.defH,
+      savedAt: DateTime.now(),
+    );
   }
 
   void say(String text) {
@@ -137,8 +167,12 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
 
   Future<void> setPrefs(PrefData next) async {
     prefs = next;
-    await prefRepo.pushPrefs(next);
     notifyListeners();
+    try {
+      await prefRepo.pushPrefs(next);
+    } catch (e) {
+      say('Could not save your settings. ${plainError(e)}');
+    }
   }
 
   void pickSticker(String? id) {
@@ -438,11 +472,15 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
     final roomId = makeNew ? 'rm_${DateTime.now().millisecondsSinceEpoch}' : curRoom.id;
     final safeTitle = _uniqueTitle(curRoom.title, ignoreId: makeNew ? null : roomId);
 
-    final saved = await roomRepo.pushRoom(curRoom.copyWith(id: roomId, userId: curUser!.id, title: safeTitle));
-    curRoom = saved;
-    hasDraft = false;
-    savedRooms = await roomRepo.pullRooms(curUser!.id);
-    lookbooks = await roomRepo.pullPublic();
+    try {
+      final saved = await roomRepo.pushRoom(curRoom.copyWith(id: roomId, userId: curUser!.id, title: safeTitle));
+      curRoom = saved;
+      hasDraft = false;
+      savedRooms = await roomRepo.pullRooms(curUser!.id);
+      lookbooks = await roomRepo.pullPublic();
+    } catch (e) {
+      say('Could not save to your account. ${plainError(e)}');
+    }
 
     inSave = false;
     notifyListeners();
@@ -482,34 +520,41 @@ class AppCtrl extends ChangeNotifier { // reactive state store for active room, 
   }
 
   Future<void> dropSaved(String roomId) async {
-    await roomRepo.dropRoom(roomId);
-    if (curUser != null) savedRooms = await roomRepo.pullRooms(curUser!.id);
+    try {
+      await roomRepo.dropRoom(roomId);
+      if (curUser != null) savedRooms = await roomRepo.pullRooms(curUser!.id);
+      lookbooks = await roomRepo.pullPublic();
+    } catch (e) {
+      say('Could not delete the room. ${plainError(e)}');
+    }
+    notifyListeners();
+  }
+
+  // Sign-in errors are thrown for the sign-in page to show.
+  Future<void> doLogin(String email, String pass) async {
+    await _enter(await authRepo.signIn(email, pass));
     lookbooks = await roomRepo.pullPublic();
     notifyListeners();
   }
 
-  Future<void> doLogin(String email, String pass) async {
-    curUser = await authRepo.signIn(email, pass);
-    savedRooms = await roomRepo.pullRooms(curUser!.id);
+  // False when the account still needs its email confirmed before signing in.
+  Future<bool> doSignup(String email, String pass, String name) async {
+    final user = await authRepo.signUp(email, pass, name);
+    if (user == null) return false;
+    await _enter(user);
     notifyListeners();
+    return true;
   }
 
-  Future<void> doSignup(String email, String pass, String name) async {
-    curUser = await authRepo.signUp(email, pass, name);
-    savedRooms = await roomRepo.pullRooms(curUser!.id);
-    notifyListeners();
-  }
-
-  Future<void> doDemo() async {
-    curUser = await authRepo.demoUser();
-    savedRooms = await roomRepo.pullRooms(curUser!.id);
-    notifyListeners();
-  }
-
+  // Back to the sign-in page; nothing of this account stays on screen.
   Future<void> doLogout() async {
-    await authRepo.signOut();
+    try {
+      await authRepo.signOut();
+    } catch (_) {} // signed out on this device even if the server can't be reached
     curUser = null;
     savedRooms = [];
+    prefs = const PrefData();
+    _freshRoom();
     notifyListeners();
   }
 }
